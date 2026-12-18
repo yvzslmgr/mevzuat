@@ -448,9 +448,28 @@ function voiceStart() {
   }
   if (!VOICE.rec) {
     const r = new SR();
-    r.lang = 'tr-TR'; r.continuous = true; r.interimResults = false;
+    // iPhone Safari: sonuçlar çoğu zaman "kesin" (isFinal) olmuyor ve metin birikerek uzuyor.
+    // Bu yüzden ara sonuçlar da dinlenir; 0,7 sn değişmeyen söz komut olarak denenir, işlenen kısım atlanır.
+    r.lang = 'tr-TR'; r.continuous = true; r.interimResults = true;
+    r.onstart = () => { VOICE.ri = -1; VOICE.off = 0; }; // yeniden başlayınca sonuç sırası sıfırdan başlar
     r.onaudiostart = () => { VOICE.heard = true; clearTimeout(VOICE.wd); ttsUi('🎤 Dinliyorum. ' + VOICE_HELP); };
-    r.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) voiceCmd(e.results[i][0].transcript); };
+    r.onresult = (e) => {
+      const i = e.results.length - 1, res = e.results[i], all = res[0].transcript || '';
+      if (VOICE.ri !== i) { VOICE.ri = i; VOICE.off = 0; }
+      const t = all.slice(VOICE.off).trim();
+      if (!t) return;
+      const run = () => {
+        // Önce bütün söz, sonra sondaki 2-6 sözcük denenir ("merhaba 5 saniye geri", okuyucu sesi + komut)
+        const w = t.split(/\s+/);
+        let ok = voiceCmd(t);
+        for (let k = Math.min(6, w.length - 1); !ok && k >= 2; k--) ok = voiceCmd(w.slice(-k).join(' '));
+        VOICE.off = all.length; // denenen kısım bir daha denenmez; sonraki komut temiz başlar
+        if (!ok && w.length <= 6) ttsUi(`🎤 Anlaşılmadı: "${t}"`);
+      };
+      clearTimeout(VOICE.it);
+      if (res.isFinal) run();
+      else { if (voiceNorm(t).split(' ').length <= 6) ttsUi(`🎤 Duyulan: "${t}"`); VOICE.it = setTimeout(run, 700); }
+    };
     // "no-speech" ve "aborted" olağan (sessizlik): dinleme sürer. Diğer hatalarda (izin, mikrofon, ağ) kapanır;
     // yoksa onend her seferinde yeniden başlatıp hata döngüsüne girer.
     r.onerror = (e) => {
