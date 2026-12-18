@@ -324,6 +324,27 @@
       "kaynak": "noter",
       "dayanak": "TSY md. 103/1-b; TTK md. 595",
       "sira": 55
+    },
+    "finansal_tablolar": {
+      "ad": "Onaylanan döneme ait bilanço ve gelir tablosu (şirkette kalır; müdürlük isterse imzalı örneği)",
+      "kaynak": "smmm",
+      "dayanak": "TTK md. 610, 514 vd.",
+      "sira": 74
+    },
+    "faaliyet_raporu": {
+      "ad": "Yıllık faaliyet raporu (müdürler / yönetim kurulu)",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 516 (Ltd'de md. 610 ile)",
+      "sira": 76,
+      "sablon": "faaliyet_raporu"
+    },
+    "denetim_raporu": {
+      "ad": "Bağımsız denetim raporu",
+      "kaynak": "musteri",
+      "kosul": "Yalnız bağımsız denetime tabi şirketlerde.",
+      "dayanak": "TTK md. 397",
+      "sira": 77,
+      "neden": "Yalnız bağımsız denetime tabi şirketlerde."
     }
   },
   "alanlar": {
@@ -516,6 +537,24 @@
     "gkTarihi": {
       "etiket": "Genel kurul toplantı tarihi",
       "ornek": "15.01.2027"
+    },
+    "donemler": {
+      "etiket": "Onaylanacak faaliyet dönemleri (virgülle)",
+      "ornek": "2023, 2024, 2025"
+    },
+    "ibraEdilenler": {
+      "etiket": "İbra edilecek müdür(ler) / YK üyeleri (virgülle; boş bırakılırsa başvuran kişi yazılır)",
+      "ornek": "Ali Yılmaz"
+    },
+    "karZarar": {
+      "etiket": "Kâr / zarar hakkında karar",
+      "ornek": "dönem kârının olağanüstü yedek akçeye ayrılmasına",
+      "varsayilan": "dönem kâr veya zararının geçmiş yıllar kâr/zararları hesabına aktarılmasına"
+    },
+    "denetimRaporu": {
+      "etiket": "Bağımsız denetime tabi mi? (evet/hayır)",
+      "ornek": "hayır",
+      "varsayilan": "hayır"
     }
   },
   "islemler": [
@@ -598,6 +637,121 @@
           "Nakdi payların en az %25'i tescilden önce bankaya yatırılır, kalanı 24 ay içinde (TTK md. 344).",
           "AŞ'de yalnız yönetim kurulu üyesi olan ortaklar 4/b sigortalısı sayılır (5510 md. 4/1-b-3).",
           "Esas sermayesi belli tutarı aşan AŞ'lerin sözleşmeli avukat bulundurma yükümlülüğü vardır (1136 s. Avukatlık K. md. 35); güncel sınırı kontrol edin."
+        ]
+      }
+    },
+    {
+      "id": "olagan",
+      "ad": "Olağan genel kurul",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Geçmiş faaliyet dönem(ler)inin finansal tabloları, faaliyet raporu ve (varsa) denetim raporunun onaylanması, müdürlerin (AŞ'de yönetim kurulu üyelerinin) ibrası ve kâr/zarar hakkında karar. Hisse devri, müdür değişikliği gibi işlemlerle aynı toplantıda birlikte yapılabilir.",
+      "sure": {
+        "ltd": "Olağan genel kurul her hesap dönemi sonundan itibaren üç ay içinde yapılır (TTK md. 617/1). Geçmiş yıllar yapılmamışsa her dönem için ayrı gündem maddeleriyle aynı toplantıda yapılabilir.",
+        "as": "Faaliyet dönemi sonundan itibaren üç ay içinde (TTK md. 409/1)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 616/1-e, f; 617/1; 610",
+        "as": "TTK md. 408/2-b, d; 409/1; 413/3; 422"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "yon_karar",
+          "gk_karar",
+          "hazirun",
+          "finansal_tablolar",
+          "faaliyet_raporu",
+          "denetim_raporu",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "gk_karar",
+          "hazirun",
+          "finansal_tablolar",
+          "faaliyet_raporu",
+          "denetim_raporu",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "donemler",
+        "ibraEdilenler",
+        "karZarar",
+        "denetimRaporu"
+      ],
+      "donemMaddeleri": [
+        {
+          "gundem": {
+            "ltd": "{{donem}} yılı faaliyet raporunun okunması ve müzakeresi",
+            "as": "{{donem}} yılı faaliyet raporunun okunması ve müzakeresi"
+          },
+          "kararMetni": {
+            "ltd": "{{donem}} faaliyet dönemine ait müdürler yıllık faaliyet raporunun okunmuş sayılarak onaylanmasına,",
+            "as": "{{donem}} faaliyet dönemine ait yönetim kurulu yıllık faaliyet raporunun okunmuş sayılarak onaylanmasına,"
+          }
+        },
+        {
+          "kosul": "denetim",
+          "gundem": {
+            "ltd": "{{donem}} yılı denetçi raporunun okunması",
+            "as": "{{donem}} yılı denetçi raporunun okunması"
+          },
+          "kararMetni": {
+            "ltd": "{{donem}} faaliyet dönemine ait bağımsız denetçi raporunun okunmasına,",
+            "as": "{{donem}} faaliyet dönemine ait bağımsız denetçi raporunun okunmasına,"
+          }
+        },
+        {
+          "gundem": {
+            "ltd": "{{donem}} yılı bilanço ve gelir tablosunun okunması, müzakeresi ve onaylanması",
+            "as": "{{donem}} yılı bilanço ve gelir tablosunun okunması, müzakeresi ve onaylanması"
+          },
+          "kararMetni": {
+            "ltd": "{{donem}} faaliyet dönemine ait bilanço ve gelir tablosunun okunmuş sayılarak aynen onaylanmasına,",
+            "as": "{{donem}} faaliyet dönemine ait bilanço ve gelir tablosunun okunmuş sayılarak aynen onaylanmasına,"
+          }
+        },
+        {
+          "ibra": true,
+          "gundem": {
+            "ltd": "{{donem}} yılı faaliyetlerinden dolayı müdür(ler)in ibrası",
+            "as": "{{donem}} yılı faaliyetlerinden dolayı yönetim kurulu üyelerinin ibrası"
+          },
+          "kararMetni": {
+            "ltd": "{{donem}} faaliyet döneminde şirket müdürlüğü görevini yürüten kişilerin ({{ibraEdilenlerSon}}) bu dönemdeki faaliyetlerinden dolayı ayrı ayrı ibra edilmesine",
+            "as": "{{donem}} faaliyet döneminde yönetim kurulu üyeliği görevini yürüten kişilerin ({{ibraEdilenlerSon}}) bu dönemdeki faaliyetlerinden dolayı ayrı ayrı ibra edilmesine"
+          }
+        },
+        {
+          "gundem": {
+            "ltd": "{{donem}} yılı kâr / zararı hakkında karar",
+            "as": "{{donem}} yılı kâr / zararı hakkında karar"
+          },
+          "kararMetni": {
+            "ltd": "{{donem}} faaliyet dönemi için {{karZarar}},",
+            "as": "{{donem}} faaliyet dönemi için {{karZarar}},"
+          }
+        }
+      ],
+      "notlar": {
+        "ltd": [
+          "Gündemde tescile tabi bir husus yoksa (yalnız finansal tablo onayı ve ibra) birçok müdürlük Ltd olağan genel kurul tutanağını tescil için istemez; tutanak karar defterine işlenir ve şirkette saklanır. Uygulamayı müdürlükten teyit edin.",
+          "Müdür olan ortaklar kendi ibralarına ilişkin kararda oy kullanmaz (TTK md. 617/3 ile 436/2 kıyasen).",
+          "Geçmiş dönemler birlikte yapılıyorsa her dönemin finansal tabloları ve ibrası ayrı gündem maddesi olarak oylanır."
+        ],
+        "as": [
+          "Genel kurul tutanağının noter onaylı sureti müdürlüğe verilir ve tescil/ilana tabi hususlar tescil ettirilir (TTK md. 422/2).",
+          "Yönetim kurulu üyeleri kendi ibralarında oy kullanamaz (TTK md. 436/2).",
+          "Olağan genel kurulda Bakanlık temsilcisi gerekip gerekmediğini gündeme göre kontrol edin; yalnız finansal tablo ve ibra içeren olağan toplantılarda çoğunlukla gerekmez."
         ]
       }
     },
@@ -1468,22 +1622,22 @@
         "as": "{{unvan}}\nYÖNETİM KURULU KARARI\n\nKarar tarihi : {{kararTarihi}}\nKarar no     : {{kararNo}}\nToplantıya katılanlar: ........................\n\nŞirket yönetim kurulu şirket merkezinde toplanarak aşağıdaki kararları almıştır:\n\n{{maddeler}}\n\nYönetim Kurulu Üyeleri\n........................   ........................   ........................"
       },
       "cagri": {
-        "ltd": "Şirket ortaklar genel kurulunun {{gkTarihiSon}} tarihinde saat ......'da şirket merkezinde olağanüstü toplanmasına ve gündemin aşağıdaki şekilde olmasına:\n{{gundemListesi}}",
-        "as": "Şirket genel kurulunun {{gkTarihiSon}} tarihinde saat ......'da şirket merkezinde olağanüstü toplanmasına ve gündemin aşağıdaki şekilde olmasına:\n{{gundemListesi}}"
+        "ltd": "Şirket ortaklar genel kurulunun {{gkTarihiSon}} tarihinde saat ......'da şirket merkezinde {{toplantiTuru}} toplanmasına ve gündemin aşağıdaki şekilde olmasına:\n{{gundemListesi}}",
+        "as": "Şirket genel kurulunun {{gkTarihiSon}} tarihinde saat ......'da şirket merkezinde {{toplantiTuru}} toplanmasına ve gündemin aşağıdaki şekilde olmasına:\n{{gundemListesi}}"
       }
     },
     "gk_karar": {
       "ad": "Genel kurul kararı",
       "metin": {
-        "ltd": "{{unvan}}\n{{gkTarihiSon}} TARİHİNDE YAPILAN OLAĞANÜSTÜ ORTAKLAR GENEL KURULU TOPLANTI TUTANAĞI\n\nŞirketin olağanüstü ortaklar genel kurulu {{gkTarihiSon}} tarihinde şirket merkezinde, esas sermayenin tamamını temsil eden ortakların katılımıyla çağrısız olarak (TTK md. 416, 617/3) toplandı. Hazır bulunanlar listesinin incelenmesinden toplantı nisabının sağlandığı anlaşıldı ve gündemin görüşülmesine geçildi.\n\n1. Toplantı başkanlığına {{toplantiBaskani}} seçildi.\n{{tutanakMaddeleri}}\n{{sonGundemNo}}. Dilek ve temenniler bölümünde söz alan olmadı. Toplantıya son verildi.\n\nToplantı Başkanı\n{{toplantiBaskani}}\nİmza\n\nOrtaklar\n{{ortakImzalari}}",
-        "as": "{{unvan}}\n{{gkTarihiSon}} TARİHİNDE YAPILAN OLAĞANÜSTÜ GENEL KURUL TOPLANTI TUTANAĞI\n\nŞirketin olağanüstü genel kurulu {{gkTarihiSon}} tarihinde şirket merkezinde, hazır bulunanlar listesine göre esas sermayenin tamamını temsil eden pay sahiplerinin katılımıyla çağrısız olarak (TTK md. 416) toplandı. Toplantı nisabının sağlandığı anlaşıldı ve gündemin görüşülmesine geçildi.\n\n1. Toplantı başkanlığına {{toplantiBaskani}} seçildi.\n{{tutanakMaddeleri}}\n{{sonGundemNo}}. Dilek ve temenniler bölümünde söz alan olmadı. Toplantıya son verildi.\n\nToplantı Başkanı                Tutanak Yazmanı                Bakanlık temsilcisi (gerekiyorsa)\n{{toplantiBaskani}}            ........................            ........................\n\nNot: Gündemde Bakanlık temsilcisi bulunmasını gerektiren konular (ör. sermaye artırımı, merkez nakli, unvan ve faaliyet değişikliği) varsa ilgili İl Ticaret Müdürlüğünden temsilci istenir."
+        "ltd": "{{unvan}}\n{{gkTarihiSon}} TARİHİNDE YAPILAN {{TOPLANTI_TURU}} ORTAKLAR GENEL KURULU TOPLANTI TUTANAĞI{{donemBaslik}}\n\nŞirketin {{toplantiTuru}} ortaklar genel kurulu {{gkTarihiSon}} tarihinde şirket merkezinde, esas sermayenin tamamını temsil eden ortakların katılımıyla çağrısız olarak (TTK md. 416, 617/3) toplandı. Hazır bulunanlar listesinin incelenmesinden toplantı nisabının sağlandığı anlaşıldı ve gündemin görüşülmesine geçildi.\n\n1. Toplantı başkanlığına {{toplantiBaskani}} seçildi.\n{{tutanakMaddeleri}}\n{{sonGundemNo}}. Dilek ve temenniler bölümünde söz alan olmadı. Toplantıya son verildi.\n\nToplantı Başkanı\n{{toplantiBaskani}}\nİmza\n\nOrtaklar\n{{ortakImzalari}}",
+        "as": "{{unvan}}\n{{gkTarihiSon}} TARİHİNDE YAPILAN {{TOPLANTI_TURU}} GENEL KURUL TOPLANTI TUTANAĞI{{donemBaslik}}\n\nŞirketin {{toplantiTuru}} genel kurulu {{gkTarihiSon}} tarihinde şirket merkezinde, hazır bulunanlar listesine göre esas sermayenin tamamını temsil eden pay sahiplerinin katılımıyla çağrısız olarak (TTK md. 416) toplandı. Toplantı nisabının sağlandığı anlaşıldı ve gündemin görüşülmesine geçildi.\n\n1. Toplantı başkanlığına {{toplantiBaskani}} seçildi.\n{{tutanakMaddeleri}}\n{{sonGundemNo}}. Dilek ve temenniler bölümünde söz alan olmadı. Toplantıya son verildi.\n\nToplantı Başkanı                Tutanak Yazmanı                Bakanlık temsilcisi (gerekiyorsa)\n{{toplantiBaskani}}            ........................            ........................\n\nNot: Gündemde Bakanlık temsilcisi bulunmasını gerektiren konular (ör. sermaye artırımı, merkez nakli, unvan ve faaliyet değişikliği) varsa ilgili İl Ticaret Müdürlüğünden temsilci istenir."
       }
     },
     "hazirun": {
       "ad": "Hazır bulunanlar listesi",
       "metin": {
-        "ltd": "{{unvan}}\n{{gkTarihiSon}} TARİHLİ OLAĞANÜSTÜ GENEL KURUL TOPLANTISINDA HAZIR BULUNANLAR LİSTESİ\n\n{{hazirunSatirlari}}\n\nToplam sermaye: {{sermaye}} TL    Toplantıda temsil edilen: {{temsilEdilen}} TL\n\nToplantı Başkanı: {{toplantiBaskani}}        İmza:",
-        "as": "{{unvan}}\n{{gkTarihiSon}} TARİHLİ OLAĞANÜSTÜ GENEL KURUL TOPLANTISINDA HAZIR BULUNANLAR LİSTESİ\n\n{{hazirunSatirlari}}\n\nToplam sermaye: {{sermaye}} TL    Toplantıda temsil edilen: {{temsilEdilen}} TL\n\nToplantı Başkanı: {{toplantiBaskani}}        İmza:"
+        "ltd": "{{unvan}}\n{{gkTarihiSon}} TARİHLİ {{TOPLANTI_TURU}} GENEL KURUL TOPLANTISINDA HAZIR BULUNANLAR LİSTESİ\n\n{{hazirunSatirlari}}\n\nToplam sermaye: {{sermaye}} TL    Toplantıda temsil edilen: {{temsilEdilen}} TL\n\nToplantı Başkanı: {{toplantiBaskani}}        İmza:",
+        "as": "{{unvan}}\n{{gkTarihiSon}} TARİHLİ {{TOPLANTI_TURU}} GENEL KURUL TOPLANTISINDA HAZIR BULUNANLAR LİSTESİ\n\n{{hazirunSatirlari}}\n\nToplam sermaye: {{sermaye}} TL    Toplantıda temsil edilen: {{temsilEdilen}} TL\n\nToplantı Başkanı: {{toplantiBaskani}}        İmza:"
       }
     },
     "tadil": {
@@ -1509,6 +1663,10 @@
     "istek_listesi": {
       "ad": "Müşteriden istenecekler listesi",
       "metin": "{{unvanSon}}\nİŞLEM: {{islemAdlari}}\n\nSAYIN MÜŞTERİMİZ,\nİşleminiz için aşağıdaki belgeleri ve bilgileri ofisimize iletmenizi rica ederiz:\n\n{{musteriListesi}}\n\nOfisimizce hazırlanacaklar (imzanız gerekecek):\n{{hazirlaListesi}}\n\nNoter / banka / müdürlükte yapılacaklar:\n{{disListesi}}"
+    },
+    "faaliyet_raporu": {
+      "ad": "Yıllık faaliyet raporu",
+      "metin": "{{unvan}}\n{{donemler}} FAALİYET DÖNEMİ / DÖNEMLERİ YILLIK FAALİYET RAPORU\n\nŞirketin unvanı : {{unvan}}\nTicaret sicil no: {{sicilNo}}   MERSİS no: {{mersis}}\nMerkez adresi   : {{adresSon}}\nSermaye         : {{sermaye}} TL\nOrtaklık yapısı :\n{{ortaklar}}\nMüdür(ler) / yönetim kurulu: {{ibraEdilenlerSon}}\n\n1. Şirketin faaliyet konusu ve dönem içindeki faaliyetleri: ..........\n2. Finansal durum (aktif toplamı, özkaynak, net satışlar, dönem kâr/zararı): ..........\n3. Dönem içinde yapılan yatırımlar ve önemli olaylar: ..........\n4. Kâr / zarar hakkında öneri: {{karZarar}}\n\nMüdür(ler) / Yönetim Kurulu\n{{ibraEdilenlerSon}}\nİmza"
     }
   },
   "uyum": {

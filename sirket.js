@@ -139,6 +139,28 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
   v.ortakAdlari = ortakAdlari.join(', ');
   v.ortakImzalari = ortakAdlari.map(ad => `${ad}\nİmza`).join('\n\n');
 
+  // Olağan genel kurul: toplantı türü, dönemler, ibra edilenler
+  const olaganVar = seciliIds.has('olagan');
+  const norm = x => String(x || '').trim().toLocaleLowerCase('tr');
+  v.toplantiTuru = olaganVar ? 'olağan' : 'olağanüstü';
+  v.TOPLANTI_TURU = olaganVar ? 'OLAĞAN' : 'OLAĞANÜSTÜ';
+  let donemListe = [];
+  if (olaganVar) {
+    donemListe = String(v.donemler || '').split(',').map(x => x.trim()).filter(Boolean);
+    if (!donemListe.length) eksikSet.add('donemler');
+    if (!v.karZarar) v.karZarar = D?.alanlar?.karZarar?.varsayilan || '';
+    if (!v.denetimRaporu) v.denetimRaporu = D?.alanlar?.denetimRaporu?.varsayilan || 'hayır';
+    v.ibraEdilenlerSon = v.ibraEdilenler || v.basvuran || '';
+    const buyukDonem = (donemListe.length ? donemListe.join(', ') : '..........').toLocaleUpperCase('tr');
+    v.donemBaslik = ` (${buyukDonem} FAALİYET DÖNEM${donemListe.length > 1 ? 'LERİ' : 'İ'})`;
+  } else {
+    v.donemBaslik = '';
+  }
+  const denetimli = norm(v.denetimRaporu) === 'evet';
+  const ibraAdlari = String(v.ibraEdilenlerSon || '').split(',').map(norm).filter(Boolean);
+  const ibraOrtak = ibraAdlari.some(a => ortakAdlari.some(o => norm(o) === a));
+  v.ibraOyNotu = ibraOrtak ? ' (ibra edilen ortak kendi ibrasında oy kullanmamıştır)' : '';
+
   // Hazır bulunanlar listesi satırları ve temsil edilen sermaye
   const trSayi = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
   let toplamPay = 0;
@@ -172,6 +194,7 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     for (const bId of (c.belgeler?.[tur] || [])) belgeEkle(bId, c.ad);
     for (const bId of (c.cikar || [])) belgeMap.delete(bId);
   }
+  if (olaganVar && !denetimli) belgeMap.delete('denetim_raporu');
   const belgeler = Array.from(belgeMap.values())
     .map((b, i) => ({ b, i }))
     .sort((x, y) => ((x.b.sira ?? 90) - (y.b.sira ?? 90)) || (x.i - y.i))
@@ -184,28 +207,45 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
   // Karar maddelerini toplama
   const gkRaw = [];
   const gkGundem = [];
+  const gkOy = [];
+  const OY = 'oybirliğiyle karar verildi';
   const kombiYapildi = new Set();
+  const olaganIslem = seciliIslemler.find(i => i.id === 'olagan');
+  if (olaganIslem) {
+    for (const d of (donemListe.length ? donemListe : ['..........'])) {
+      const vd = { ...v, donem: d };
+      for (const m of (olaganIslem.donemMaddeleri || [])) {
+        if (m.kosul === 'denetim' && !denetimli) continue;
+        gkRaw.push(doldur(metinAl(m.kararMetni), vd, eksikSet));
+        gkGundem.push(doldur(metinAl(m.gundem), vd, eksikSet));
+        gkOy.push(m.ibra && ibraOrtak ? 'ibra edilen ortağın kendi ibrasında oyu kullanılmadan, katılanların oybirliğiyle karar verildi' : OY);
+      }
+    }
+  }
   for (const islem of seciliIslemler) {
-    if (islem.karar?.[tur] !== 'gk') continue;
+    if (islem.id === 'olagan' || islem.karar?.[tur] !== 'gk') continue;
     const c = kombinasyonlar.find(k => k.islemler.includes(islem.id));
     if (c) {
       if (kombiYapildi.has(c)) continue;
       kombiYapildi.add(c);
       const raw = metinAl(c.kararMetni);
-      if (raw) gkRaw.push(doldur(raw, v, eksikSet));
+      if (raw) { gkRaw.push(doldur(raw, v, eksikSet)); gkOy.push(OY); }
       gkGundem.push(doldur(c.gundem || c.ad, v, eksikSet));
       continue;
     }
     const raw = metinAl(islem.kararMetni);
     if (raw) {
       gkRaw.push(doldur(raw, v, eksikSet));
+      gkOy.push(OY);
       gkGundem.push(doldur(metinAl(islem.gundem) || islem.ad, v, eksikSet));
     }
   }
+  const HARF = 'abcçdefgğhıijklmnoöprsştuüvyz';
+  const harf = i => (i < HARF.length ? HARF[i] : HARF[Math.floor(i / HARF.length) - 1] + HARF[i % HARF.length]);
   v.gundemListesi = gkGundem.length
-    ? ['Açılış ve toplantı başkanının seçimi', ...gkGundem, 'Dilek ve temenniler'].map((g, i) => `   ${'abcçdefgğhıijklmnoöprsştuüvyz'[i]}) ${g}`).join('\n')
+    ? ['Açılış ve toplantı başkanının seçimi', ...gkGundem, 'Dilek ve temenniler'].map((g, i) => `   ${harf(i)}) ${g}`).join('\n')
     : '';
-  v.tutanakMaddeleri = gkRaw.map((m, i) => `${i + 2}. Gündemin (${"abcçdefgğhıijklmnoöprsştuüvyz"[i + 1]}) bendi gereğince; ${m.trim().replace(/,\s*$/, '')} oybirliğiyle karar verildi.`).join('\n');
+  v.tutanakMaddeleri = gkRaw.map((m, i) => `${i + 2}. Gündemin (${harf(i + 1)}) bendi gereğince; ${m.trim().replace(/,\s*$/, '')}${gkOy[i] && gkOy[i] !== OY ? ', ' : ' '}${gkOy[i] || OY}.`).join('\n');
   v.sonGundemNo = String(gkRaw.length + 2);
 
   const yonRaw = [];
@@ -320,6 +360,7 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
   if (yonRaw.length) sablonEkle('yon_karar', { maddeler: yonMetin });
   if (gkRaw.length) sablonEkle('gk_karar', { maddeler: gkMetin });
   if (gkRaw.length && belgeSet.has('hazirun')) sablonEkle('hazirun');
+  if (olaganVar && belgeSet.has('faaliyet_raporu')) sablonEkle('faaliyet_raporu');
   if (tadiller.length) sablonEkle('tadil');
   if (belgeSet.has('taahhutname')) sablonEkle('taahhutname');
   if (belgeSet.has('devir_sozlesmesi')) sablonEkle('devir_sozlesmesi');
@@ -394,6 +435,7 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     'ortakAdlari', 'ortakImzalari', 'kararlar', 'islemListesi', 'ekler',
     'tadilMaddeleri', 'islemAdlari', 'musteriListesi', 'hazirlaListesi',
     'disListesi', 'maddeler', 'kisi', 'kisiTckn', 'kisiAdres', 'gorev',
+    'toplantiTuru', 'TOPLANTI_TURU', 'donemBaslik', 'ibraOyNotu', 'ibraEdilenlerSon', 'donem',
     'gundemListesi', 'tutanakMaddeleri', 'sonGundemNo', 'hazirunSatirlari', 'temsilEdilen'
   ]);
   if (eksikSet.has('gkTarihiSon')) eksikSet.add('gkTarihi');

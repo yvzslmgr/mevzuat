@@ -21,6 +21,11 @@ a{color:var(--acc-ink)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center}
+#micTop{flex:none;margin-left:auto;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:15px;font-weight:600;color:var(--ink)}
+#micTop[aria-pressed="true"]{background:#c0392b;color:#fff;border-color:#c0392b}
+#micTop[hidden],#safTop[hidden],#vbar[hidden]{display:none}
+#safTop{flex:none;margin-left:auto;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none;border:1px solid var(--acc);border-radius:12px;padding:8px 10px}
+#vbar{position:sticky;top:65px;z-index:4;background:var(--mist);border-bottom:1px solid var(--line);padding:6px 16px;font-size:12px;color:var(--mute)}
 #back{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:20px;line-height:1}
 #back[hidden]{display:none}
 #crumb{flex:1;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -370,7 +375,10 @@ pre.doc {
 <header>
   <button id="back" hidden aria-label="Geri">‹</button>
   <div id="crumb"><b>Mevzuat kütüphanesi</b></div>
+  <button id="micTop" type="button" aria-pressed="false" aria-label="Sesli komut" hidden>🎤 Komut</button>
+  <a id="safTop" href="https://yvzslmgr.github.io/mevzuat/" target="_blank" rel="noopener" hidden>🎤 Safari'de aç</a>
 </header>
+<div id="vbar" hidden></div>
 <main id="view"><p class="load">Kütüphane yükleniyor…</p></main>
 <nav id="pn" hidden>
   <button id="prev" aria-label="Önceki madde">‹ Önceki<span id="prevL"></span></button>
@@ -628,11 +636,11 @@ const VOICE = { on: false, d: null, rec: null };
 // kendi ses tanıması denenir; çerçeve mikrofon vermezse hata mesajı gösterilir.
 const EMBED = (() => { try { return window.top !== window; } catch { return true; } })();
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-const VOICE_HELP = 'Komutlar: "5 saniye geri", "10 saniye ileri", "baştan başla", "sonraki madde", "önceki madde".';
+const VOICE_HELP = 'Komutlar: "88. madde", "iş kanunu 14. madde", "gelir vergisi kanunu", "VUK genel tebliği 509 sıra no", "5 saniye geri", "10 saniye ileri", "baştan başla", "sonraki madde", "önceki madde".';
 window.claude?.use?.('dictation').then((d) => {
   if (!d) { VOICE.none = true; voiceBtn(); return; }
   VOICE.d = d;
-  d.onFinal(({ text }) => voiceCmd(text));
+  d.onFinal(({ text }) => { voiceLog("duyulan: \"" + text.slice(-40) + "\""); voiceCmd(text) || navCmd(text); });
   d.onState(({ state, reason }) => {
     if (state === 'idle' && VOICE.on) {
       VOICE.on = false;
@@ -772,10 +780,159 @@ function voiceCmd(text) {
 function voiceLog(m) {
   VOICE.logs = [...(VOICE.logs || []), new Date().toLocaleTimeString('tr-TR').slice(0, 8) + ' ' + m].slice(-4);
   const el = $('#ttsDiag'); if (el) el.textContent = VOICE.logs.join('  ·  ');
+  // son komutun sonucu hep görünsün; yanında en son olay
+  if (/^(→|komut:)/.test(m)) VOICE.lastCmd = m;
+  const vb = $('#vbar'); if (vb) { vb.textContent = (VOICE.lastCmd && VOICE.lastCmd !== m ? VOICE.lastCmd + '  ·  ' : '') + m; vb.hidden = !VOICE.on && !/^→/.test(m); }
+}
+// ---- sesli gezinme: kanun / tebliğ / madde ----
+// Sesli gezinme: "88. madde", "iş kanunu 14. madde", "gelir vergisi kanunu", "vuk genel tebliği 509 sıra no"
+const NAV_CARD = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, yirmi: 20, otuz: 30, kirk: 40, elli: 50, altmis: 60, yetmis: 70, seksen: 80, doksan: 90 };
+const NAV_ORD = { birinci: 1, ikinci: 2, ucuncu: 3, dorduncu: 4, besinci: 5, altinci: 6, yedinci: 7, sekizinci: 8, dokuzuncu: 9, onuncu: 10, yirminci: 20, otuzuncu: 30, kirkinci: 40, ellinci: 50, altmisinci: 60, yetmisinci: 70, sekseninci: 80, doksaninci: 90 };
+const NAV_SUF = new Set(['inci', 'nci', 'unci', 'uncu', 'ncu', 'nc', 'ci', 'cu', 'i', 'u', 'ncisi', 'incisi']);
+const NAV_MADDE = new Set(['madde', 'maddesi', 'maddeye', 'maddeyi', 'maddesine', 'maddeyi']);
+const NAV_TAIL = new Set(['git', 'ac', 'gec', 'gidelim', 'lutfen']);
+// Adlarda anlam taşımayan ve konuşmada ek alabilen sözcükler (eşleşmeye katılmaz, ama söylenirse "fazla sözcük" sayılmaz)
+const NAV_STOP = new Set(['ve', 'ile', 'hakkinda', 'bazi', 'yapilmasi', 'kanun', 'kanunu', 'kanununun', 'kanununda', 'kanunun', 'kanunundaki', 'kanunlarda',
+  'degisiklik', 'ihdas', 'edilmesi', 'genel', 'teblig', 'tebligi', 'tebligleri', 'tebliginin', 'yonetmelik', 'yonetmeligi', 'yonetmelikleri',
+  'genelge', 'genelgesi', 'genelgeleri', 'sira', 'no', 'numarali', 'sayili', 'bu', 'su', 'ac', 'git', 'gec', 'lutfen', 'turk']);
+
+const navNorm = (t) => (t || '').toLocaleLowerCase('tr-TR')
+  .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/â/g, 'a').replace(/î/g, 'i')
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+
+const isNumTok = (w) => /^\d+$/.test(w) || w in NAV_CARD || w in NAV_ORD || w === 'yuz' || w === 'yuzuncu' || NAV_SUF.has(w);
+function numFrom(toks) {
+  let total = 0, any = false;
+  for (const w of toks) {
+    if (/^\d+$/.test(w)) { total += +w; any = true; }
+    else if (w === 'yuz' || w === 'yuzuncu') { total = (total || 1) * 100; any = true; }
+    else if (w in NAV_CARD) { total += NAV_CARD[w]; any = true; }
+    else if (w in NAV_ORD) { total += NAV_ORD[w]; any = true; }
+  }
+  return any && total > 0 && total < 2000 ? total : null;
+}
+
+// Sözün sonundaki madde ifadesini bulur: "... 14 maddesi", "... madde 14", "... geçici 67 madde git"
+function tailMadde(w) {
+  let end = w.length;
+  while (end > 0 && NAV_TAIL.has(w[end - 1])) end--;
+  if (!end) return null;
+  if (NAV_MADDE.has(w[end - 1])) { // "88 madde"
+    let s = end - 1;
+    while (s > 0 && isNumTok(w[s - 1])) s--;
+    const n = numFrom(w.slice(s, end - 1));
+    if (n == null) return null;
+    let pre = '';
+    if (s > 0 && (w[s - 1] === 'gecici' || w[s - 1] === 'ek')) { pre = w[s - 1] === 'gecici' ? 'gecici-' : 'ek-'; s--; }
+    return { madde: pre + n, start: s };
+  }
+  let s = end; // "madde 88"
+  while (s > 0 && isNumTok(w[s - 1])) s--;
+  if (s < end && s > 0 && NAV_MADDE.has(w[s - 1])) {
+    const n = numFrom(w.slice(s, end));
+    if (n == null) return null;
+    let st = s - 1, pre = '';
+    if (st > 0 && (w[st - 1] === 'gecici' || w[st - 1] === 'ek')) { pre = w[st - 1] === 'gecici' ? 'gecici-' : 'ek-'; st--; }
+    return { madde: pre + n, start: st };
+  }
+  return null;
+}
+
+const sig = (name) => navNorm(name).split(' ').filter((x) => x && !NAV_STOP.has(x) && x.length > 1);
+// söylenen sözcük adın sözcüğüyle eşleşir mi (ek almış hâli de: "vergisinin" ~ "vergisi")
+const wm = (spoken, w) => spoken === w || (w.length >= 3 && spoken.startsWith(w)) || (spoken.length >= 4 && w.startsWith(spoken));
+
+// rest: hedef adını içeren sözcükler; hepsi bir adla açıklanmalı (okuyucu metni yanlışlıkla gezinme sanılmasın)
+function findTarget(rest, ix) {
+  if (!rest.length) return null;
+  const docWord = rest.some((x) => /^(teblig|yonetmelik|genelge)/.test(x));
+  const num = rest.find((x) => /^\d+$/.test(x));
+  // "5510 sayılı kanun"
+  const si = rest.indexOf('sayili');
+  if (si > 0 && /^\d+$/.test(rest[si - 1])) { const l = ix.laws.find((x) => String(x.no) === rest[si - 1]); if (l) return { kind: 'law', obj: l }; }
+  const cands = [];
+  const consider = (kind, obj, name, short) => {
+    const sw = sig(name), sh = navNorm(short || '').replace(/\s+/g, '');
+    const used = new Set();
+    let matched = 0;
+    for (const w of sw) { const i = rest.findIndex((x, j) => !used.has(j) && wm(x, w)); if (i >= 0) { used.add(i); matched++; } }
+    let shortHit = false;
+    if (sh) {
+      const i = rest.findIndex((x, j) => !used.has(j) && (x === sh || (kind === 'law' && sh.endsWith('k') && x === sh.slice(0, -1))));
+      if (i >= 0) { used.add(i); shortHit = true; }
+    }
+    const full = sw.length > 0 && matched === sw.length;
+    // "tebliğ" denmişse seri adındaki tek sözcük de yeter ("kdv genel tebliği")
+    if (!(full || shortHit || matched >= 2 || (kind === 'series' && docWord && matched >= 1))) return;
+    // açıklanamayan sözcük varsa aday değil
+    const extra = rest.filter((x, j) => !used.has(j) && !NAV_STOP.has(x) && !/^\d+$/.test(x) && !/^(teblig|yonetmelik|genelge|kanun)/.test(x));
+    if (extra.length) return;
+    let score = matched * 10 + (full ? 5 : 0) + (shortHit ? 8 : 0);
+    if (docWord === (kind === 'series')) score += 20; // "tebliğ" denmişse seri, denmemişse kanun önce
+    cands.push({ kind, obj, score, sw: sw.length });
+  };
+  for (const l of ix.laws) consider('law', l, l.name, l.short);
+  for (const s of ix.series) consider('series', s, s.name, s.short);
+  if (!cands.length) return null;
+  cands.sort((a, b) => b.score - a.score || a.sw - b.sw);
+  return { ...cands[0], num };
+}
+
+function parseNav(text, ix, curKey) {
+  let w = navNorm(text).split(' ').filter(Boolean);
+  if (!w.length || w.some((x) => /^(saniye|sn|dakika|saniyelik)$/.test(x))) return null;
+  w = w.slice(-8); // okuyucu sesi karışırsa yalnız son sözcükler
+  const m = tailMadde(w);
+  const restAll = m ? w.slice(0, m.start) : w;
+  // hedefi, sondan başlayıp en uzun "temiz" söz öbeğinde ara
+  let t = null;
+  for (let k = restAll.length; k >= 1 && !t; k--) t = findTarget(restAll.slice(restAll.length - k), ix);
+  if (t && t.kind === 'law') {
+    const key = 'l' + t.obj.no;
+    return m ? { type: 'law', key, madde: m.madde, msg: `${t.obj.name} ${maddeTxt(m.madde)}` } : { type: 'law', key, msg: t.obj.name };
+  }
+  if (t && t.kind === 'series') {
+    const s = t.obj;
+    if (s.docs.length === 1) {
+      const d = s.docs[0];
+      return m ? { type: 'doc', key: d.key, madde: m.madde, msg: `${s.name} ${maddeTxt(m.madde)}` } : { type: 'doc', key: d.key, msg: s.name };
+    }
+    if (t.num) {
+      const d = s.docs.find((x) => String(x.sira) === String(+t.num));
+      if (!d) return { type: 'reject', msg: `${s.name}: ${t.num} sıra no bulunamadı` };
+      return m ? { type: 'doc', key: d.key, madde: m.madde, msg: `${s.short} ${t.num} ${maddeTxt(m.madde)}` } : { type: 'doc', key: d.key, msg: `${s.short} ${t.num} sıra no` };
+    }
+    return { type: 'series', id: s.id, msg: s.name };
+  }
+  if (!m) return null;
+  // yalnız madde: öncesinde açıklanamayan sözcük varsa (okuyucu metni) yine de kabul edilir, ama madde sözün sonunda olmalı
+  if (!curKey) return { type: 'reject', msg: 'Önce bir kanun açın ya da kanun adını da söyleyin' };
+  return { type: 'madde', key: curKey, madde: m.madde, msg: maddeTxt(m.madde) };
+}
+const maddeTxt = (h) => (h.startsWith('gecici-') ? `geçici ${h.slice(7)}. madde` : h.startsWith('ek-') ? `ek ${h.slice(3)}. madde` : `${h}. madde`);
+// Kanun, tebliğ ya da madde söylenince oraya gider; madde yoksa söyler. Okuma açıksa yeni yerde sürer.
+function navCmd(text) {
+  if (!IDX) return false;
+  const cur = (decodeURIComponent(location.hash.slice(1)).match(/^([ltyg]\d+)/) || [])[1] || null;
+  const r = parseNav(text, IDX, cur);
+  if (!r) return false;
+  if (r.type === 'reject') { voiceLog('→ ' + r.msg); return true; }
+  if (r.type === 'series') { voiceLog('→ ' + r.msg); go('s-' + r.id); return true; }
+  if (!r.madde) { voiceLog('→ ' + r.msg); go(r.key); return true; }
+  voiceLog('→ ' + r.msg + ' aranıyor');
+  getDoc(r.key).then((d) => {
+    const a = d.articles.find((x) => x.h === r.madde);
+    if (a) { voiceLog('→ ' + r.msg); go(r.key + '-' + a.h); } else voiceLog('→ ' + r.msg + ' bulunamadı');
+  }, (e) => voiceLog('→ açılamadı: ' + e.message));
+  return true;
 }
 function voiceBtn() {
+  const top = $('#micTop'), st = $('#safTop');
+  if (top) { top.hidden = !voiceAvail(); top.title = VOICE_HELP; top.setAttribute('aria-pressed', VOICE.on ? 'true' : 'false'); top.textContent = VOICE.on ? '🎤 Dinliyor' : '🎤 Komut'; }
+  if (st) { st.hidden = !(EMBED && VOICE.none && !VOICE.d); st.href = PAGES_URL + location.hash; }
+  const vb = $('#vbar'); if (vb && !VOICE.on) vb.hidden = true;
   const b = $('#ttsMic'); if (!b) return;
-  b.hidden = !voiceAvail();
+  b.hidden = true; // mikrofon artık üst çubukta (her sayfada)
   // Claude telefon uygulaması sayfalara mikrofon vermez: nedenini söyle
   const out = $('#ttsSafari');
   if (out) { out.hidden = !(EMBED && VOICE.none && !VOICE.d); out.href = PAGES_URL + location.hash; }
@@ -808,7 +965,7 @@ function voiceStart() {
       const run = () => {
         // Önce bütün söz, sonra sondaki 2-6 sözcük denenir ("merhaba 5 saniye geri", okuyucu sesi + komut)
         const w = t.split(/\s+/);
-        let ok = voiceCmd(t);
+        let ok = voiceCmd(t) || navCmd(t);
         VOICE.off = all.length; // denenen kısım bir daha denenmez; sonraki komut temiz başlar
         if (!ok && w.length <= 6) ttsUi(`🎤 Anlaşılmadı: "${t}"`);
       };
@@ -1673,6 +1830,10 @@ addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) (dx < 0 ? $('#next') : $('#prev')).click();
 }, { passive: true });
 addEventListener('hashchange', route);
+// üst çubuktaki mikrofon her sayfada: kütüphanede de kanun/tebliğ/madde söylenerek gezilir
+$('#micTop').addEventListener('click', () => (VOICE.on ? voiceStop() : voiceStart()));
+addEventListener('hashchange', voiceBtn);
+voiceBtn();
 addEventListener('claude:export', (e) => e.detail.setRows('#view', exportRows));
 window.claude?.hot?.snapshot?.(() => ({ q }));
 const start = (d) => { if (d?.q) q = d.q; route(); };
