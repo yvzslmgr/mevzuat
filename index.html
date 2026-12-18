@@ -640,7 +640,7 @@ const VOICE_HELP = 'Komutlar: "88. madde", "iş kanunu 14. madde", "gelir vergis
 window.claude?.use?.('dictation').then((d) => {
   if (!d) { VOICE.none = true; voiceBtn(); return; }
   VOICE.d = d;
-  d.onFinal(({ text }) => { voiceLog("duyulan: \"" + text.slice(-40) + "\""); voiceCmd(text) || navCmd(text); });
+  d.onFinal(({ text }) => { if (VOICE.handled) return; voiceLog("duyulan: \"" + text.slice(-40) + "\""); voiceCmd(text) || navCmd(text); });
   d.onState(({ state, reason }) => {
     if (state === 'idle' && VOICE.on) {
       VOICE.on = false;
@@ -774,11 +774,13 @@ function voiceCmd(text) {
   else if (r.action === 'next') $('#next').click();
   else if (r.action === 'prev') $('#prev').click();
   setTimeout(() => ttsUi('🎤 ' + r.msg), 400); // okuyucu başlarken mesaj satırını siler; onay sonra yazılır
+  if (r.action !== 'reject') voiceDone();
   return true;
 }
 // iPhone'da neyin takıldığını görmek için son birkaç olay ekranda (küçük gri satır)
 function voiceLog(m) {
   VOICE.logs = [...(VOICE.logs || []), new Date().toLocaleTimeString('tr-TR').slice(0, 8) + ' ' + m].slice(-4);
+  document.documentElement.dataset.vlog = VOICE.logs.join(' | '); // otomatik test bu kaydı okur
   const el = $('#ttsDiag'); if (el) el.textContent = VOICE.logs.join('  ·  ');
   // son komutun sonucu hep görünsün; yanında en son olay
   if (/^(→|komut:)/.test(m)) VOICE.lastCmd = m;
@@ -917,12 +919,12 @@ function navCmd(text) {
   const r = parseNav(text, IDX, cur);
   if (!r) return false;
   if (r.type === 'reject') { voiceLog('→ ' + r.msg); return true; }
-  if (r.type === 'series') { voiceLog('→ ' + r.msg); go('s-' + r.id); return true; }
-  if (!r.madde) { voiceLog('→ ' + r.msg); go(r.key); return true; }
+  if (r.type === 'series') { voiceLog('→ ' + r.msg); go('s-' + r.id); voiceDone(); return true; }
+  if (!r.madde) { voiceLog('→ ' + r.msg); go(r.key); voiceDone(); return true; }
   voiceLog('→ ' + r.msg + ' aranıyor');
   getDoc(r.key).then((d) => {
     const a = d.articles.find((x) => x.h === r.madde);
-    if (a) { voiceLog('→ ' + r.msg); go(r.key + '-' + a.h); } else voiceLog('→ ' + r.msg + ' bulunamadı');
+    if (a) { voiceLog('→ ' + r.msg); go(r.key + '-' + a.h); voiceDone(); } else voiceLog('→ ' + r.msg + ' bulunamadı');
   }, (e) => voiceLog('→ açılamadı: ' + e.message));
   return true;
 }
@@ -941,6 +943,7 @@ function voiceBtn() {
   b.textContent = VOICE.on ? '🎤 Dinliyor' : '🎤 Komut';
 }
 function voiceStart() {
+  VOICE.lastCmd = ''; VOICE.handled = false; // önceki komutun sonucu yeni dinlemede görünmesin
   VOICE.on = true; voiceBtn(); ttsUi(VOICE_HELP);
   if (VOICE.d) {
     // tıklamanın içinde, beklemeden çağrılmalı
@@ -957,6 +960,7 @@ function voiceStart() {
     r.onstart = () => { VOICE.ri = -1; VOICE.off = 0; voiceLog('dinleme başladı'); }; // yeniden başlayınca sonuç sırası sıfırdan başlar
     r.onaudiostart = () => { voiceLog('mikrofon açık'); VOICE.heard = true; clearTimeout(VOICE.wd); ttsUi('🎤 Dinliyorum. ' + VOICE_HELP); };
     r.onresult = (e) => {
+      if (VOICE.handled) return;
       const i = e.results.length - 1, res = e.results[i], all = res[0].transcript || '';
       voiceLog('duyulan: "' + all.slice(-40) + '"' + (res.isFinal ? ' (kesin)' : ''));
       if (VOICE.ri !== i || all.length < VOICE.off) { VOICE.ri = i; VOICE.off = 0; } // tanıma metni sıfırladıysa baştan
@@ -988,6 +992,19 @@ function voiceStart() {
   // (izin penceresi açık kalabilir: süre uzun tutuldu; yalnız Claude çerçevesinde)
   if (EMBED) VOICE.wd = setTimeout(() => { if (VOICE.on && !VOICE.heard) { voiceStop(); ttsUi('Mikrofon açılamadı: Claude bu görünümde mikrofon vermiyor.'); } }, 12000);
   try { VOICE.rec.start(); } catch (e) { clearTimeout(VOICE.wd); VOICE.on = false; voiceBtn(); ttsUi('Mikrofon açılamadı (' + (e.message || e) + ').'); }
+}
+// Komut yerine getirilince dinleme kendiliğinden kapanır (kullanıcı isteği); sonuç birkaç saniye görünür.
+// Komut uygulanamadıysa (ör. "20 saniye geri alınamaz", madde yok) dinleme açık kalır, yeniden söylenebilir.
+function voiceDone() {
+  VOICE.handled = true; // kapanırken tanıma aynı sözü bir daha gönderebilir: ikinci kez uygulanmasın
+  setTimeout(() => {
+    if (VOICE.on) voiceStop();
+    const vb = $('#vbar');
+    if (vb && VOICE.lastCmd) {
+      vb.textContent = VOICE.lastCmd; vb.hidden = false;
+      clearTimeout(VOICE.hideT); VOICE.hideT = setTimeout(() => { if (!VOICE.on) vb.hidden = true; }, 4000);
+    }
+  }, 250);
 }
 function voiceStop() {
   VOICE.on = false; voiceBtn(); ttsUi('');
