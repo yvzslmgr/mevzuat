@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mevzuat">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mevzuat kütüphanesi</title>
+<meta name="claude:search" content="Türk vergi, ticaret ve sosyal güvenlik kanunları ile vergi tebliğleri, SGK genelge ve yönetmelikleri ile iş hukuku yönetmeliklerini madde madde okumak için bir mevzuat kütüphanesi. Belgeler GİB, Şirket, SGK ve Teşvik klasörlerinde; kanun, tebliğ ya da yönetmelik açılınca madde veya bölüm listesi gelir, metin ileri ve geri düğmeleriyle gezilir, metin içinde arama yapılır. Beyaz zemin, yeşil vurgulu sade bir okuma ekranı; kanun okuyucu, tebliğ arşivi, mevzuat rehberi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f2ec);--mute:light-dark(#5b6168,#9db3a6);--line:light-dark(#e3e6e8,#1d3328);--mist:light-dark(#eafaf2,#0d2419);--acc:#00a862;--acc-ink:light-dark(#00804b,#3fd394);--card:light-dark(#fff,#0b1d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+a{color:var(--acc-ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;gap:10px;align-items:center}
+#back{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:20px;line-height:1}
+#back[hidden]{display:none}
+#crumb{flex:1;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#crumb b{color:var(--ink);font-weight:600}
+#crumb a{color:inherit;text-decoration:none}
+#crumb a:hover{color:var(--acc-ink)}
+
+main{max-width:860px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+.hero{background:var(--acc);color:#fff;margin:-20px calc(-1*max(16px,env(safe-area-inset-left))) 24px;padding:28px max(16px,env(safe-area-inset-left)) 26px}
+.hero h1{font-size:clamp(32px,6vw,48px);color:#fff}
+.hero p{margin:8px 0 0;max-width:60ch;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.tile{display:block;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;cursor:pointer;text-decoration:none;color:var(--ink);min-height:44px}
+.tile:hover{border-color:var(--acc)}
+.tile h2{font-size:22px}
+.tile p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.tile .n{font-family:"Space Grotesk",sans-serif;font-size:30px;color:var(--acc-ink);line-height:1}
+h2.sec{font-size:18px;margin:28px 0 10px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list a{display:flex;gap:12px;align-items:baseline;padding:12px 4px;text-decoration:none;color:var(--ink);min-height:44px}
+.list a:hover{background:var(--mist)}
+.list .k{flex:none;font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--acc-ink);width:4.2em;overflow-wrap:anywhere}
+.list .t{flex:1}
+.list .s{display:block;color:var(--mute);font-size:14px}
+.list .c{flex:none;color:var(--mute);font-size:14px}
+.grp{font-size:13px;color:var(--mute);padding:16px 4px 6px;border-bottom:1px solid var(--line);font-weight:600}
+.search{display:flex;gap:8px;margin:0 0 14px}
+.search input{flex:1;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px}
+.search input:focus{border-color:var(--acc);outline:none}
+.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+mark{background:light-dark(#c9f3dd,#145c3a);color:inherit;border-radius:3px;padding:0 2px}
+
+.art h1{font-size:clamp(30px,5vw,44px)}
+.art .tt{font-size:20px;margin:8px 0 0;font-family:"Space Grotesk",sans-serif;font-weight:500}
+.art .sec{color:var(--mute);font-size:14px;margin:10px 0 0}
+.art .body{margin-top:20px;font-size:17px;line-height:1.7}
+.art .body p{margin:0 0 12px}
+.art sup{font-size:12px;color:var(--acc-ink)}
+details{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--mist)}
+summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+details ol{margin:0 0 14px;padding-left:1.4em;font-size:14px;color:var(--mute)}
+details li{margin-bottom:8px}
+.src{margin-top:20px;font-size:14px;color:var(--mute)}
+
+nav#pn{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+nav#pn[hidden]{display:none}
+nav#pn button{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:6px}
+nav#pn button span{font-size:12px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav#pn button:disabled{opacity:.4;cursor:default}
+nav#pn #pos{flex:none;align-self:center;font-size:13px;color:var(--mute);min-width:4.5em;text-align:center}
+#next{background:var(--acc)!important;color:#fff;border-color:var(--acc)!important}
+#next span{color:#e6fff2!important}
+.load{color:var(--mute);padding:30px 0}
+h1.pt{font-size:clamp(28px,5vw,40px);margin:4px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--mute)}
+.chips a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--mist);color:var(--acc-ink);text-decoration:none;font-weight:500}
+.note{background:var(--mist);border-radius:12px;padding:14px;margin:16px 0}
+.art .body p.row{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.tts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--mist);font-size:14px}
+.tts button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.tts button[hidden]{display:none}
+.tts #ttsPlay{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tts select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 6px;font:inherit;font-size:14px;max-width:12em}
+.tts select[hidden]{display:none}
+.tts label{display:inline-flex;gap:6px;align-items:center;min-height:40px;cursor:pointer;color:var(--ink)}
+.tts .msg{flex-basis:100%;color:var(--mute);margin:0}
+.tts .msg:empty{display:none}
+.tts-seek-row {display: flex;align-items: center;gap: 8px;flex-basis: 100%;width: 100%;min-height: 44px;}
+.tts-seek-row input[type="range"] {flex: 1;min-height: 44px;margin: 0;cursor: pointer;accent-color: var(--acc);}
+.tts-time {font-size: 13px;color: var(--mute);font-variant-numeric: tabular-nums;min-width: 34px;text-align: center;}
+.tts #ttsSafari{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--acc);color:var(--acc);font-weight:600;text-decoration:none}
+.tts #ttsSafari[hidden]{display:none}
+.tts #ttsMic[aria-pressed="true"]{background:#c0392b;color:#fff;border-color:#c0392b}
+.art .now{background:light-dark(#d6f5e5,#12402b);border-radius:6px;box-shadow:0 0 0 4px light-dark(#d6f5e5,#12402b)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+  <button id="back" hidden aria-label="Geri">‹</button>
+  <div id="crumb"><b>Mevzuat kütüphanesi</b></div>
+</header>
+<main id="view"><p class="load">Kütüphane yükleniyor…</p></main>
+<nav id="pn" hidden>
+  <button id="prev" aria-label="Önceki madde">‹ Önceki<span id="prevL"></span></button>
+  <div id="pos"></div>
+  <button id="next" aria-label="Sonraki madde">Sonraki ›<span id="nextL"></span></button>
+</nav>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TR = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'c', Ğ: 'g', İ: 'i', Ö: 'o', Ş: 's', Ü: 'u' };
+const slug = (s) => String(s).replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => TR[c]).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const fold = (s) => String(s).toLocaleLowerCase('tr').replace(/\*\*/g, '');
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const trDate = (iso) => new Date(iso + 'T12:00').toLocaleDateString('tr', { day: 'numeric', month: 'long', year: 'numeric' });
+
+let IDX = null;
+const DOCS = {};
+let q = '';
+let exportRows = [];
+
+async function getIndex() {
+  if (!IDX) IDX = await (await fetch('data/index.json')).json();
+  return IDX;
+}
+// key: "l213" (kanun), "t19631" (tebliğ), "y13973" (yönetmelik)
+const BUNDLES = {};
+const dateLbl = (d) => (d.kind === 'genelge' ? 'Tarih' : 'Resmî Gazete');
+const srcName = (u) => (/kaysis/.test(u || '') ? 'KAYSİS' : 'mevzuat.gov.tr');
+async function getDoc(key) {
+  if (DOCS[key]) return DOCS[key];
+  let file = key.slice(1);
+  if (key[0] !== 'l') {
+    const s = IDX.series.find((x) => x.docs.some((d) => d.key === key));
+    if (!s) throw new Error('belge bulunamadı');
+    const e = s.docs.find((d) => d.key === key);
+    file = e.file ? e.file.replace(/\.json$/, '') : 's-' + s.id;
+    if (BUNDLES[file]) return prep(key, BUNDLES[file].docs[key]);
+  }
+  const res = await fetch(`data/${file}.json`);
+  if (!res.ok) throw new Error('metin bulunamadı');
+  const reader = res.body?.getReader();
+  let text;
+  if (reader) {
+    const chunks = []; let got = 0; const dec = new TextDecoder();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(dec.decode(value, { stream: true })); got += value.length;
+      const p = $('.load'); if (p) p.textContent = `Metin yükleniyor… ${(got / 1024).toFixed(0)} KB`;
+    }
+    text = chunks.join('') + dec.decode();
+  } else text = await res.text();
+  const d = JSON.parse(text);
+  if (key[0] !== 'l') { BUNDLES[file] = d; return prep(key, d.docs[key]); }
+  return prep(key, d);
+}
+function prep(key, d) {
+  if (!d) throw new Error('belge bulunamadı');
+  d.articles.forEach((a, i) => { a.i = i; a.h = slug(a.id) || 'm' + i; a.f = fold([a.label, a.title, ...a.paras].join(' ')); });
+  return (DOCS[key] = d);
+}
+// Kanun ya da tebliğin özet bilgisi ve konumu (klasör, seri)
+function metaOf(key) {
+  const no = +key.slice(1);
+  if (key[0] === 'l') {
+    const m = IDX.laws.find((l) => l.no === no);
+    return m && { ...m, key, kind: 'kanun', folder: m.folder, parent: null };
+  }
+  for (const s of IDX.series) {
+    const m = s.docs.find((d) => (d.key || 't' + d.no) === key);
+    if (m) return { ...m, key, kind: m.kind || 'teblig', folder: s.folder, parent: s };
+  }
+  return null;
+}
+
+function fmt(t) {
+  return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<sup>[$1]</sup>');
+}
+function hl(t, term) {
+  const e = esc(t);
+  if (!term) return e;
+  const re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  return e.replace(re, (m) => `<mark>${m}</mark>`);
+}
+function crumb(parts) {
+  $('#crumb').innerHTML = parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p[0])}</b>` : `<a href="#${p[1]}">${esc(p[0])}</a>`).join(' › ');
+}
+function setBack(h) { const b = $('#back'); b.hidden = !h; b.dataset.to = h || ''; }
+const folderOf = (id) => IDX.folders.find((x) => x.id === id);
+const lawRow = (l) => `<li><a href="#l${l.no}"><span class="k">${esc(l.short)}</span><span class="t">${esc(l.name)}<span class="s">${l.no} sayılı</span></span><span class="c">${l.count} md.</span></a></li>`;
+const dk = (d) => d.key || 't' + d.no;
+const seriesRow = (s) => s.docs.length === 1
+  ? `<li><a href="#${dk(s.docs[0])}"><span class="k">${esc(s.short)}</span><span class="t">${esc(s.name)}<span class="s">RG ${esc(s.docs[0].rg)}</span></span><span class="c">${s.docs[0].count} md./bl.</span></a></li>`
+  : `<li><a href="#s-${s.id}"><span class="k">${esc(s.short)}</span><span class="t">${esc(s.name)}</span><span class="c">${s.docs.length} belge</span></a></li>`;
+const docRow = (d) => `<li><a href="#${dk(d)}"><span class="k">${esc(d.siraTxt ?? d.sira ?? d.short)}</span><span class="t">${esc(d.name)}${d.rg ? `<span class="s">${dateLbl(d)} ${esc(d.rg)}</span>` : ''}${d.external ? '<span class="s">metin yalnız resmî kaynakta</span>' : ''}</span><span class="c">${d.count > 1 ? d.count + ' bl.' : ''}</span></a></li>`;
+const unitKey = (a) => a.label ? a.label.replace(/^(.*?)Madde\s*/, (m, p) => p ? p.trim() + ' ' : '') : '·';
+
+// ---------- görünümler ----------
+async function home() {
+  const ix = await getIndex();
+  crumb([['Mevzuat kütüphanesi']]); setBack('');
+  const recent = store.get('mevzuat.recent', []);
+  const all = ix.series.flatMap((s) => s.docs);
+  const nOf = (k) => all.filter((d) => (d.kind || 'teblig') === k).length;
+  const nT = nOf('teblig'), nY = nOf('yonetmelik'), nG = nOf('genelge');
+  $('#view').innerHTML = `
+    <section class="hero"><h1>Mevzuat kütüphanesi</h1>
+    <p>${ix.laws.length} kanun (${ix.laws.reduce((s, l) => s + l.count, 0).toLocaleString('tr')} madde), ${nT} tebliğ, ${nY} yönetmelik${nG ? ` ve ${nG} genelge` : ''}. Metinler mevzuat.gov.tr ve KAYSİS'ten ${esc(trDate(ix.fetched))} tarihinde alındı.</p></section>
+    <div class="grid">${ix.folders.map((f) => {
+      const nl = ix.laws.filter((l) => l.folder === f.id).length;
+      const nt = ix.series.filter((s) => s.folder === f.id).reduce((n, s) => n + s.docs.length, 0);
+      return `<a class="tile" href="#k-${f.id}"><div class="n">${nl + nt}</div><h2>${esc(f.name)}</h2><p>${nl} kanun${nt ? ` · ${nt} diğer belge` : ''} · ${esc(f.desc)}</p></a>`;
+    }).join('')}</div>
+    ${recent.length ? `<h2 class="sec">Son okunanlar</h2><ul class="list">${recent.map((r) => `<li><a href="#${esc(r.h)}"><span class="k">${esc(r.short)}</span><span class="t">${esc(r.label)}<span class="s">${esc(r.title)}</span></span></a></li>`).join('')}</ul>` : ''}`;
+  exportRows = ix.laws.map((l) => ({ Kanun: `${l.no} sayılı ${l.name}`, Kısaltma: l.short, Madde: String(l.count), Kaynak: l.source }));
+}
+
+async function folder(id) {
+  const ix = await getIndex();
+  const f = folderOf(id);
+  if (!f) return home();
+  crumb([['Kütüphane', 'home'], [f.name]]); setBack('home');
+  const laws = ix.laws.filter((l) => l.folder === id);
+  const ser = ix.series.filter((s) => s.folder === id);
+  $('#view').innerHTML = `<h1 class="pt">${esc(f.name)}</h1><p class="hint">${esc(f.desc)}</p>
+    <h2 class="sec">Kanunlar</h2><ul class="list">${laws.map(lawRow).join('')}</ul>
+    ${ser.length ? `<h2 class="sec">Tebliğ ve yönetmelikler</h2><ul class="list">${ser.map(seriesRow).join('')}</ul>` : ''}`;
+  exportRows = [...laws.map((l) => ({ Mevzuat: `${l.no} sayılı ${l.name}`, Tür: 'Kanun' })), ...ser.map((s) => ({ Mevzuat: s.name, Tür: `${s.docs.length} belge` }))];
+}
+
+async function series(id) {
+  const ix = await getIndex();
+  const s = ix.series.find((x) => x.id === id);
+  if (!s) return home();
+  const f = folderOf(s.folder);
+  crumb([['Kütüphane', 'home'], [f.name, 'k-' + f.id], [s.short]]); setBack('k-' + f.id);
+  $('#view').innerHTML = `<h1 class="pt">${esc(s.name)}</h1>
+    <p class="hint">${s.docs.length} belge${s.fixed ? '' : ', en yeniden eskiye'} · ilgili kanun: <a href="#l${s.law}">${esc(ix.laws.find((l) => l.no === s.law)?.name || s.law)}</a></p>
+    <form class="search" id="sf"><input id="q" type="search" placeholder="Sıra no veya kelime" autocomplete="off" aria-label="Bu grupta ara" value="${esc(q)}"></form>
+    <div id="arts"></div>`;
+  const draw = () => {
+    const t = fold(q.trim());
+    const list = !t ? s.docs : s.docs.filter((d) => String(d.sira) === t || fold(d.name + ' ' + d.rg + ' ' + d.short).includes(t));
+    $('#arts').innerHTML = `<ul class="list">${list.map(docRow).join('') || '<li class="grp">Sonuç yok</li>'}</ul>`;
+    exportRows = list.map((d) => ({ Belge: d.name, Tarih: d.rg, Kaynak: d.source }));
+  };
+  draw();
+  $('#q').addEventListener('input', (e) => { q = e.target.value; draw(); });
+  $('#sf').addEventListener('submit', (e) => { e.preventDefault(); const a = $('#arts a'); if (a) location.hash = a.getAttribute('href'); });
+}
+
+async function doc(key) {
+  const ix = await getIndex();
+  const meta = metaOf(key);
+  if (!meta) return home();
+  const f = folderOf(meta.folder);
+  const up = meta.parent && meta.parent.docs.length > 1 ? ['s-' + meta.parent.id, meta.parent.short] : ['k-' + f.id, f.name];
+  crumb(meta.parent && meta.parent.docs.length > 1 ? [['Kütüphane', 'home'], [f.name, 'k-' + f.id], [up[1], up[0]], [meta.short]] : [['Kütüphane', 'home'], [f.name, 'k-' + f.id], [meta.short]]);
+  setBack(up[0]);
+  $('#view').innerHTML = `<p class="load">Metin yükleniyor…</p>`;
+  const d = await getDoc(key);
+  if (location.hash !== '#' + key) return;
+  if (d.articles.length === 1) { location.replace('#' + key + '-' + d.articles[0].h); return; }
+  const rel = meta.kind === 'kanun' ? ix.series.filter((s) => s.law === meta.no) : [];
+  const unit = d.mode === 'baslik' ? 'bölüm' : 'madde';
+  $('#view').innerHTML = `
+    <h1 class="pt">${esc(meta.name)}</h1>
+    <p class="hint">${meta.kind === 'kanun' ? `${meta.no} sayılı · ` : meta.rg ? `${dateLbl(meta)} ${esc(meta.rg)} · ` : ''}${d.articles.length} ${unit} · <a href="${esc(d.source)}" target="_blank" rel="noopener">${srcName(d.source)}</a></p>
+    ${rel.length ? `<div class="chips"><span>İlgili tebliğ ve yönetmelikler:</span>${rel.map((s) => `<a href="#${s.docs.length === 1 ? dk(s.docs[0]) : 's-' + s.id}">${esc(s.name)}</a>`).join('')}</div>` : ''}
+    <form class="search" id="sf"><input id="q" type="search" placeholder="${unit === 'madde' ? 'Madde no (ör. 29)' : 'Bölüm no (ör. 2.1)'} veya kelime ara" autocomplete="off" aria-label="Metinde ara" value="${esc(q)}"></form>
+    <div id="arts"></div>`;
+  const draw = () => {
+    const term = q.trim();
+    const t = fold(term);
+    let list = d.articles, mode = '';
+    if (t) {
+      const num = t.match(/^[\divx]+([./][\da-zçğıöşü]+)*\.?$/);
+      if (num) {
+        const n = t.replace(/\.$/, '');
+        list = d.articles.filter((a) => { const l = fold(a.label); return l === n || l.endsWith('madde ' + n) || l === 'madde ' + n; });
+        mode = 'no';
+      }
+      if (!num || !list.length) { list = d.articles.filter((a) => a.f.includes(t)); mode = 'text'; }
+    }
+    let html = '', grp = null;
+    for (const a of list) {
+      if (!t && a.section !== grp) { grp = a.section; if (grp) html += `<li class="grp">${esc(grp)}</li>`; }
+      let sn = '';
+      if (mode === 'text') {
+        const p = a.paras.join(' ').replace(/\*\*/g, '');
+        const at = fold(p).indexOf(t);
+        if (at >= 0) sn = (at > 60 ? '…' : '') + p.slice(Math.max(0, at - 60), at + 90) + '…';
+      }
+      html += `<li><a href="#${key}-${a.h}"><span class="k">${esc(unitKey(a))}</span><span class="t">${hl(a.title || '—', mode === 'text' ? term : '')}${sn ? `<span class="s">${hl(sn, term)}</span>` : ''}</span></a></li>`;
+    }
+    $('#arts').innerHTML = (t ? `<p class="hint">${list.length} sonuç</p>` : '') + `<ul class="list">${html || '<li class="grp">Sonuç yok</li>'}</ul>`;
+    exportRows = list.map((a) => ({ No: a.label, Başlık: a.title, Bölüm: a.section }));
+  };
+  draw();
+  $('#q').addEventListener('input', (e) => { q = e.target.value; draw(); });
+  $('#sf').addEventListener('submit', (e) => { e.preventDefault(); const a = $('#arts a'); if (a) location.hash = a.getAttribute('href'); });
+}
+
+async function article(key, h) {
+  const ix = await getIndex();
+  const meta = metaOf(key);
+  if (!meta) return home();
+  $('#view').innerHTML = `<p class="load">Metin yükleniyor…</p>`;
+  const d = await getDoc(key);
+  const a = d.articles.find((x) => x.h === h);
+  if (!a) return doc(key);
+  const f = folderOf(meta.folder);
+  const single = d.articles.length === 1;
+  const parentHash = single ? (meta.parent && meta.parent.docs.length > 1 ? 's-' + meta.parent.id : 'k-' + f.id) : key;
+  const lbl = a.label || a.title;
+  const tail = single ? [[meta.short]] : [[meta.short, key], [lbl.length > 24 ? lbl.slice(0, 22) + '…' : lbl]];
+  const mid = meta.parent && meta.parent.docs.length > 1 ? [[meta.parent.short, 's-' + meta.parent.id]] : [];
+  crumb([['Kütüphane', 'home'], [f.name, 'k-' + f.id], ...mid, ...tail]); setBack(parentHash);
+  const pv = d.articles[a.i - 1], nx = d.articles[a.i + 1];
+  const head = single ? meta.short : `${meta.short} ${a.label || ''}`.trim();
+  $('#view').innerHTML = `<article class="art">
+    <h1>${esc(head)}</h1>
+    ${a.title && a.title !== head ? `<p class="tt">${esc(single ? meta.name : a.title)}</p>` : ''}
+    ${a.section ? `<p class="sec">${esc(a.section)}</p>` : ''}
+    ${ttsBar()}
+    <div class="body">${a.paras.map((p, i) => `<p data-p="${i}"${/ \| /.test(p) ? ' class="row"' : ''}>${fmt(p)}</p>`).join('')}</div>
+    ${d.external ? `<p class="note">${d.kind === 'genelge' ? 'Bu genelge KAYSİS\'te taranmış görüntü (PDF) olarak yayımlanmıştır' : 'Bu belgenin metni mevzuat.gov.tr\'de ek dosya (Word) olarak yayımlanmıştır'}; uygulamaya alınamadı. <a href="${esc(d.source)}" target="_blank" rel="noopener">Resmî metni aç</a></p>` : ''}
+    ${a.fn.length ? `<details><summary>${meta.kind === 'kanun' ? 'Değişiklik notları' : 'Dipnotlar'} (${a.fn.length})</summary><ol>${a.fn.map((x) => `<li value="${x.n}">${esc(x.t)}</li>`).join('')}</ol></details>` : ''}
+    <p class="src">${esc(meta.kind === 'kanun' ? `${meta.no} sayılı ${meta.name}` : meta.name)} · <a href="${esc(d.source)}" target="_blank" rel="noopener">Resmî metin: ${srcName(d.source)}</a></p>
+  </article>`;
+  if (!single) {
+    $('#pn').hidden = false;
+    $('#prev').disabled = !pv; $('#next').disabled = !nx;
+    $('#prev').dataset.to = pv ? `${key}-${pv.h}` : ''; $('#next').dataset.to = nx ? `${key}-${nx.h}` : '';
+    $('#prevL').textContent = pv ? (pv.label || pv.title) : ''; $('#nextL').textContent = nx ? (nx.label || nx.title) : '';
+    $('#pos').textContent = `${a.i + 1} / ${d.articles.length}`;
+  }
+  ttsLoad(head, a.title && a.title !== head ? (single ? meta.name : a.title) : '', a.paras, !!nx && !single);
+  exportRows = [{ Mevzuat: meta.name, No: a.label, Başlık: a.title, Metin: a.paras.join('\n').replace(/\*\*/g, '') }];
+  const rec = store.get('mevzuat.recent', []).filter((r) => r.h !== `${key}-${h}`);
+  rec.unshift({ h: `${key}-${h}`, short: meta.short, label: single ? meta.name : (a.label || a.title), title: single ? '' : a.title });
+  store.set('mevzuat.recent', rec.slice(0, 6));
+}
+
+// ---------- sesli komut ----------
+// "5 saniye geri", "tekrar oku", "dur", "sonraki madde" gibi komutlar.
+// Ses kaynağı: Claude'da açılınca platformun dikte özelliği (claude.use('dictation')),
+// tarayıcıda (Chrome/Edge) Web Speech API'nin ses tanıması.
+const VOICE = { on: false, d: null, rec: null };
+// Claude içinde (artifact çerçevesi) önce platformun dikte özelliği; o yoksa (iPhone, Safari) tarayıcının
+// kendi ses tanıması denenir; çerçeve mikrofon vermezse hata mesajı gösterilir.
+const EMBED = (() => { try { return window.top !== window; } catch { return true; } })();
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const VOICE_HELP = 'Komutlar: "5 saniye geri", "10 saniye ileri", "tekrar oku", "dur", "devam", "durdur", "sonraki madde", "önceki madde".';
+window.claude?.use?.('dictation').then((d) => {
+  if (!d) { VOICE.none = true; voiceBtn(); return; }
+  VOICE.d = d;
+  d.onFinal(({ text }) => voiceCmd(text));
+  d.onState(({ state, reason }) => {
+    if (state === 'idle' && VOICE.on) {
+      VOICE.on = false;
+      if (reason && reason !== 'stopped' && reason !== 'viewer_stopped') ttsUi(voiceErr(reason));
+    }
+    voiceBtn();
+  });
+  voiceBtn();
+}, () => { VOICE.none = true; voiceBtn(); });
+if (!window.claude?.use) VOICE.none = true;
+// Claude içinde dikte yoksa (iPhone): mikrofon verilmez; onun yerine sayfayı Safari'de, Claude dışındaki kopyada aç.
+const PAGES_URL = 'https://yvzslmgr.github.io/mevzuat/';
+const voiceAvail = () => !!(VOICE.d || (SR && !EMBED));
+const voiceErr = (c) => ({
+  not_granted: 'Mikrofon izni yok; sesli komut kapalı.', 'not-allowed': 'Mikrofon izni verilmedi. iPhone: Ayarlar › Safari › Mikrofon › Sor/İzin ver. Claude içinde çalışmıyorsa bu görünüm mikrofon vermiyor.',
+  'service-not-allowed': 'Bu görünümde ses tanıma kullanılamıyor (Claude içinde mikrofon verilmiyor olabilir).',
+  'audio-capture': 'Mikrofon bulunamadı.', network: 'Ses tanıma için internet bağlantısı gerekiyor.',
+  unavailable: 'Bu görünümde sesli komut kullanılamıyor.', hidden: 'Sayfa gizlendi; sesli komut durdu.',
+  rate_limited: 'Ses tanıma şu an meşgul; biraz sonra tekrar deneyin.',
+}[c] || `Sesli komut durdu (${c}).`);
+const TR_NUM = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, yirmi: 20, otuz: 30, kirk: 40, elli: 50, altmis: 60 };
+const VOICE_WORDS = new Set(('saniye sn geri ileri al sar git madde maddeyi maddeye tekrar bastan yeniden oku okur okut ' +
+  'dur durdur duraklat bekle kapat bitir devam et dinle basla baslat sonraki sonrakine onceki oncekine gec lutfen ve').split(' '));
+function voiceNorm(t) {
+  return (t || '').toLocaleLowerCase('tr-TR')
+    .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u')
+    .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function voiceSecs(w) {
+  let n = 0;
+  for (const x of w) {
+    if (/^\d+$/.test(x)) return Math.min(300, +x);
+    if (TR_NUM[x]) n += TR_NUM[x];
+  }
+  return n ? Math.min(300, n) : 5;
+}
+function voiceCmd(text) {
+  const c = voiceNorm(text);
+  if (!c) return false;
+  const w = c.split(' ');
+  // Okuyucunun sesi mikrofona karışabilir: yalnız komut sözcüklerinden oluşan kısa sözler komut sayılır
+  // ("işverenin bildirimi geri alınır" gibi bir cümle "geri sar" sanılmasın).
+  if (w.length > 6 || !w.every((x) => VOICE_WORDS.has(x) || TR_NUM[x] || /^\d+$/.test(x))) return false;
+  const has = (...k) => k.some((x) => w.includes(x));
+  const say = (m) => { ttsUi(`🎤 ${m}`); return true; };
+  const inArticle = $('#pn') && !$('#pn').hidden;
+  if (inArticle && has('sonraki', 'sonrakine')) { $('#next').click(); return say('Sonraki madde'); }
+  if (inArticle && has('onceki', 'oncekine')) { $('#prev').click(); return say('Önceki madde'); }
+  if (!$('#tts') || !TTS.src) return false;
+  if (has('tekrar', 'bastan', 'yeniden')) {
+    ttsCancel(); TTS.i = 0; TTS.pos = 0; TTS.offset = 0; ttsPlay();
+    return say('Madde baştan okunuyor');
+  }
+  if (has('geri', 'ileri')) {
+    if (!TTS.segs.length) TTS.segs = ttsBuild();
+    const s = voiceSecs(w), d = Math.round(s * ttsCPS()), back = has('geri');
+    ttsSeekTo(back ? Math.max(0, TTS.pos - d) : Math.min(Math.max(0, TTS.total - 1), TTS.pos + d), false);
+    return say(`${s} sn ${back ? 'geri' : 'ileri'}`);
+  }
+  if (has('durdur', 'kapat', 'bitir')) { ttsStop(); return say('Durduruldu'); }
+  if (has('dur', 'duraklat', 'bekle')) { if (TTS.on) ttsPause(); return say('Duraklatıldı'); }
+  if (has('oku', 'dinle', 'devam', 'basla', 'baslat')) { if (!TTS.on) ttsPlay(); return say('Okunuyor'); }
+  return false;
+}
+function voiceBtn() {
+  const b = $('#ttsMic'); if (!b) return;
+  b.hidden = !voiceAvail();
+  // Claude telefon uygulaması sayfalara mikrofon vermez: nedenini söyle
+  const out = $('#ttsSafari');
+  if (out) { out.hidden = !(EMBED && VOICE.none && !VOICE.d); out.href = PAGES_URL + location.hash; }
+  b.title = VOICE_HELP;
+  b.setAttribute('aria-pressed', VOICE.on ? 'true' : 'false');
+  b.textContent = VOICE.on ? '🎤 Dinliyor' : '🎤 Komut';
+}
+function voiceStart() {
+  VOICE.on = true; voiceBtn(); ttsUi(VOICE_HELP);
+  if (VOICE.d) {
+    // tıklamanın içinde, beklemeden çağrılmalı
+    VOICE.d.start({ language: 'tr' }).catch((e) => {
+      VOICE.on = false; voiceBtn(); if (e?.code !== 'stopped') ttsUi(voiceErr(e?.code));
+    });
+    return;
+  }
+  if (!VOICE.rec) {
+    const r = new SR();
+    r.lang = 'tr-TR'; r.continuous = true; r.interimResults = false;
+    r.onaudiostart = () => { VOICE.heard = true; clearTimeout(VOICE.wd); ttsUi('🎤 Dinliyorum. ' + VOICE_HELP); };
+    r.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) voiceCmd(e.results[i][0].transcript); };
+    // "no-speech" ve "aborted" olağan (sessizlik): dinleme sürer. Diğer hatalarda (izin, mikrofon, ağ) kapanır;
+    // yoksa onend her seferinde yeniden başlatıp hata döngüsüne girer.
+    r.onerror = (e) => {
+      if (e.error !== 'no-speech' && e.error !== 'aborted') { VOICE.on = false; voiceBtn(); ttsUi(voiceErr(e.error)); }
+    };
+    // Chrome bir süre sessizlikten sonra dinlemeyi kapatır: açık kaldıkça yeniden başlat
+    r.onend = () => { if (VOICE.on) setTimeout(() => { if (VOICE.on) try { r.start(); } catch {} }, 250); };
+    VOICE.rec = r;
+  }
+  // Bazı görünümler (iPhone'da Claude içi) hata da vermeden mikrofonu açmaz: 4 sn içinde ses gelmezse söyle
+  VOICE.heard = false; clearTimeout(VOICE.wd);
+  // (izin penceresi açık kalabilir: süre uzun tutuldu; yalnız Claude çerçevesinde)
+  if (EMBED) VOICE.wd = setTimeout(() => { if (VOICE.on && !VOICE.heard) { voiceStop(); ttsUi('Mikrofon açılamadı: Claude bu görünümde mikrofon vermiyor.'); } }, 12000);
+  try { VOICE.rec.start(); } catch (e) { clearTimeout(VOICE.wd); VOICE.on = false; voiceBtn(); ttsUi('Mikrofon açılamadı (' + (e.message || e) + ').'); }
+}
+function voiceStop() {
+  VOICE.on = false; voiceBtn(); ttsUi('');
+  if (VOICE.d) VOICE.d.stop().catch(() => {});
+  if (VOICE.rec) try { VOICE.rec.stop(); } catch {}
+}
+
+// ---------- sesli okuma ----------
+// Tarayıcının kendi konuşma motoru (Web Speech API): ücretsiz, hiçbir şey indirilmez,
+// metin cihazda seslendirilir. Uzun metin, tarayıcıların takılmaması için kısa parçalara bölünür.
+const SS = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
+const TTS = {
+  on: false,
+  pending: false,
+  segs: [],
+  i: 0,
+  pos: 0,
+  offset: 0,
+  total: 0,
+  src: null,
+  hasNext: false,
+  gen: 0,
+  lock: null,
+  timer: null,
+  drag: false,
+  t0: 0,
+  basePos: 0,
+  fast: 0
+};
+// Bilgisayarda yerel sunucudan (node scripts/serve.mjs) açılınca "Kore (Gemini)" sesi de kullanılabilir:
+// metin parça parça sunucuya gider, sunucu OmniRoute'taki ücretsiz Gemini ses modeliyle seslendirir.
+// Claude'daki uygulama dışarıya bağlanamadığından orada yalnız tarayıcı sesi vardır.
+const GEM_NAME = 'Kore (Gemini)';
+const GEM = { ok: false, audio: null, cache: new Map() };
+const gemOn = () => GEM.ok && store.get('mevzuat.gem', true);
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  fetch('/api/tts').then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j?.ok) return;
+    GEM.ok = true;
+    if (gemOn() && TTS.src && !TTS.on) { TTS.segs = ttsBuild(); TTS.i = 0; TTS.pos = 0; TTS.offset = 0; ttsUpdateProgress(); }
+    fillVoices();
+  }).catch(() => {});
+}
+function gemFetch(text) {
+  if (!GEM.cache.has(text)) {
+    const p = fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
+      .then(async (r) => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status); return URL.createObjectURL(await r.blob()); });
+    p.catch(() => GEM.cache.delete(text));
+    GEM.cache.set(text, p);
+  }
+  return GEM.cache.get(text);
+}
+function gemSpeak(seg, g) {
+  const slow = setTimeout(() => { if (g === TTS.gen && TTS.on) ttsUi('Kore sesi hazırlanıyor… (ilk seferde 15–60 sn sürebilir)'); }, 400);
+  gemFetch(seg.t).then((url) => {
+    clearTimeout(slow);
+    if (g !== TTS.gen || !TTS.on) return;
+    const a = GEM.audio || (GEM.audio = new Audio());
+    const len = seg.t.length;
+    a.onloadedmetadata = () => {
+      if (g !== TTS.gen) return;
+      if (TTS.offset && a.duration) a.currentTime = a.duration * TTS.offset / len;
+      a.playbackRate = ttsRate();
+      a.play().then(() => ttsUi(''), (e) => { if (g !== TTS.gen) return; TTS.on = false; wake(false); ttsUi(e.name === 'NotAllowedError' ? 'Tarayıcı izin vermedi; ▶ Dinle düğmesine dokunun.' : `Çalınamadı (${e.message}).`); });
+    };
+    a.ontimeupdate = () => {
+      if (g !== TTS.gen || !TTS.on || TTS.drag || !a.duration) return;
+      const loc = Math.min(len, Math.round(len * a.currentTime / a.duration));
+      TTS.pos = seg.s0 + loc;
+      let p = seg.p;
+      for (const m of seg.marks || []) if (m.at <= loc) p = m.p;
+      if (p !== TTS.curP) { TTS.curP = p; ttsMark(p); }
+      ttsUpdateProgress();
+    };
+    a.onended = () => {
+      if (g !== TTS.gen || !TTS.on) return;
+      TTS.i++; TTS.offset = 0;
+      TTS.pos = TTS.i < TTS.segs.length ? TTS.segs[TTS.i].s0 : TTS.total;
+      ttsSpeak();
+    };
+    a.onerror = () => { if (g !== TTS.gen) return; TTS.on = false; wake(false); ttsUi('Ses dosyası çalınamadı.'); };
+    a.src = url;
+    const nx = TTS.segs[TTS.i + 1];
+    if (nx) gemFetch(nx.t).catch(() => {});
+  }).catch((e) => {
+    clearTimeout(slow);
+    if (g !== TTS.gen) return;
+    TTS.on = false; wake(false);
+    ttsUi(`Kore sesi üretilemedi (${e.message}). Ses seçiminden tarayıcı sesine geçebilirsiniz.`);
+  });
+}
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const NOTE_RE = /\((?:Değişik|Ek|Mülga|İptal|Yeniden düzenleme|İlave)[^()]*(?:\([^()]*\)[^()]*)*\)/gi;
+function speakable(t, skipNotes) {
+  let s = String(t).replace(/\*\*/g, '').replace(/\[\d+\]/g, '');
+  if (skipNotes) s = s.replace(NOTE_RE, '');
+  return s
+    .replace(/\b(\d{1,2})[./](\d{1,2})[./](\d{4})\b/g, (m, d, mo, y) => (+mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31 ? `${+d} ${AYLAR[mo - 1]} ${y}` : m))
+    .replace(/\bmd\./gi, 'madde').replace(/\bbkz\./gi, 'bakınız').replace(/\bvb\./gi, 've benzeri').replace(/\bvs\./gi, 'vesaire').replace(/\bRG\b/g, 'Resmî Gazete')
+    .replace(/\s+\|\s+/g, ', ').replace(/\s+[–—-]\s+/g, '. ').replace(/\s{2,}/g, ' ').trim();
+}
+function chunks(s, max = 220) {
+  const out = [];
+  const push = (piece) => {
+    piece = piece.trim(); if (!piece) return;
+    if (piece.length <= max) { out.push(piece); return; }
+    let cur = '';
+    for (const w of piece.split(/(?<=,)\s+|\s+/)) {
+      if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+    }
+    if (cur) out.push(cur);
+  };
+  let cur = '';
+  for (const sent of s.match(/[^.;:!?]+[.;:!?]*\s*/g) || []) {
+    if (cur && (cur + sent).length > max) { push(cur); cur = sent; } else cur += sent;
+  }
+  push(cur);
+  return out;
+}
+function fmtTime(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${r < 10 ? '0' : ''}${r}`;
+}
+function ttsRate() {
+  return +($('#ttsRate')?.value || store.get('mevzuat.ttsRate', 1)) || 1;
+}
+function ttsCPS() {
+  return 14 * ttsRate();
+}
+function ttsBar() {
+  if (!SS) return `<div class="tts"><p class="msg">Bu görünümde sesli okuma desteklenmiyor. Bağlantıyı Chrome, Edge veya Safari'de açın.</p></div>`;
+  const rate = store.get('mevzuat.ttsRate', 1);
+  return `<div class="tts" id="tts">
+    <div class="tts-seek-row">
+      <span class="tts-time" id="ttsCurTime">0:00</span>
+      <input type="range" id="ttsSeek" min="0" max="0" value="0" step="1" aria-label="İlerleme">
+      <span class="tts-time" id="ttsTotTime">0:00</span>
+    </div>
+    <button id="ttsMic" type="button" aria-pressed="false" aria-label="Sesli komut" hidden>🎤 Komut</button>
+    <a id="ttsSafari" href="${PAGES_URL}" target="_blank" rel="noopener" hidden>🎤 Sesli komut için Safari'de aç</a>
+    <button id="ttsBack" type="button" aria-label="5 saniye geri">⏪ 5</button>
+    <button id="ttsPlay" type="button">▶ Dinle</button>
+    <button id="ttsFwd" type="button" aria-label="5 saniye ileri">5 ⏩</button>
+    <button id="ttsStop" type="button" hidden>■ Durdur</button>
+    <select id="ttsRate" aria-label="Okuma hızı">${[0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${r === rate ? ' selected' : ''}>${String(r).replace('.', ',')}×</option>`).join('')}</select>
+    <select id="ttsVoice" aria-label="Ses" hidden></select>
+    <label><input type="checkbox" id="ttsAuto"${store.get('mevzuat.ttsAuto', true) ? ' checked' : ''}> Bitince sonrakine geç</label>
+    <label><input type="checkbox" id="ttsSkip"${store.get('mevzuat.ttsSkip', true) ? ' checked' : ''}> Değişiklik notlarını okuma</label>
+    <p class="msg" id="ttsMsg"></p>
+  </div>`;
+}
+const trVoices = () => SS.getVoices().filter((v) => /^tr\b|^tr[-_]/i.test(v.lang));
+function ttsVoice() {
+  const tr = trVoices(), name = store.get('mevzuat.ttsVoice', '');
+  return tr.find((v) => v.name === name) || tr.find((v) => /natural|online|google/i.test(v.name)) || tr[0] || null;
+}
+function fillVoices() {
+  const sel = $('#ttsVoice'); if (!sel) return;
+  const tr = trVoices();
+  if (GEM.ok) {
+    const cur = gemOn() ? null : ttsVoice();
+    sel.innerHTML = `<option${gemOn() ? ' selected' : ''}>${GEM_NAME}</option>` + tr.map((v) => `<option${v === cur ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
+    sel.hidden = false;
+    return;
+  }
+  if (!tr.length) {
+    sel.hidden = true;
+    if (SS.getVoices().length) $('#ttsMsg').textContent = 'Bu cihazda Türkçe ses bulunamadı; okuma yabancı aksanlı olabilir. Windows: Ayarlar › Saat ve dil › Konuşma › Ses ekle › Türkçe.';
+    return;
+  }
+  const cur = ttsVoice();
+  sel.innerHTML = tr.map((v) => `<option${v === cur ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
+  sel.hidden = tr.length < 2;
+}
+if (SS) SS.addEventListener?.('voiceschanged', fillVoices);
+function ttsBuild() {
+  if (!TTS.src) return [];
+  const skip = $('#ttsSkip')?.checked ?? store.get('mevzuat.ttsSkip', true);
+  const segs = [];
+  const add = (p, t) => chunks(speakable(t, skip), gemOn() ? 1500 : 220).forEach((x) => segs.push({ p, t: x }));
+  add(-1, [TTS.src.head, TTS.src.title].filter(Boolean).join('. ') + '.');
+  (TTS.src.paras || []).forEach((t, i) => {
+    let s = t;
+    if (i === 0) s = s.replace(/^\*\*[^*]*?Madde\s+[\w/.-]+\s*[–—-]?\s*/i, '**');
+    add(i, s);
+  });
+  if (gemOn()) {
+    const big = [];
+    for (const s of segs) {
+      const last = big[big.length - 1];
+      if (last && (last.t + ' ' + s.t).length <= 1500) {
+        if (s.p !== last.marks[last.marks.length - 1].p) last.marks.push({ p: s.p, at: last.t.length + 1 });
+        last.t += ' ' + s.t;
+      } else big.push({ p: s.p, t: s.t, marks: [{ p: s.p, at: 0 }] });
+    }
+    segs.length = 0; segs.push(...big);
+  }
+  let curLen = 0;
+  segs.forEach((s) => {
+    s.s0 = curLen;
+    curLen += s.t.length;
+  });
+  TTS.total = curLen;
+  return segs;
+}
+function ttsMark(p) {
+  document.querySelectorAll('.art .now').forEach((e) => e.classList.remove('now'));
+  const el = p >= 0 ? document.querySelector(`.art [data-p="${p}"]`) : null;
+  if (!el) return;
+  el.classList.add('now');
+  const r = el.getBoundingClientRect();
+  if (r.top < 70 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function ttsSegAt(pos) {
+  if (!TTS.segs.length) return { i: 0, seg: null, offset: 0 };
+  const p = Math.max(0, Math.min(pos, Math.max(0, TTS.total - 1)));
+  let i = TTS.segs.findIndex((s) => p < s.s0 + s.t.length);
+  if (i === -1) i = TTS.segs.length - 1;
+  const seg = TTS.segs[i];
+  let offset = Math.max(0, p - seg.s0);
+  if (offset > 0 && offset < seg.t.length) {
+    const sp = seg.t.lastIndexOf(' ', offset - 1);
+    offset = sp === -1 ? 0 : sp + 1;
+  }
+  return { i, seg, offset };
+}
+function ttsUpdateProgress() {
+  const seek = $('#ttsSeek');
+  if (!seek) return;
+  seek.max = TTS.total;
+  if (!TTS.drag) seek.value = Math.min(Math.max(0, TTS.pos), TTS.total);
+  seek.disabled = TTS.total === 0;
+  const curEl = TTS.drag ? null : $('#ttsCurTime');
+  const totEl = $('#ttsTotTime');
+  const cps = ttsCPS();
+  if (curEl) curEl.textContent = fmtTime(TTS.pos / cps);
+  if (totEl) totEl.textContent = fmtTime(TTS.total / cps);
+}
+function ttsUi(msg) {
+  const b = $('#ttsPlay'); if (!b) return;
+  b.textContent = TTS.on ? '❚❚ Duraklat' : TTS.pos > 0 ? '▶ Devam et' : '▶ Dinle';
+  $('#ttsStop').hidden = !TTS.on && TTS.pos === 0;
+  if (msg !== undefined) $('#ttsMsg').textContent = msg;
+}
+async function wake(on) {
+  try {
+    if (on && !TTS.lock && navigator.wakeLock) { TTS.lock = await navigator.wakeLock.request('screen'); TTS.lock.addEventListener('release', () => { TTS.lock = null; }); }
+    if (!on && TTS.lock) { await TTS.lock.release(); TTS.lock = null; }
+  } catch { /* izin yoksa ekran kendi ayarıyla kapanır */ }
+}
+function ttsStopTimer() {
+  if (TTS.timer) { clearInterval(TTS.timer); TTS.timer = null; }
+}
+function ttsStartTimer(seg) {
+  ttsStopTimer();
+  TTS.timer = setInterval(() => {
+    if (!TTS.on || TTS.drag) return;
+    const elapsed = (Date.now() - TTS.t0) / 1000;
+    const est = Math.min(seg.s0 + seg.t.length, Math.round(TTS.basePos + elapsed * ttsCPS()));
+    if (est > TTS.pos) {
+      TTS.pos = est;
+      ttsUpdateProgress();
+    }
+  }, 250);
+}
+function ttsSpeak() {
+  ttsStopTimer();
+  const g = ++TTS.gen;
+  if (TTS.i >= TTS.segs.length) {
+    ttsMark(-1);
+    TTS.pos = TTS.total;
+    ttsUpdateProgress();
+    if ($('#ttsAuto')?.checked && TTS.hasNext) { $('#next').click(); return; }
+    TTS.on = false; TTS.pos = 0; TTS.i = 0; TTS.offset = 0; wake(false); ttsUi('Madde bitti.'); ttsUpdateProgress();
+    return;
+  }
+  const seg = TTS.segs[TTS.i];
+  ttsMark(seg.p);
+  const text = seg.t.slice(TTS.offset);
+  if (!text.trim()) {
+    TTS.i++;
+    TTS.offset = 0;
+    TTS.pos = TTS.i < TTS.segs.length ? TTS.segs[TTS.i].s0 : TTS.total;
+    ttsSpeak();
+    return;
+  }
+  TTS.basePos = seg.s0 + TTS.offset;
+  TTS.pos = TTS.basePos;
+  TTS.t0 = Date.now();
+  ttsUpdateProgress();
+  if (gemOn()) { TTS.curP = seg.p; gemSpeak(seg, g); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'tr-TR';
+  const v = ttsVoice(); if (v) u.voice = v;
+  u.rate = ttsRate();
+  const t0 = Date.now();
+  ttsStartTimer(seg);
+  u.onboundary = (e) => {
+    if (g !== TTS.gen || !TTS.on) return;
+    if (typeof e.charIndex === 'number') {
+      TTS.pos = Math.min(seg.s0 + seg.t.length, seg.s0 + TTS.offset + e.charIndex);
+      TTS.basePos = TTS.pos;
+      TTS.t0 = Date.now();
+      if (!TTS.drag) ttsUpdateProgress();
+    }
+  };
+  u.onend = () => {
+    if (g !== TTS.gen || !TTS.on) return;
+    ttsStopTimer();
+    TTS.fast = text.length > 25 && Date.now() - t0 < 150 ? (TTS.fast || 0) + 1 : 0;
+    if (TTS.fast >= 3) {
+      TTS.fast = 0; TTS.on = false; wake(false);
+      ttsUi('Ses çıkmıyor: bu görünümde konuşma motoru çalışmıyor. Sayfayı Chrome, Edge veya Safari\'de açmayı deneyin.');
+      return;
+    }
+    TTS.i++;
+    TTS.offset = 0;
+    TTS.pos = TTS.i < TTS.segs.length ? TTS.segs[TTS.i].s0 : TTS.total;
+    ttsSpeak();
+  };
+  u.onerror = (e) => {
+    if (g !== TTS.gen || e.error === 'interrupted' || e.error === 'canceled') return;
+    ttsStopTimer();
+    TTS.on = false; wake(false);
+    ttsUi(e.error === 'not-allowed' ? 'Tarayıcı izin vermedi; ▶ Dinle düğmesine dokunun.' : `Okunamadı (${e.error}).`);
+  };
+  SS.speak(u);
+}
+// Tek bekleyen başlatma: hızlı art arda sarmada aynı parçanın iki kez okunmasını önler
+function ttsKick() { clearTimeout(TTS.kick); TTS.kick = setTimeout(ttsSpeak, 60); }
+function ttsCancel() { TTS.gen++; ttsStopTimer(); if (GEM.audio) GEM.audio.pause(); if (SS && (SS.speaking || SS.pending)) SS.cancel(); }
+function ttsSeekTo(pos, autoStart = false) {
+  if (!TTS.segs.length) TTS.segs = ttsBuild();
+  const info = ttsSegAt(pos);
+  TTS.i = info.i;
+  TTS.offset = info.offset;
+  TTS.pos = info.seg ? info.seg.s0 + info.offset : 0;
+  if (info.seg) ttsMark(info.seg.p);
+  ttsUpdateProgress();
+  if (autoStart) {
+    TTS.on = true;
+    wake(true);
+    ttsUi('');
+    ttsCancel();
+    ttsKick();
+  } else if (TTS.on) {
+    ttsCancel();
+    ttsKick();
+  } else {
+    ttsUi();
+  }
+}
+function ttsPlay() {
+  ttsCancel();
+  if (!TTS.segs.length) TTS.segs = ttsBuild();
+  const info = ttsSegAt(TTS.pos);
+  TTS.i = info.i;
+  TTS.offset = info.offset;
+  TTS.pos = info.seg ? info.seg.s0 + info.offset : 0;
+  TTS.on = true; wake(true); ttsUi('');
+  ttsKick();
+}
+function ttsPause() {
+  clearTimeout(TTS.kick);
+  ttsStopTimer();
+  TTS.on = false;
+  ttsCancel();
+  wake(false);
+  ttsUi();
+}
+function ttsStop() {
+  clearTimeout(TTS.kick);
+  ttsStopTimer();
+  TTS.on = false;
+  TTS.i = 0;
+  TTS.pos = 0;
+  TTS.offset = 0;
+  ttsCancel();
+  ttsMark(-1);
+  wake(false);
+  ttsUpdateProgress();
+  ttsUi('');
+}
+function ttsHalt() {
+  clearTimeout(TTS.kick);
+  ttsStopTimer();
+  TTS.pending = TTS.on;
+  TTS.on = false;
+  TTS.i = 0;
+  TTS.pos = 0;
+  TTS.offset = 0;
+  TTS.total = 0;
+  TTS.segs = [];
+  ttsCancel();
+}
+function ttsLoad(head, title, paras, hasNext) {
+  TTS.src = { head, title, paras }; TTS.hasNext = hasNext;
+  if (!SS || !$('#tts')) return;
+  fillVoices();
+  TTS.segs = ttsBuild();
+  TTS.i = 0;
+  TTS.pos = 0;
+  TTS.offset = 0;
+  ttsUpdateProgress();
+  ttsUi();
+
+  voiceBtn();
+  $('#ttsMic').addEventListener('click', () => (VOICE.on ? voiceStop() : voiceStart()));
+  $('#ttsPlay').addEventListener('click', () => (TTS.on ? ttsPause() : ttsPlay()));
+  $('#ttsStop').addEventListener('click', ttsStop);
+  $('#ttsBack').addEventListener('click', () => {
+    const delta = Math.round(5 * ttsCPS());
+    ttsSeekTo(Math.max(0, TTS.pos - delta), false);
+  });
+  $('#ttsFwd').addEventListener('click', () => {
+    const delta = Math.round(5 * ttsCPS());
+    ttsSeekTo(Math.min(Math.max(0, TTS.total - 1), TTS.pos + delta), false);
+  });
+
+  const seek = $('#ttsSeek');
+  seek.addEventListener('input', (e) => {
+    TTS.drag = true;
+    const p = +e.target.value;
+    const info = ttsSegAt(p);
+    if (info.seg) ttsMark(info.seg.p);
+    const curEl = $('#ttsCurTime');
+    if (curEl) curEl.textContent = fmtTime(p / ttsCPS());
+  });
+  seek.addEventListener('change', (e) => {
+    TTS.drag = false;
+    ttsSeekTo(+e.target.value, true);
+  });
+
+  const restart = () => {
+    if (TTS.on) {
+      const info = ttsSegAt(TTS.pos);
+      TTS.i = info.i;
+      TTS.offset = info.offset;
+      TTS.pos = info.seg ? info.seg.s0 + info.offset : 0;
+      ttsCancel();
+      ttsKick();
+    }
+  };
+  $('#ttsRate').addEventListener('change', (e) => {
+    store.set('mevzuat.ttsRate', +e.target.value);
+    ttsUpdateProgress();
+    restart();
+  });
+  $('#ttsVoice').addEventListener('change', (e) => {
+    const gem = e.target.value === GEM_NAME;
+    const was = gemOn();
+    store.set('mevzuat.gem', gem);
+    if (!gem) store.set('mevzuat.ttsVoice', e.target.value);
+    if (gem !== was) {
+      const p = TTS.segs[TTS.i]?.p ?? -1;
+      TTS.segs = ttsBuild();
+      TTS.i = Math.max(0, TTS.segs.findIndex((x) => x.p === p || (x.marks || []).some((m) => m.p === p)));
+      TTS.offset = 0; TTS.pos = TTS.segs[TTS.i]?.s0 ?? 0;
+      ttsUpdateProgress();
+    }
+    TTS.fast = 0; ttsUi('');
+    restart();
+  });
+  $('#ttsAuto').addEventListener('change', (e) => store.set('mevzuat.ttsAuto', e.target.checked));
+  $('#ttsSkip').addEventListener('change', (e) => {
+    store.set('mevzuat.ttsSkip', e.target.checked);
+    const p = TTS.segs[TTS.i]?.p ?? -1;
+    TTS.segs = ttsBuild();
+    const newIdx = TTS.segs.findIndex((x) => x.p === p);
+    TTS.i = Math.max(0, newIdx);
+    TTS.offset = 0;
+    TTS.pos = TTS.segs[TTS.i]?.s0 ?? 0;
+    ttsUpdateProgress();
+    ttsUi();
+    restart();
+  });
+  if (TTS.pending) { TTS.pending = false; ttsPlay(); } else wake(false);
+}
+
+// ---------- yönlendirme ----------
+let lastDoc = null;
+async function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  $('#pn').hidden = true;
+  ttsHalt();
+  let m;
+  try {
+    await getIndex();
+    if ((m = h.match(/^k-([a-z]+)$/))) await folder(m[1]);
+    else if ((m = h.match(/^s-([a-z0-9-]+)$/))) { if (lastDoc !== h) q = ''; lastDoc = h; await series(m[1]); }
+    else if ((m = h.match(/^([ltyg]\d+)-(.+)$/))) { lastDoc = m[1]; await article(m[1], m[2]); }
+    else if ((m = h.match(/^([ltyg]\d+)$/))) { if (lastDoc !== m[1]) q = ''; lastDoc = m[1]; await doc(m[1]); }
+    else await home();
+  } catch (e) {
+    $('#view').innerHTML = `<p class="load">Yüklenemedi: ${esc(e.message)}</p>`;
+  }
+  TTS.pending = false;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+const go = (to) => { if (to) location.hash = to; };
+$('#back').addEventListener('click', () => go($('#back').dataset.to || 'home'));
+$('#prev').addEventListener('click', () => go($('#prev').dataset.to));
+$('#next').addEventListener('click', () => go($('#next').dataset.to));
+addEventListener('keydown', (e) => {
+  if ($('#pn').hidden || e.target.closest('input')) return;
+  if (e.key === 'ArrowLeft') $('#prev').click();
+  if (e.key === 'ArrowRight') $('#next').click();
+});
+// telefonda sağa/sola kaydırma
+let sx = 0, sy = 0;
+addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', (e) => {
+  if ($('#pn').hidden) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) (dx < 0 ? $('#next') : $('#prev')).click();
+}, { passive: true });
+addEventListener('hashchange', route);
+addEventListener('claude:export', (e) => e.detail.setRows('#view', exportRows));
+window.claude?.hot?.snapshot?.(() => ({ q }));
+const start = (d) => { if (d?.q) q = d.q; route(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
