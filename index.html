@@ -97,6 +97,273 @@ h1.pt{font-size:clamp(28px,5vw,40px);margin:4px 0 6px}
 .tts #ttsMic[aria-pressed="true"]{background:#c0392b;color:#fff;border-color:#c0392b}
 .art .now{background:light-dark(#d6f5e5,#12402b);border-radius:6px;box-shadow:0 0 0 4px light-dark(#d6f5e5,#12402b)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* ---------- şirket işlemleri ---------- */
+.seg {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.seg label {
+  flex: 1;
+  min-width: 140px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  cursor: pointer;
+  font-weight: 600;
+  user-select: none;
+}
+.seg input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.seg label:has(input:checked) {
+  background: var(--acc);
+  color: #fff;
+  border-color: var(--acc);
+}
+
+.opt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+.opt {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--card);
+  cursor: pointer;
+  min-height: 44px;
+  user-select: none;
+}
+.opt input[type="checkbox"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acc);
+  flex-shrink: 0;
+}
+.opt:has(input:checked) {
+  border-color: var(--acc);
+  background: var(--mist);
+}
+.opt.off {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.opt-why {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #b4533c;
+  margin-top: 4px;
+}
+.ev-ol {
+  margin: 0 0 8px 0;
+  padding-left: 26px;
+}
+.ev-ol li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ev-ol li:last-child {
+  border-bottom: none;
+}
+.rozet {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--mist);
+  color: var(--mute);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sform {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 700px) {
+  .sform {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sform-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sform-row.full {
+  grid-column: 1 / -1;
+}
+.sform-row label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sform input,
+.sform textarea {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--ink);
+  width: 100%;
+  font-size: 16px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.sform textarea {
+  resize: vertical;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ev {
+  list-style: none;
+  margin: 0 0 16px 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+}
+.ev > li {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.ev > li:last-child {
+  border-bottom: none;
+}
+.ev-box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.ev-body {
+  flex: 1;
+}
+.ev-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ev-sub {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.ev-sub em {
+  font-style: italic;
+}
+.ev details {
+  margin-top: 6px;
+  font-size: 13px;
+  border: none;
+  background: var(--mist);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.ev details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.note-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--card);
+  margin-bottom: 12px;
+}
+.note-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+}
+.note-card ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+.note-card li {
+  margin-bottom: 4px;
+}
+
+.doc-wrap {
+  margin-bottom: 12px;
+}
+.doc-bar {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+pre.doc {
+  white-space: pre-wrap;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--ink);
+}
+
+@media print {
+  body.printing * {
+    visibility: hidden !important;
+  }
+  body.printing pre.print-only,
+  body.printing pre.print-only * {
+    visibility: visible !important;
+  }
+  body.printing pre.print-only {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+    box-shadow: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -110,6 +377,7 @@ h1.pt{font-size:clamp(28px,5vw,40px);margin:4px 0 6px}
   <div id="pos"></div>
   <button id="next" aria-label="Sonraki madde">Sonraki ›<span id="nextL"></span></button>
 </nav>
+<script src="sirket.js"></script>
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -218,6 +486,8 @@ async function home() {
       const nt = ix.series.filter((s) => s.folder === f.id).reduce((n, s) => n + s.docs.length, 0);
       return `<a class="tile" href="#k-${f.id}"><div class="n">${nl + nt}</div><h2>${esc(f.name)}</h2><p>${nl} kanun${nt ? ` · ${nt} diğer belge` : ''} · ${esc(f.desc)}</p></a>`;
     }).join('')}</div>
+    <h2 class="sec">Araçlar</h2>
+    <div class="grid"><a class="tile" href="#sirket"><h2>Şirket işlemleri</h2><p>Ltd / AŞ kuruluş, adres, müdür, hisse devri, sermaye… Gerekli evrak listesi, dilekçe, taahhütname ve karar örnekleri.</p></a></div>
     ${recent.length ? `<h2 class="sec">Son okunanlar</h2><ul class="list">${recent.map((r) => `<li><a href="#${esc(r.h)}"><span class="k">${esc(r.short)}</span><span class="t">${esc(r.label)}<span class="s">${esc(r.title)}</span></span></a></li>`).join('')}</ul>` : ''}`;
   exportRows = ix.laws.map((l) => ({ Kanun: `${l.no} sayılı ${l.name}`, Kısaltma: l.short, Madde: String(l.count), Kaynak: l.source }));
 }
@@ -358,7 +628,7 @@ const VOICE = { on: false, d: null, rec: null };
 // kendi ses tanıması denenir; çerçeve mikrofon vermezse hata mesajı gösterilir.
 const EMBED = (() => { try { return window.top !== window; } catch { return true; } })();
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-const VOICE_HELP = 'Komutlar: "5 saniye geri", "10 saniye ileri", "tekrar oku", "dur", "devam", "durdur", "sonraki madde", "önceki madde".';
+const VOICE_HELP = 'Komutlar: "5 saniye geri", "10 saniye ileri", "baştan başla", "sonraki madde", "önceki madde".';
 window.claude?.use?.('dictation').then((d) => {
   if (!d) { VOICE.none = true; voiceBtn(); return; }
   VOICE.d = d;
@@ -383,49 +653,125 @@ const voiceErr = (c) => ({
   unavailable: 'Bu görünümde sesli komut kullanılamıyor.', hidden: 'Sayfa gizlendi; sesli komut durdu.',
   rate_limited: 'Ses tanıma şu an meşgul; biraz sonra tekrar deneyin.',
 }[c] || `Sesli komut durdu (${c}).`);
-const TR_NUM = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, yirmi: 20, otuz: 30, kirk: 40, elli: 50, altmis: 60 };
-const VOICE_WORDS = new Set(('saniye sn geri ileri al sar git madde maddeyi maddeye tekrar bastan yeniden oku okur okut ' +
-  'dur durdur duraklat bekle kapat bitir devam et dinle basla baslat sonraki sonrakine onceki oncekine gec lutfen ve').split(' '));
 function voiceNorm(t) {
   return (t || '').toLocaleLowerCase('tr-TR')
     .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u')
     .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
-function voiceSecs(w) {
-  let n = 0;
-  for (const x of w) {
-    if (/^\d+$/.test(x)) return Math.min(300, +x);
-    if (TR_NUM[x]) n += TR_NUM[x];
-  }
-  return n ? Math.min(300, n) : 5;
+// ---- komut ayrıştırıcı (saf işlev; ayrıca 59 vakalık testle sınandı) ----
+const VP_TR_MAP = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' };
+const VP_NUM_MAP = {
+    bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9,
+    on: 10, yirmi: 20, otuz: 30, kirk: 40, elli: 50, altmis: 60, yetmis: 70, seksen: 80, doksan: 90, yuz: 100
+};
+
+const VP_normalize = (str) => {
+    return str.toLocaleLowerCase('tr-TR')
+        .replace(/[çğıöşü]/g, (m) => VP_TR_MAP[m])
+        .replace(/[^a-z0-9 ]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+};
+
+const VP_parseNumber = (str) => {
+    if (/^\d+$/.test(str)) return parseInt(str, 10);
+    const parts = str.split(' ');
+    let sum = 0;
+    // Sayı sözünde sayı olmayan sözcük varsa ("bes yil") sayı sayılmaz: okuyucu metni komut sanılmasın
+    for (const p of parts) {
+        if (!VP_NUM_MAP[p]) return null;
+        sum += VP_NUM_MAP[p];
+    }
+    return sum > 0 ? sum : null;
+};
+
+// "bir" kelimesi sayı olarak kullanıldığı için gürültü listesinden çıkarıldı
+const VP_isNoise = (word) => ['lutfen', 'hadi', 'git', 'madde', 'maddeyi', 'maddeye', 'gec', 'al', 'sar'].includes(word);
+
+function parseVoice(text, ctx) {
+    const normalized = VP_normalize(text);
+    const words = normalized.split(' ');
+    
+    // Tek sözcük kontrolü
+    if (words.length === 1) {
+        if (words[0] === 'sonraki') return ctx.hasNext ? { action: 'next', msg: 'Sonraki madde' } : { action: 'reject', msg: 'Sonraki madde yok' };
+        if (words[0] === 'onceki') return ctx.hasPrev ? { action: 'prev', msg: 'Önceki madde' } : { action: 'reject', msg: 'Önceki madde yok' };
+        return null;
+    }
+
+    // Sliding window
+    for (let len = Math.min(words.length, 6); len >= 2; len--) {
+        const segmentArr = words.slice(-len);
+        const segment = segmentArr.join(' ');
+        const cleanSegment = segmentArr.filter(w => !VP_isNoise(w)).join(' ');
+
+        // 1. Restart
+        // Komut, sondaki sözcük öbeğinin TAMAMI olmalı (okuyucu metni "sonraki yıl" komut sanılmasın)
+        if (['bastan basla', 'bastan oku', 'tekrar oku', 'yeniden oku', 'basa don', 'bastan'].includes(cleanSegment)) {
+            return { action: 'restart', msg: 'Baştan başlanıyor' };
+        }
+
+        // 2. Next/Prev
+        if (['sonraki', 'sonrakine'].includes(cleanSegment)) {
+            return ctx.hasNext ? { action: 'next', msg: 'Sonraki madde' } : { action: 'reject', msg: 'Sonraki madde yok' };
+        }
+        if (['onceki', 'oncekine'].includes(cleanSegment)) {
+            return ctx.hasPrev ? { action: 'prev', msg: 'Önceki madde' } : { action: 'reject', msg: 'Önceki madde yok' };
+        }
+
+        // 3. Seek (Regex: [sayı] [opsiyonel birim] [yön])
+        // Birim opsiyonel yapıldı: (?:(birimler)\s+)?
+        const match = cleanSegment.match(/^(.+?)\s+(?:(saniye|sn|saniyelik|dakika)\s+)?(geri|ileri)$/);
+        if (match) {
+            const numStr = match[1].split(' ').filter(w => !VP_isNoise(w)).join(' ');
+            const unit = match[2] || 'saniye'; // Birim söylenmezse saniye varsay
+            const direction = match[3];
+            const val = VP_parseNumber(numStr);
+
+            if (val && val >= 1 && val <= 600) {
+                const seconds = unit === 'dakika' ? val * 60 : val;
+                const cur = Math.round(ctx.elapsed);
+
+                if (direction === 'geri') {
+                    if (seconds > cur) return { action: 'reject', msg: `${seconds} sn geri alınamaz: şu an ${cur}. saniyedesiniz` };
+                    const to = seconds === cur ? 0 : Math.max(0, ctx.elapsed - seconds);
+                    return { action: 'seek', to, msg: `${seconds} sn geri` };
+                } 
+                
+                if (direction === 'ileri') {
+                    const to = ctx.elapsed + seconds;
+                    if (to > ctx.total) return { action: 'reject', msg: `${seconds} saniye ileri alınamaz: kalan süre ${Math.round(ctx.total - ctx.elapsed)} saniye` };
+                    return { action: 'seek', to, msg: `${seconds} sn ileri` };
+                }
+            }
+        }
+    }
+
+    return null;
 }
+// Kurallar: "N saniye geri" şu anki saniyeden büyükse uygulanmaz, eşitse madde baştan okunur;
+// "N saniye ileri" maddenin sonunu aşıyorsa uygulanmaz. Saniye, okuma hızına göre tahminidir.
 function voiceCmd(text) {
-  const c = voiceNorm(text);
-  if (!c) return false;
-  const w = c.split(' ');
-  // Okuyucunun sesi mikrofona karışabilir: yalnız komut sözcüklerinden oluşan kısa sözler komut sayılır
-  // ("işverenin bildirimi geri alınır" gibi bir cümle "geri sar" sanılmasın).
-  if (w.length > 6 || !w.every((x) => VOICE_WORDS.has(x) || TR_NUM[x] || /^\d+$/.test(x))) return false;
-  const has = (...k) => k.some((x) => w.includes(x));
-  const say = (m) => { ttsUi(`🎤 ${m}`); return true; };
-  const inArticle = $('#pn') && !$('#pn').hidden;
-  if (inArticle && has('sonraki', 'sonrakine')) { $('#next').click(); return say('Sonraki madde'); }
-  if (inArticle && has('onceki', 'oncekine')) { $('#prev').click(); return say('Önceki madde'); }
   if (!$('#tts') || !TTS.src) return false;
-  if (has('tekrar', 'bastan', 'yeniden')) {
-    ttsCancel(); TTS.i = 0; TTS.pos = 0; TTS.offset = 0; ttsPlay();
-    return say('Madde baştan okunuyor');
-  }
-  if (has('geri', 'ileri')) {
-    if (!TTS.segs.length) TTS.segs = ttsBuild();
-    const s = voiceSecs(w), d = Math.round(s * ttsCPS()), back = has('geri');
-    ttsSeekTo(back ? Math.max(0, TTS.pos - d) : Math.min(Math.max(0, TTS.total - 1), TTS.pos + d), false);
-    return say(`${s} sn ${back ? 'geri' : 'ileri'}`);
-  }
-  if (has('durdur', 'kapat', 'bitir')) { ttsStop(); return say('Durduruldu'); }
-  if (has('dur', 'duraklat', 'bekle')) { if (TTS.on) ttsPause(); return say('Duraklatıldı'); }
-  if (has('oku', 'dinle', 'devam', 'basla', 'baslat')) { if (!TTS.on) ttsPlay(); return say('Okunuyor'); }
-  return false;
+  if (!TTS.segs.length) TTS.segs = ttsBuild();
+  const cps = ttsCPS();
+  const ctx = { elapsed: TTS.pos / cps, total: TTS.total / cps, hasPrev: !!$('#prev')?.dataset.to && !$('#pn').hidden, hasNext: !!$('#next')?.dataset.to && !$('#pn').hidden };
+  const r = parseVoice(text, ctx);
+  if (!r) return false;
+  voiceLog('komut: ' + r.msg);
+  if (r.action === 'seek') {
+    const pos = Math.min(Math.max(0, TTS.total - 1), Math.round(r.to * cps));
+    if (pos === 0) { ttsCancel(); TTS.i = 0; TTS.pos = 0; TTS.offset = 0; ttsPlay(); } else ttsSeekTo(pos, true);
+  } else if (r.action === 'restart') { ttsCancel(); TTS.i = 0; TTS.pos = 0; TTS.offset = 0; ttsPlay(); }
+  else if (r.action === 'next') $('#next').click();
+  else if (r.action === 'prev') $('#prev').click();
+  setTimeout(() => ttsUi('🎤 ' + r.msg), 400); // okuyucu başlarken mesaj satırını siler; onay sonra yazılır
+  return true;
+}
+// iPhone'da neyin takıldığını görmek için son birkaç olay ekranda (küçük gri satır)
+function voiceLog(m) {
+  VOICE.logs = [...(VOICE.logs || []), new Date().toLocaleTimeString('tr-TR').slice(0, 8) + ' ' + m].slice(-4);
+  const el = $('#ttsDiag'); if (el) el.textContent = VOICE.logs.join('  ·  ');
 }
 function voiceBtn() {
   const b = $('#ttsMic'); if (!b) return;
@@ -451,18 +797,18 @@ function voiceStart() {
     // iPhone Safari: sonuçlar çoğu zaman "kesin" (isFinal) olmuyor ve metin birikerek uzuyor.
     // Bu yüzden ara sonuçlar da dinlenir; 0,7 sn değişmeyen söz komut olarak denenir, işlenen kısım atlanır.
     r.lang = 'tr-TR'; r.continuous = true; r.interimResults = true;
-    r.onstart = () => { VOICE.ri = -1; VOICE.off = 0; }; // yeniden başlayınca sonuç sırası sıfırdan başlar
-    r.onaudiostart = () => { VOICE.heard = true; clearTimeout(VOICE.wd); ttsUi('🎤 Dinliyorum. ' + VOICE_HELP); };
+    r.onstart = () => { VOICE.ri = -1; VOICE.off = 0; voiceLog('dinleme başladı'); }; // yeniden başlayınca sonuç sırası sıfırdan başlar
+    r.onaudiostart = () => { voiceLog('mikrofon açık'); VOICE.heard = true; clearTimeout(VOICE.wd); ttsUi('🎤 Dinliyorum. ' + VOICE_HELP); };
     r.onresult = (e) => {
       const i = e.results.length - 1, res = e.results[i], all = res[0].transcript || '';
-      if (VOICE.ri !== i) { VOICE.ri = i; VOICE.off = 0; }
+      voiceLog('duyulan: "' + all.slice(-40) + '"' + (res.isFinal ? ' (kesin)' : ''));
+      if (VOICE.ri !== i || all.length < VOICE.off) { VOICE.ri = i; VOICE.off = 0; } // tanıma metni sıfırladıysa baştan
       const t = all.slice(VOICE.off).trim();
       if (!t) return;
       const run = () => {
         // Önce bütün söz, sonra sondaki 2-6 sözcük denenir ("merhaba 5 saniye geri", okuyucu sesi + komut)
         const w = t.split(/\s+/);
         let ok = voiceCmd(t);
-        for (let k = Math.min(6, w.length - 1); !ok && k >= 2; k--) ok = voiceCmd(w.slice(-k).join(' '));
         VOICE.off = all.length; // denenen kısım bir daha denenmez; sonraki komut temiz başlar
         if (!ok && w.length <= 6) ttsUi(`🎤 Anlaşılmadı: "${t}"`);
       };
@@ -473,10 +819,11 @@ function voiceStart() {
     // "no-speech" ve "aborted" olağan (sessizlik): dinleme sürer. Diğer hatalarda (izin, mikrofon, ağ) kapanır;
     // yoksa onend her seferinde yeniden başlatıp hata döngüsüne girer.
     r.onerror = (e) => {
+      voiceLog('hata: ' + e.error);
       if (e.error !== 'no-speech' && e.error !== 'aborted') { VOICE.on = false; voiceBtn(); ttsUi(voiceErr(e.error)); }
     };
     // Chrome bir süre sessizlikten sonra dinlemeyi kapatır: açık kaldıkça yeniden başlat
-    r.onend = () => { if (VOICE.on) setTimeout(() => { if (VOICE.on) try { r.start(); } catch {} }, 250); };
+    r.onend = () => { voiceLog('dinleme bitti' + (VOICE.on ? ', yeniden başlatılıyor' : '')); if (VOICE.on) setTimeout(() => { if (VOICE.on) try { r.start(); } catch (e) { voiceLog('yeniden başlatılamadı: ' + (e.message || e)); } }, 250); };
     VOICE.rec = r;
   }
   // Bazı görünümler (iPhone'da Claude içi) hata da vermeden mikrofonu açmaz: 4 sn içinde ses gelmezse söyle
@@ -635,6 +982,7 @@ function ttsBar() {
     <label><input type="checkbox" id="ttsAuto"${store.get('mevzuat.ttsAuto', true) ? ' checked' : ''}> Bitince sonrakine geç</label>
     <label><input type="checkbox" id="ttsSkip"${store.get('mevzuat.ttsSkip', true) ? ' checked' : ''}> Değişiklik notlarını okuma</label>
     <p class="msg" id="ttsMsg"></p>
+    <p class="msg" id="ttsDiag" style="font-size:12px"></p>
   </div>`;
 }
 const trVoices = () => SS.getVoices().filter((v) => /^tr\b|^tr[-_]/i.test(v.lang));
@@ -965,6 +1313,327 @@ function ttsLoad(head, title, paras, hasNext) {
   if (TTS.pending) { TTS.pending = false; ttsPlay(); } else wake(false);
 }
 
+// ---------- şirket işlemleri (ilk taslak: OmniRoute gemini-3.8-flash) ----------
+let SIRKET = null;
+
+async function sirketView() {
+  crumb([['Kütüphane', 'home'], ['Şirket işlemleri']]);
+  setBack('home');
+
+  if (!SIRKET) {
+    const res = await fetch('data/sirket.json');
+    SIRKET = await res.json();
+  }
+  const D = SIRKET;
+
+  const state = store.get('sirket.form', {
+    tur: 'ltd',
+    islemler: [],
+    alanlar: {}
+  });
+
+  state.islemler = globalThis.SirketEvrak.secimiDuzelt(D, state.tur, state.islemler).ids;
+  const save = () => store.set('sirket.form', state);
+
+  function renderFormFields() {
+    const sForm = $('#sForm');
+    if (!sForm) return;
+    const req = globalThis.SirketEvrak.gerekliAlanlar(D, state.tur, state.islemler);
+    if (!req.length) {
+      sForm.innerHTML = '<p class="hint" style="grid-column:1/-1">Gerekli bilgi alanı yok.</p>';
+      return;
+    }
+    sForm.innerHTML = req.map(id => {
+      const f = D.alanlar[id] || {};
+      const val = state.alanlar[id] !== undefined ? state.alanlar[id] : (f.varsayilan || '');
+      const cls = f.cok ? 'sform-row full' : 'sform-row';
+      const inputEl = f.cok
+        ? `<textarea rows="3" data-k="${esc(id)}" placeholder="${esc(f.ornek || '')}">${esc(val)}</textarea>`
+        : `<input type="text" data-k="${esc(id)}" placeholder="${esc(f.ornek || '')}" value="${esc(val)}">`;
+      return `<div class="${cls}"><label>${esc(f.etiket || id)}</label>${inputEl}</div>`;
+    }).join('');
+  }
+
+  function renderResults() {
+    const sOut = $('#sOut');
+    if (!sOut) return;
+
+    if (!state.islemler.length) {
+      exportRows = [];
+      sOut.innerHTML = '<p class="hint">İşlem seçin.</p>';
+      return;
+    }
+
+    const res = globalThis.SirketEvrak.olustur(D, {
+      tur: state.tur,
+      islemler: state.islemler,
+      alanlar: state.alanlar
+    });
+
+    exportRows = (res.belgeler || []).map(b => ({
+      'Evrak': b.ad,
+      'Kaynak': D.kaynaklar[b.kaynak] || b.kaynak,
+      'Dayanak': b.dayanak || '',
+      'Koşul': b.kosul || ''
+    }));
+
+    let html = '';
+
+    if (res.eksik && res.eksik.length) {
+      const missingLabels = res.eksik.map(id => D.alanlar[id]?.etiket || id).join(', ');
+      html += `<div class="note" style="margin-bottom:16px;"><strong>Boş kalan bilgiler (metinlerde ..... olarak görünür):</strong> ${esc(missingLabels)}</div>`;
+    }
+
+    if (res.uyari && res.uyari.length) {
+      html += res.uyari.map(u => `<div class="note" style="margin-bottom:12px;">${esc(u)}</div>`).join('');
+    }
+
+    const ROZET = {
+      hazirla: 'ofiste hazırlanır — örneği aşağıda',
+      smmm: 'SMMM / YMM raporu — ofiste hazırlanır',
+      musteri: 'müşteriden',
+      noter: 'noter',
+      banka: 'banka',
+      mudurluk: 'müdürlükte'
+    };
+    html += `<h2 class="sec">Ticaret odasına verilecek dosya (sırasıyla)</h2><ol class="ev-ol">`;
+    (res.belgeler || []).forEach(b => {
+      const rz = b.id === 'harc' ? 'Müdürlükte ödenir' : (ROZET[b.kaynak] || b.kaynak);
+      html += `<li>${esc(b.ad)}${b.kosul ? ' (varsa)' : ''}<span class="rozet">${esc(rz)}</span></li>`;
+    });
+    html += `</ol>`;
+
+    html += `<h2 class="sec">Evrakın kaynağına göre</h2>`;
+    const order = ['hazirla', 'smmm', 'musteri', 'noter', 'banka', 'mudurluk'];
+    const groups = {};
+    (res.belgeler || []).forEach(b => {
+      groups[b.kaynak] = groups[b.kaynak] || [];
+      groups[b.kaynak].push(b);
+    });
+
+    order.forEach(k => {
+      const list = groups[k];
+      if (!list || !list.length) return;
+      html += `<h3 style="font-size:14px;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 8px 0;color:var(--mute);">${esc(D.kaynaklar[k] || k)}</h3>`;
+      html += `<ul class="ev">`;
+      list.forEach(b => {
+        const subParts = [];
+        if (b.dayanak) subParts.push(esc(b.dayanak));
+        if (b.kosul) subParts.push(`<em>Gerekirse: ${esc(b.kosul)}</em>`);
+        if (state.islemler.length > 1 && b.islemler && b.islemler.length) {
+          subParts.push(`İşlem: ${esc(b.islemler.join(', '))}`);
+        }
+        const nedenHtml = b.neden ? `<details><summary>Neden?</summary><div>${esc(b.neden)}</div></details>` : '';
+        html += `<li>
+          <div class="ev-box"></div>
+          <div class="ev-body">
+            <div class="ev-title">${esc(b.ad)}</div>
+            ${subParts.length ? `<div class="ev-sub">${subParts.join(' &bull; ')}</div>` : ''}
+            ${nedenHtml}
+          </div>
+        </li>`;
+      });
+      html += `</ul>`;
+    });
+
+    if (res.notlar && res.notlar.length) {
+      html += `<h2 class="sec">Süre, dayanak ve notlar</h2>`;
+      res.notlar.forEach(n => {
+        const noteItems = (n.notlar || []).map(x => `<li>${esc(x)}</li>`).join('');
+        const gerek = (n.belgeler || []).map(x => `<li>${esc(x)}</li>`).join('');
+        html += `<div class="note-card">
+          <h3>${esc(n.islem || '')}</h3>
+          ${n.sure ? `<div class="hint"><strong>Süre:</strong> ${esc(n.sure)}</div>` : ''}
+          ${n.dayanak ? `<div class="hint"><strong>Dayanak:</strong> ${esc(n.dayanak)}</div>` : ''}
+          ${noteItems ? `<ul>${noteItems}</ul>` : ''}
+          ${gerek ? `<div class="hint" style="margin-top:8px;"><strong>Gerekenler:</strong></div><ul>${gerek}</ul>` : ''}
+        </div>`;
+      });
+    }
+
+    if (res.sablonlar && res.sablonlar.length) {
+      html += `<h2 class="sec">Dilekçe ve örnek metinler</h2>`;
+      res.sablonlar.forEach((s, idx) => {
+        html += `<details class="doc-wrap" ${idx === 0 ? 'open' : ''}>
+          <summary>${esc(s.ad)}</summary>
+          <div class="doc-bar">
+            <button type="button" class="btn btn-copy">Kopyala</button>
+            <button type="button" class="btn btn-print">Yazdır</button>
+          </div>
+          <pre class="doc">${esc(s.metin || '')}</pre>
+        </details>`;
+      });
+    }
+
+    sOut.innerHTML = html;
+  }
+
+  function renderOpts() {
+    const box = $('#sOpts');
+    if (!box) return;
+    const items = D.islemler.filter(it => it.turler.includes(state.tur));
+    const kilit = globalThis.SirketEvrak.uyumsuzlar(D, state.tur, state.islemler);
+    box.innerHTML = items.map(it => {
+      const checked = state.islemler.includes(it.id) ? 'checked' : '';
+      const neden = kilit[it.id];
+      return `<label class="opt${neden ? ' off' : ''}">
+        <input type="checkbox" data-islem="${esc(it.id)}" ${checked}${neden ? ' disabled' : ''}>
+        <div>
+          <div style="font-weight:600;">${esc(it.ad)}</div>
+          <div class="hint" style="margin-top:2px;">${esc(it.aciklama || '')}</div>
+          ${neden ? `<div class="opt-why">Birlikte seçilemez: ${esc(neden)}</div>` : ''}
+        </div>
+      </label>`;
+    }).join('');
+    const birl = globalThis.SirketEvrak.birlikteler(D, state.islemler);
+    box.innerHTML += birl.map(c =>
+      `<div class="note" style="grid-column:1/-1;">${esc(c.ad)}: ${esc(c.aciklama)} (${esc((c.dayanak && c.dayanak[state.tur]) || '')})</div>`
+    ).join('');
+  }
+
+  const v = $('#view');
+  v.innerHTML = `<div id="sk">
+    <h1 class="pt">Şirket işlemleri</h1>
+    <p class="hint">${esc(D.aciklama || '')}</p>
+
+    <h2 class="sec">1. Şirket türü</h2>
+    <div class="seg" id="sTur">
+      ${D.turler.map(t => `
+        <label>
+          <input type="radio" name="stur" value="${esc(t.id)}" ${state.tur === t.id ? 'checked' : ''}>
+          <span>${esc(t.ad)}</span>
+        </label>
+      `).join('')}
+    </div>
+
+    <h2 class="sec">2. Yapılacak işlemler (birden çok seçilebilir)</h2>
+    <div class="opt-grid" id="sOpts"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;">
+      <h2 class="sec" style="margin:0;">3. Bilgiler</h2>
+      <button type="button" class="btn" id="sReset" style="font-size:13px;min-height:36px;padding:0 12px;">Formu temizle</button>
+    </div>
+    <div class="sform" id="sForm" style="margin-top:12px;"></div>
+
+    <h2 class="sec" style="margin-top:24px;">4. Sonuç</h2>
+    <div id="sOut"></div>
+  </div>`;
+
+  renderOpts();
+  renderFormFields();
+  renderResults();
+
+  const r = $('#sk');
+  r.addEventListener('change', (e) => {
+    if (e.target.name === 'stur') {
+      state.tur = e.target.value;
+      state.islemler = globalThis.SirketEvrak.secimiDuzelt(D, state.tur, state.islemler).ids;
+      save();
+      renderOpts();
+      renderFormFields();
+      renderResults();
+      return;
+    }
+
+    if (e.target.dataset && e.target.dataset.islem) {
+      const id = e.target.dataset.islem;
+      if (e.target.checked) {
+        // seçilemeyen kartlar zaten kilitli; yine de kurallara aykırı seçim girmesin
+        const kilit = globalThis.SirketEvrak.uyumsuzlar(D, state.tur, state.islemler);
+        if (!kilit[id] && !state.islemler.includes(id)) state.islemler.push(id);
+      } else {
+        state.islemler = state.islemler.filter(x => x !== id);
+      }
+
+      save();
+      renderOpts();
+      renderFormFields();
+      renderResults();
+    }
+  });
+
+  let debounceTimer = null;
+  r.addEventListener('input', (e) => {
+    if (e.target.dataset && e.target.dataset.k) {
+      const k = e.target.dataset.k;
+      state.alanlar[k] = e.target.value;
+      save();
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        renderResults();
+      }, 250);
+    }
+  });
+
+  r.addEventListener('click', (e) => {
+    if (e.target.closest('#sReset')) {
+      if (confirm('Form temizlensin mi?')) {
+        state.islemler = [];
+        state.alanlar = {};
+        save();
+        renderOpts();
+        renderFormFields();
+        renderResults();
+      }
+      return;
+    }
+
+    const copyBtn = e.target.closest('.btn-copy');
+    if (copyBtn) {
+      const pre = copyBtn.closest('.doc-wrap')?.querySelector('pre.doc');
+      if (pre) {
+        const text = pre.innerText;
+        const show = (ok) => {
+          copyBtn.textContent = ok ? 'Kopyalandı ✓' : 'Kopyalanamadı: metin seçildi, elle kopyalayın';
+          if (!ok) selectText(pre);
+          setTimeout(() => { copyBtn.textContent = 'Kopyala'; }, ok ? 1500 : 4000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => show(true)).catch(() => show(fallbackCopy(pre)));
+        } else {
+          show(fallbackCopy(pre));
+        }
+      }
+      return;
+    }
+
+    const printBtn = e.target.closest('.btn-print');
+    if (printBtn) {
+      const pre = printBtn.closest('.doc-wrap')?.querySelector('pre.doc');
+      if (pre) {
+        pre.classList.add('print-only');
+        document.body.classList.add('printing');
+        // önceki yazdırmadan kalan işaretleri temizle; iPhone'da print() beklemeden döndüğü için zamanlayıcı kullanılmaz
+        document.querySelectorAll('pre.print-only').forEach((p) => p.classList.remove('print-only'));
+        pre.classList.add('print-only');
+        document.body.classList.add('printing');
+        const clean = () => {
+          pre.classList.remove('print-only');
+          document.body.classList.remove('printing');
+          window.removeEventListener('afterprint', clean);
+        };
+        window.addEventListener('afterprint', clean);
+        try { window.print(); } catch (_) { clean(); printBtn.textContent = 'Yazdırma bu görünümde kapalı'; }
+      }
+    }
+  });
+
+  function selectText(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  function fallbackCopy(el) {
+    selectText(el);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    if (ok) window.getSelection().removeAllRanges();
+    return ok;
+  }
+}
+
 // ---------- yönlendirme ----------
 let lastDoc = null;
 async function route() {
@@ -974,7 +1643,8 @@ async function route() {
   let m;
   try {
     await getIndex();
-    if ((m = h.match(/^k-([a-z]+)$/))) await folder(m[1]);
+    if (h === 'sirket') await sirketView();
+    else if ((m = h.match(/^k-([a-z]+)$/))) await folder(m[1]);
     else if ((m = h.match(/^s-([a-z0-9-]+)$/))) { if (lastDoc !== h) q = ''; lastDoc = h; await series(m[1]); }
     else if ((m = h.match(/^([ltyg]\d+)-(.+)$/))) { lastDoc = m[1]; await article(m[1], m[2]); }
     else if ((m = h.match(/^([ltyg]\d+)$/))) { if (lastDoc !== m[1]) q = ''; lastDoc = m[1]; await doc(m[1]); }
