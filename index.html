@@ -1042,31 +1042,92 @@ const TTS = {
   basePos: 0,
   fast: 0
 };
-// Bilgisayarda yerel sunucudan (node scripts/serve.mjs) açılınca "Kore (Gemini)" sesi de kullanılabilir:
-// metin parça parça sunucuya gider, sunucu OmniRoute'taki ücretsiz Gemini ses modeliyle seslendirir.
-// Claude'daki uygulama dışarıya bağlanamadığından orada yalnız tarayıcı sesi vardır.
-const GEM_NAME = 'Kore (Gemini)';
-const GEM = { ok: false, audio: null, cache: new Map() };
-const gemOn = () => GEM.ok && store.get('mevzuat.gem', true);
+// Üç ses kaynağı; seçim 'mevzuat.ses' içinde "kaynak:ses" olarak durur, varsayılan ilk bulunan:
+//  gem = bilgisayarda yerel sunucu (scripts/serve.mjs) → OmniRoute'taki ücretsiz Gemini sesleri
+//  cl  = Claude'daki uygulamada Claude'un kendi sesi (tts yeteneği); dışarı bağlanılamadığı için Gemini orada yok
+//  ss  = tarayıcının kendi sesi. Microsoft Tolga kullanıcı isteğiyle hiçbir yerde kullanılmaz.
+const GEM = { ok: false, voices: [], audio: null, cache: new Map() };
+const CL = { t: null, wait: false, busy: false, voices: [] };
+const CL_NAMES = { buttery: 'Claude – yumuşak', airy: 'Claude – hafif', glassy: 'Claude – berrak', rounded: 'Claude – dolgun' };
+function voiceList() {
+  return [
+    ...(GEM.ok ? GEM.voices.map((v) => ({ id: 'gem:' + v.id, name: v.name })) : []),
+    ...(CL.t ? CL.voices.map((v) => ({ id: 'cl:' + v, name: CL_NAMES[v] || 'Claude – ' + v })) : []),
+    ...trVoices().map((v) => ({ id: 'ss:' + v.name, name: v.name })),
+  ];
+}
+function voiceCur() {
+  const l = voiceList(), id = store.get('mevzuat.ses', '');
+  return l.find((v) => v.id === id) || l[0] || null;
+}
+// iPhone'da ses listesi geç dolar ya da boş kalır: orada sistemin Türkçe sesi kullanılır (Windows'ta varsayılan Tolga olduğundan kullanılmaz)
+const eng = () => voiceCur()?.id.split(':')[0] || (SS && !SS.getVoices().length && !/Windows/.test(navigator.userAgent) ? 'ss' : '');
+const gemOn = () => eng() === 'gem';
+// Yeni kaynak hazır olunca: okuma sürmüyorsa parçalar yeni sese göre yeniden bölünür
+function voicesReady() {
+  if (TTS.src && !TTS.on) { TTS.segs = ttsBuild(); TTS.i = 0; TTS.pos = 0; TTS.offset = 0; ttsUpdateProgress(); ttsUi(''); }
+  fillVoices();
+}
+if (window.claude?.use) {
+  CL.wait = true;
+  Promise.resolve().then(() => window.claude.use('tts')).then(async (t) => {
+    if (!t) return;
+    CL.voices = await t.voices().catch(() => ['buttery']);
+    CL.t = t;
+    t.onLine(({ id }) => CL.onLine?.(+id));
+    t.onPosition(({ ms, id }) => CL.onPos?.(ms, +id));
+  }).catch(() => {}).finally(() => { CL.wait = false; voicesReady(); });
+}
+// Birkaç paragraf tek okuma olarak verilir (her paragraf bir satır); bitince ttsSpeak kaldığı yerden sürdürür.
+function clSpeak(g) {
+  const lines = [], first = TTS.i, off = TTS.offset;
+  let n = 0;
+  for (let k = first; k < TTS.segs.length && lines.length < 40 && n < 6000; k++) {
+    const text = k === first ? TTS.segs[k].t.slice(off) : TTS.segs[k].t;
+    n += text.length;
+    if (text.trim()) lines.push({ text, id: String(k) });
+  }
+  const last = +lines[lines.length - 1].id, live = () => g === TTS.gen && TTS.on;
+  const base = (k) => TTS.segs[k].s0 + (k === first ? off : 0);
+  CL.onLine = (k) => { if (!live()) return; TTS.i = k; TTS.pos = base(k); ttsMark(TTS.segs[k].p); ttsUi(''); ttsUpdateProgress(); };
+  CL.onPos = (ms, k) => {
+    if (!live() || TTS.drag) return;
+    TTS.pos = Math.min(TTS.segs[k].s0 + TTS.segs[k].t.length - 1, base(k) + Math.round(ms / 1000 * ttsCPS()));
+    ttsUpdateProgress();
+  };
+  CL.busy = true;
+  ttsUi('Ses hazırlanıyor…');
+  CL.t.speak(lines, { voice: voiceCur().id.slice(3), rate: Math.min(1.5, ttsRate()), language: 'tr' }).then(() => {
+    if (!live()) return;
+    CL.busy = false;
+    TTS.i = last + 1; TTS.offset = 0;
+    TTS.pos = TTS.i < TTS.segs.length ? TTS.segs[TTS.i].s0 : TTS.total;
+    ttsSpeak();
+  }, (e) => {
+    if (!live()) return;
+    CL.busy = false; TTS.on = false; wake(false);
+    ttsUi({ stopped: '', no_gesture: '▶ düğmesine yeniden dokunun.', busy: 'Mikrofon açık; kapanınca yeniden deneyin.', rate_limited: 'Claude sesinin saatlik sınırı doldu; biraz sonra kaldığı yerden sürdürebilirsiniz.', not_granted: 'Sesli okuma bu uygulama için kapatılmış (İzinler menüsünden açılır).' }[e?.code] ?? `Okunamadı (${e?.code || e}).`);
+  });
+}
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   fetch('/api/tts').then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j?.ok) return;
-    GEM.ok = true;
-    if (gemOn() && TTS.src && !TTS.on) { TTS.segs = ttsBuild(); TTS.i = 0; TTS.pos = 0; TTS.offset = 0; ttsUpdateProgress(); }
-    fillVoices();
+    GEM.voices = j.voices; GEM.ok = true;
+    voicesReady();
   }).catch(() => {});
 }
 function gemFetch(text) {
-  if (!GEM.cache.has(text)) {
-    const p = fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
+  const voice = voiceCur().id.slice(4), k = voice + '\n' + text;
+  if (!GEM.cache.has(k)) {
+    const p = fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice }) })
       .then(async (r) => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status); return URL.createObjectURL(await r.blob()); });
-    p.catch(() => GEM.cache.delete(text));
-    GEM.cache.set(text, p);
+    p.catch(() => GEM.cache.delete(k));
+    GEM.cache.set(k, p);
   }
-  return GEM.cache.get(text);
+  return GEM.cache.get(k);
 }
 function gemSpeak(seg, g) {
-  const slow = setTimeout(() => { if (g === TTS.gen && TTS.on) ttsUi('Kore sesi hazırlanıyor… (ilk seferde 15–60 sn sürebilir)'); }, 400);
+  const slow = setTimeout(() => { if (g === TTS.gen && TTS.on) ttsUi('Ses hazırlanıyor… (ilk seferde 15–60 sn sürebilir)'); }, 400);
   gemFetch(seg.t).then((url) => {
     clearTimeout(slow);
     if (g !== TTS.gen || !TTS.on) return;
@@ -1101,7 +1162,7 @@ function gemSpeak(seg, g) {
     clearTimeout(slow);
     if (g !== TTS.gen) return;
     TTS.on = false; wake(false);
-    ttsUi(`Kore sesi üretilemedi (${e.message}). Ses seçiminden tarayıcı sesine geçebilirsiniz.`);
+    ttsUi(`Ses üretilemedi (${e.message}). Biraz sonra yeniden deneyin ya da başka ses seçin.`);
   });
 }
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -1145,7 +1206,7 @@ function ttsCPS() {
   return 14 * ttsRate();
 }
 function ttsBar() {
-  if (!SS) return `<div class="tts"><p class="msg">Bu görünümde sesli okuma desteklenmiyor. Bağlantıyı Chrome, Edge veya Safari'de açın.</p></div>`;
+  if (!SS && !window.claude?.use) return `<div class="tts"><p class="msg">Bu görünümde sesli okuma desteklenmiyor. Bağlantıyı Chrome, Edge veya Safari'de açın.</p></div>`;
   const rate = store.get('mevzuat.ttsRate', 1);
   return `<div class="tts" id="tts">
     <div class="tts-seek-row">
@@ -1167,35 +1228,23 @@ function ttsBar() {
     <p class="msg" id="ttsDiag" style="font-size:12px"></p>
   </div>`;
 }
-const trVoices = () => SS.getVoices().filter((v) => /^tr\b|^tr[-_]/i.test(v.lang));
-function ttsVoice() {
-  const tr = trVoices(), name = store.get('mevzuat.ttsVoice', '');
-  return tr.find((v) => v.name === name) || tr.find((v) => /natural|online|google/i.test(v.name)) || tr[0] || null;
-}
+// Doğal (natural/online/google) sesler önce
+const trVoices = () => (SS ? SS.getVoices() : []).filter((v) => /^tr\b|^tr[-_]/i.test(v.lang) && !/tolga/i.test(v.name))
+  .sort((a, b) => /natural|online|google/i.test(b.name) - /natural|online|google/i.test(a.name));
+const ttsVoice = () => trVoices().find((v) => 'ss:' + v.name === voiceCur()?.id) || null;
+const noVoice = () => (CL.wait ? 'Ses hazırlanıyor, birkaç saniye sonra yeniden dokunun.' : 'Bu görünümde uygun Türkçe ses yok. Bilgisayarda masaüstündeki "Mevzuat" kısayoluyla ya da Edge ile açın.');
 function fillVoices() {
   const sel = $('#ttsVoice'); if (!sel) return;
-  const tr = trVoices();
-  if (GEM.ok) {
-    const cur = gemOn() ? null : ttsVoice();
-    sel.innerHTML = `<option${gemOn() ? ' selected' : ''}>${GEM_NAME}</option>` + tr.map((v) => `<option${v === cur ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
-    sel.hidden = false;
-    return;
-  }
-  if (!tr.length) {
-    sel.hidden = true;
-    if (SS.getVoices().length) $('#ttsMsg').textContent = 'Bu cihazda Türkçe ses bulunamadı; okuma yabancı aksanlı olabilir. Windows: Ayarlar › Saat ve dil › Konuşma › Ses ekle › Türkçe.';
-    return;
-  }
-  const cur = ttsVoice();
-  sel.innerHTML = tr.map((v) => `<option${v === cur ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
-  sel.hidden = tr.length < 2;
+  const l = voiceList(), cur = voiceCur();
+  sel.innerHTML = l.map((v) => `<option value="${esc(v.id)}"${v.id === cur.id ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
+  sel.hidden = l.length < 2;
 }
 if (SS) SS.addEventListener?.('voiceschanged', fillVoices);
 function ttsBuild() {
   if (!TTS.src) return [];
   const skip = $('#ttsSkip')?.checked ?? store.get('mevzuat.ttsSkip', true);
   const segs = [];
-  const add = (p, t) => chunks(speakable(t, skip), gemOn() ? 1500 : 220).forEach((x) => segs.push({ p, t: x }));
+  const add = (p, t) => chunks(speakable(t, skip), eng() === 'ss' ? 220 : 1500).forEach((x) => segs.push({ p, t: x }));
   add(-1, [TTS.src.head, TTS.src.title].filter(Boolean).join('. ') + '.');
   (TTS.src.paras || []).forEach((t, i) => {
     let s = t;
@@ -1307,6 +1356,8 @@ function ttsSpeak() {
   TTS.t0 = Date.now();
   ttsUpdateProgress();
   if (gemOn()) { TTS.curP = seg.p; gemSpeak(seg, g); return; }
+  if (eng() === 'cl') { clSpeak(g); return; }
+  if (eng() !== 'ss') { TTS.on = false; wake(false); ttsUi(noVoice()); return; } // sistem varsayılanına (Tolga) düşmesin
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'tr-TR';
   const v = ttsVoice(); if (v) u.voice = v;
@@ -1346,7 +1397,7 @@ function ttsSpeak() {
 }
 // Tek bekleyen başlatma: hızlı art arda sarmada aynı parçanın iki kez okunmasını önler
 function ttsKick() { clearTimeout(TTS.kick); TTS.kick = setTimeout(ttsSpeak, 60); }
-function ttsCancel() { TTS.gen++; ttsStopTimer(); if (GEM.audio) GEM.audio.pause(); if (SS && (SS.speaking || SS.pending)) SS.cancel(); }
+function ttsCancel() { TTS.gen++; ttsStopTimer(); if (GEM.audio) GEM.audio.pause(); if (CL.busy) { CL.busy = false; CL.t.stop().catch(() => {}); } if (SS && (SS.speaking || SS.pending)) SS.cancel(); }
 function ttsSeekTo(pos, autoStart = false) {
   if (!TTS.segs.length) TTS.segs = ttsBuild();
   const info = ttsSegAt(pos);
@@ -1413,7 +1464,7 @@ function ttsHalt() {
 }
 function ttsLoad(head, title, paras, hasNext) {
   TTS.src = { head, title, paras }; TTS.hasNext = hasNext;
-  if (!SS || !$('#tts')) return;
+  if (!$('#tts')) return;
   fillVoices();
   TTS.segs = ttsBuild();
   TTS.i = 0;
@@ -1465,11 +1516,9 @@ function ttsLoad(head, title, paras, hasNext) {
     restart();
   });
   $('#ttsVoice').addEventListener('change', (e) => {
-    const gem = e.target.value === GEM_NAME;
-    const was = gemOn();
-    store.set('mevzuat.gem', gem);
-    if (!gem) store.set('mevzuat.ttsVoice', e.target.value);
-    if (gem !== was) {
+    const was = eng();
+    store.set('mevzuat.ses', e.target.value);
+    if (eng() !== was) {
       const p = TTS.segs[TTS.i]?.p ?? -1;
       TTS.segs = ttsBuild();
       TTS.i = Math.max(0, TTS.segs.findIndex((x) => x.p === p || (x.marks || []).some((m) => m.p === p)));
