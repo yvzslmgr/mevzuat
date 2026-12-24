@@ -520,7 +520,7 @@ async function series(id) {
   const f = folderOf(s.folder);
   crumb([['Kütüphane', 'home'], [f.name, 'k-' + f.id], [s.short]]); setBack('k-' + f.id);
   $('#view').innerHTML = `<h1 class="pt">${esc(s.name)}</h1>
-    <p class="hint">${s.docs.length} belge${s.fixed ? '' : ', en yeniden eskiye'} · ilgili kanun: <a href="#l${s.law}">${esc(ix.laws.find((l) => l.no === s.law)?.name || s.law)}</a></p>
+    <p class="hint">${s.docs.length} belge${s.fixed ? '' : ', en yeniden eskiye'}${s.law ? ` · ilgili kanun: <a href="#l${s.law}">${esc(ix.laws.find((l) => l.no === s.law)?.name || s.law)}</a>` : ''}</p>
     <form class="search" id="sf"><input id="q" type="search" placeholder="Sıra no veya kelime" autocomplete="off" aria-label="Bu grupta ara" value="${esc(q)}"></form>
     <div id="arts"></div>`;
   const draw = () => {
@@ -609,7 +609,7 @@ async function article(key, h) {
     ${a.section ? `<p class="sec">${esc(a.section)}</p>` : ''}
     ${ttsBar()}
     <div class="body">${a.paras.map((p, i) => `<p data-p="${i}"${/ \| /.test(p) ? ' class="row"' : ''}>${fmt(p)}</p>`).join('')}</div>
-    ${d.external ? `<p class="note">${d.kind === 'genelge' ? 'Bu genelge KAYSİS\'te taranmış görüntü (PDF) olarak yayımlanmıştır' : 'Bu belgenin metni mevzuat.gov.tr\'de ek dosya (Word) olarak yayımlanmıştır'}; uygulamaya alınamadı. <a href="${esc(d.source)}" target="_blank" rel="noopener">Resmî metni aç</a></p>` : ''}
+    ${d.external ? `<p class="note">${d.kind === 'genelge' ? 'Bu genelge KAYSİS\'te taranmış görüntü (PDF) olarak yayımlanmıştır' : 'Bu belgenin metni mevzuat.gov.tr\'de ek dosya ya da taranmış görüntü olarak yayımlanmıştır'}; uygulamaya alınamadı. <a href="${esc(d.source)}" target="_blank" rel="noopener">Resmî metni aç</a></p>` : ''}
     ${a.fn.length ? `<details><summary>${meta.kind === 'kanun' ? 'Değişiklik notları' : 'Dipnotlar'} (${a.fn.length})</summary><ol>${a.fn.map((x) => `<li value="${x.n}">${esc(x.t)}</li>`).join('')}</ol></details>` : ''}
     <p class="src">${esc(meta.kind === 'kanun' ? `${meta.no} sayılı ${meta.name}` : meta.name)} · <a href="${esc(d.source)}" target="_blank" rel="noopener">Resmî metin: ${srcName(d.source)}</a></p>
   </article>`;

@@ -112,6 +112,14 @@
    "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5604&MevzuatTur=1&MevzuatTertip=5"
   },
   {
+   "no": 3568,
+   "short": "SMMMK",
+   "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu",
+   "folder": "gib",
+   "count": 67,
+   "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3568&MevzuatTur=1&MevzuatTertip=5"
+  },
+  {
    "no": 6102,
    "short": "TTK",
    "name": "Türk Ticaret Kanunu",
@@ -668,6 +676,18 @@
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39549&MevzuatTur=9&MevzuatTertip=5"
     },
     {
+     "key": "t39523",
+     "no": 39523,
+     "kind": "teblig",
+     "short": "VUK GT 537",
+     "name": "Vergi Usul Kanunu Genel Tebliği (Sıra No: 537)",
+     "sira": 537,
+     "siraTxt": "537",
+     "rg": "14.05.2022",
+     "count": 30,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39523&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
      "key": "t39365",
      "no": 39365,
      "kind": "teblig",
@@ -930,6 +950,18 @@
      "rg": "03.08.2019",
      "count": 5,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=33709&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t31581",
+     "no": 31581,
+     "kind": "teblig",
+     "short": "VUK GT 507",
+     "name": "Vergi Usul Kanunu Genel Tebliği (Sıra No: 507)",
+     "sira": 507,
+     "siraTxt": "507",
+     "rg": "01.06.2019",
+     "count": 9,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=31581&MevzuatTur=9&MevzuatTertip=5"
     },
     {
      "key": "t31247",
@@ -1436,6 +1468,18 @@
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19186&MevzuatTur=9&MevzuatTertip=5"
     },
     {
+     "key": "t19032",
+     "no": 19032,
+     "kind": "teblig",
+     "short": "VUK GT 430",
+     "name": "Vergi Usul Kanunu Genel Tebliği (Sıra No: 430)",
+     "sira": 430,
+     "siraTxt": "430",
+     "rg": "19.11.2013",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19032&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
      "key": "t18937",
      "no": 18937,
      "kind": "teblig",
@@ -1590,6 +1634,18 @@
      "rg": "26.12.2011",
      "count": 1,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15663&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t15540",
+     "no": 15540,
+     "kind": "teblig",
+     "short": "VUK GT 410",
+     "name": "Vergi Usul Kanunu Genel Tebliği (Sıra No: 410)",
+     "sira": 410,
+     "siraTxt": "410",
+     "rg": "17.11.2011",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15540&MevzuatTur=9&MevzuatTertip=5"
     },
     {
      "key": "t15082",
@@ -2297,6 +2353,7 @@
      "siraTxt": "339",
      "rg": "24.08.2004",
      "count": 1,
+     "external": true,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6149&MevzuatTur=9&MevzuatTertip=5"
     },
     {
@@ -2309,6 +2366,7 @@
      "siraTxt": "338",
      "rg": "13.08.2004",
      "count": 1,
+     "external": true,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6148&MevzuatTur=9&MevzuatTertip=5"
     },
     {
@@ -2321,6 +2379,7 @@
      "siraTxt": "337",
      "rg": "13.08.2004",
      "count": 1,
+     "external": true,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6147&MevzuatTur=9&MevzuatTertip=5"
     },
     {
@@ -2333,6 +2392,7 @@
      "siraTxt": "336",
      "rg": "29.07.2004",
      "count": 1,
+     "external": true,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6141&MevzuatTur=9&MevzuatTertip=5"
     },
     {
@@ -2345,7 +2405,20 @@
      "siraTxt": "335",
      "rg": "16.07.2004",
      "count": 1,
+     "external": true,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6137&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t22653",
+     "no": 22653,
+     "kind": "teblig",
+     "short": "VUK GT 334",
+     "name": "Vergi Usul Kanunu Genel Tebliği (Sıra No: 334)",
+     "sira": 334,
+     "siraTxt": "334",
+     "rg": "05.05.2004",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=22653&MevzuatTur=9&MevzuatTertip=5"
     },
     {
      "key": "t6120",
@@ -2393,7 +2466,21 @@
      "siraTxt": "330",
      "rg": "01.03.2004",
      "count": 1,
+     "external": true,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8461&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t8459",
+     "no": 8459,
+     "kind": "teblig",
+     "short": "VUK GT 329",
+     "name": "Vergi Usul Kanunu Genel Tebliği (Performans Derecelendirme Bildirimine İlişkin) (Sıra No: 329)",
+     "sira": 329,
+     "siraTxt": "329",
+     "rg": "28.02.2004",
+     "count": 1,
+     "external": true,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8459&MevzuatTur=9&MevzuatTertip=5"
     },
     {
      "key": "t9011",
@@ -3361,6 +3448,7 @@
      "siraTxt": "85",
      "rg": "04.09.2004",
      "count": 1,
+     "external": true,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6150&MevzuatTur=9&MevzuatTertip=5"
     },
     {
@@ -3698,6 +3786,18 @@
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=10432&MevzuatTur=9&MevzuatTertip=5"
     },
     {
+     "key": "t9741",
+     "no": 9741,
+     "kind": "teblig",
+     "short": "DV GT 45",
+     "name": "Damga Vergisi Kanunu Genel Tebliği (Seri No:45)",
+     "sira": 45,
+     "siraTxt": "45",
+     "rg": "27.12.2005",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9741&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
      "key": "t6085",
      "no": 6085,
      "kind": "teblig",
@@ -3719,6 +3819,7 @@
      "siraTxt": null,
      "rg": "02.01.2013",
      "count": 1,
+     "external": true,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=56&MevzuatTur=9&MevzuatTertip=5"
     }
    ]
@@ -4869,6 +4970,18 @@
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15657&MevzuatTur=9&MevzuatTertip=5"
     },
     {
+     "key": "t15148",
+     "no": 15148,
+     "kind": "teblig",
+     "short": "EVK GT 57",
+     "name": "Emlâk Vergisi Kanunu Genel Tebliği (Seri No: 57)",
+     "sira": 57,
+     "siraTxt": "57",
+     "rg": "27.07.2011",
+     "count": 4,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15148&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
      "key": "t14587",
      "no": 14587,
      "kind": "teblig",
@@ -5449,6 +5562,1204 @@
      "rg": "18.11.2007",
      "count": 67,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11724&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "vuk-yon",
+   "folder": "gib",
+   "law": 213,
+   "short": "VUK Yön.",
+   "name": "Vergi usul yönetmelikleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "y15452",
+     "no": 15452,
+     "kind": "yonetmelik",
+     "short": "İnceleme",
+     "name": "Vergi İncelemelerinde Uyulacak Usul ve Esaslar Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "31.10.2011",
+     "count": 32,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15452&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y4663",
+     "no": 4663,
+     "kind": "yonetmelik",
+     "short": "Uzlaşma",
+     "name": "Uzlaşma Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "03.02.1999",
+     "count": 18,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4663&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y15453",
+     "no": 15453,
+     "kind": "yonetmelik",
+     "short": "Tarhiyat Ö. Uzl.",
+     "name": "Tarhiyat Öncesi Uzlaşma Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "31.10.2011",
+     "count": 25,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15453&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y14245",
+     "no": 14245,
+     "kind": "yonetmelik",
+     "short": "Özelge",
+     "name": "Mükelleflerin İzahat Taleplerinin Cevaplandırılmasına Dair Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "28.08.2010",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=14245&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y4667",
+     "no": 4667,
+     "kind": "yonetmelik",
+     "short": "Belge Basım",
+     "name": "Vergi Usul Kanunu Uyarınca Vergi Mükellefleri Tarafından Kullanılan Belgelerin Basım ve Dağıtım Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "02.02.1985",
+     "count": 19,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4667&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y42912",
+     "no": 42912,
+     "kind": "yonetmelik",
+     "short": "Vergi Dairesi",
+     "name": "Vergi Daireleri Kuruluş ve Görev Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "03.01.2026",
+     "count": 26,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42912&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y38504",
+     "no": 38504,
+     "kind": "yonetmelik",
+     "short": "VDK",
+     "name": "Vergi Denetim Kurulu Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "07.04.2021",
+     "count": 80,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38504&MevzuatTur=7&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "vuk-diger",
+   "folder": "gib",
+   "law": 213,
+   "short": "VUK Diğer",
+   "name": "Beyanname, kimlik no ve tasdik tebliğleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t23345",
+     "no": 23345,
+     "kind": "teblig",
+     "short": "MUHSGK",
+     "name": "Muhtasar ve Prim Hizmet Beyannamesi Genel Tebliği (Sıra No: 1)",
+     "sira": null,
+     "siraTxt": "1",
+     "rg": "18.02.2017",
+     "count": 20,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23345&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t18348",
+     "no": 18348,
+     "kind": "teblig",
+     "short": "Beyanname İmza",
+     "name": "Vergi Beyannamelerinin Serbest Muhasebeci ve Serbest Muhasebeci Mali Müşavirlerce İmzalanması Hakkında Genel Tebliğ (Sıra No: 6)",
+     "sira": null,
+     "siraTxt": "6",
+     "rg": "04.05.2013",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=18348&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t13994",
+     "no": 13994,
+     "kind": "teblig",
+     "short": "VKN 4",
+     "name": "Vergi Kimlik Numarası Genel Tebliği (Seri No: 4)",
+     "sira": null,
+     "siraTxt": "4",
+     "rg": "22.05.2010",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13994&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t10616",
+     "no": 10616,
+     "kind": "teblig",
+     "short": "VKN 3",
+     "name": "Vergi Kimlik Numarası Genel Tebliği Sıra No: 3",
+     "sira": null,
+     "siraTxt": "3",
+     "rg": "29.08.2006",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=10616&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t31580",
+     "no": 31580,
+     "kind": "teblig",
+     "short": "YMM Rapor",
+     "name": "Yeminli Mali Müşavirlik Tasdik Raporlarının Elektronik Ortamda Gönderilmesi Hakkında Genel Tebliğ (Sıra No: 1)",
+     "sira": null,
+     "siraTxt": "1",
+     "rg": "01.06.2019",
+     "count": 13,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=31580&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t42801",
+     "no": 42801,
+     "kind": "teblig",
+     "short": "YMM Karşıt",
+     "name": "Yeminli Mali Müşavirlik Tasdik Raporlarına Eklenen Karşıt İnceleme Tutanaklarının Elektronik Ortamda Gönderilmesi Hakkında Tebliğ (Sıra No: 1)",
+     "sira": null,
+     "siraTxt": "1",
+     "rg": "24.12.2025",
+     "count": 10,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42801&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t11955",
+     "no": 11955,
+     "kind": "teblig",
+     "short": "YMM Bildirim",
+     "name": "Yeminli Mali Müşavirlerin Tasdik Sözleşmelerine İlişkin Bildirimlerinin ve Sürekli Bilgi Verme Yükümlülüklerinin Elektronik Ortamda Yerine Getirilmesi Hakkında Genel Tebliğ (Sıra No: 1)",
+     "sira": null,
+     "siraTxt": "1",
+     "rg": "06.02.2008",
+     "count": 12,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11955&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "msugt",
+   "folder": "gib",
+   "law": 213,
+   "short": "MSUGT",
+   "name": "Muhasebe Sistemi Uygulama Genel Tebliğleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t6121",
+     "no": 6121,
+     "kind": "teblig",
+     "short": "MSUGT 12",
+     "name": "Muhasebe Sistemi Uygulama Genel Tebliği (Sıra No: 12)",
+     "sira": null,
+     "siraTxt": "12",
+     "rg": "05.05.2004",
+     "count": 9,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6121&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t12683",
+     "no": 12683,
+     "kind": "teblig",
+     "short": "MSUGT TL",
+     "name": "Muhasebe Sistemi Uygulama Genel Tebliği (Türk Lirası ve Kuruş Kullanımında Özel Kesim Muhasebe Sistemine İlişkin Olarak İşletmeler Tarafından Uyulacak Esaslar Hakkında) Sıra No: 15",
+     "sira": null,
+     "siraTxt": "15",
+     "rg": "26.12.2008",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12683&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "okc-gt",
+   "folder": "gib",
+   "law": 3065,
+   "short": "ÖKC",
+   "name": "Ödeme kaydedici cihaz tebliğleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t16050",
+     "no": 16050,
+     "kind": "teblig",
+     "short": "ÖKC 69",
+     "name": "Katma Değer Vergisi Mükelleflerinin Ödeme Kaydedici Cihazları Kullanmaları Mecburiyeti Hakkında Kanunla İlgili Genel Tebliğ (Seri No: 69)",
+     "sira": null,
+     "siraTxt": "69",
+     "rg": "11.04.2012",
+     "count": 2,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16050&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t10627",
+     "no": 10627,
+     "kind": "teblig",
+     "short": "ÖKC 68",
+     "name": "Katma Değer Vergisi Mükelleflerinin Ödeme Kaydedici Cihazları Kullanmaları Mecburiyeti Hakkında Kanunla İlgili Genel Tebliğ (Seri No: 68)",
+     "sira": null,
+     "siraTxt": "68",
+     "rg": "07.09.2006",
+     "count": 2,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=10627&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t9888",
+     "no": 9888,
+     "kind": "teblig",
+     "short": "ÖKC 67",
+     "name": "Katma Değer Vergisi Mükelleflerinin Ödeme Kaydedici Cihazları Kullanmaları Mecburiyeti Hakkında Kanunla İlgili Genel Tebliğ (Seri No: 67)",
+     "sira": null,
+     "siraTxt": "67",
+     "rg": "04.02.2006",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9888&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t9539",
+     "no": 9539,
+     "kind": "teblig",
+     "short": "ÖKC 66",
+     "name": "Katma Değer Vergisi Mükelleflerinin Ödeme Kaydedici Cihazları Kullanmaları Mecburiyeti Hakkında Kanunla İlgili Genel Tebliğ (Seri No: 66)",
+     "sira": null,
+     "siraTxt": "66",
+     "rg": "13.10.2005",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9539&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "cvoa",
+   "folder": "gib",
+   "law": 193,
+   "short": "ÇVÖA",
+   "name": "Çifte vergilendirme anlaşmaları tebliği",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t23917",
+     "no": 23917,
+     "kind": "teblig",
+     "short": "ÇVÖA GT 4",
+     "name": "Çifte Vergilendirmeyi Önleme Anlaşmaları Genel Tebliği (Seri No: 4)",
+     "sira": null,
+     "siraTxt": "4",
+     "rg": "26.09.2017",
+     "count": 28,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23917&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "kv-diger",
+   "folder": "gib",
+   "law": 5520,
+   "short": "KVK Diğer",
+   "name": "Asgari tamamlayıcı vergi ve vakıf muafiyeti tebliğleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t42811",
+     "no": 42811,
+     "kind": "teblig",
+     "short": "Asg. Tamamlayıcı",
+     "name": "Yerel ve Küresel Asgari Tamamlayıcı Kurumlar Vergisi Uygulama Genel Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "26.12.2025",
+     "count": 300,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42811&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t11220",
+     "no": 11220,
+     "kind": "teblig",
+     "short": "Vakıf Muafiyeti",
+     "name": "Vakıflara Vergi Muafiyeti Tanınması Hakkında Genel Tebliğ (Seri No:1)",
+     "sira": null,
+     "siraTxt": "1",
+     "rg": "03.04.2007",
+     "count": 20,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11220&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "dv-istisna",
+   "folder": "gib",
+   "law": 488,
+   "short": "DV İstisna",
+   "name": "Damga vergisi istisna tebliğleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t23599",
+     "no": 23599,
+     "kind": "teblig",
+     "short": "İhracat DV/Harç",
+     "name": "İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "18.05.2017",
+     "count": 17,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23599&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t23598",
+     "no": 23598,
+     "kind": "teblig",
+     "short": "VRHİB",
+     "name": "İhracat, Transit Ticaret, İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi, Resim ve Harç İstisnası Hakkında Tebliğ (İhracat: 2017/4)",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "18.05.2017",
+     "count": 35,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23598&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "dhv",
+   "folder": "gib",
+   "law": 7194,
+   "short": "DHV",
+   "name": "Dijital hizmet vergisi tebliği",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t34371",
+     "no": 34371,
+     "kind": "teblig",
+     "short": "DHV GT",
+     "name": "Dijital Hizmet Vergisi Uygulama Genel Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "20.03.2020",
+     "count": 25,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=34371&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "dkv",
+   "folder": "gib",
+   "law": 1319,
+   "short": "DKV",
+   "name": "Değerli konut vergisi tebliği ve değer takdiri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t36233",
+     "no": 36233,
+     "kind": "teblig",
+     "short": "DKV GT",
+     "name": "Değerli Konut Vergisi Uygulama Genel Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "15.01.2021",
+     "count": 9,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36233&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "y4728",
+     "no": 4728,
+     "kind": "yonetmelik",
+     "short": "Kıymet Takdiri",
+     "name": "Emlak Vergisi Değeri Bulunmayan Taşınmaz Malların Kıymetinin Takdiri Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "28.10.1987",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4728&MevzuatTur=7&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "diger-vergi",
+   "folder": "gib",
+   "law": null,
+   "short": "Diğer Vergi",
+   "name": "Konaklama vergisi, turizm payı ve GEKAP tebliğleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t39914",
+     "no": 39914,
+     "kind": "teblig",
+     "short": "Konaklama",
+     "name": "Konaklama Vergisi Uygulama Genel Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "14.12.2022",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39914&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t33929",
+     "no": 33929,
+     "kind": "teblig",
+     "short": "Turizm Payı",
+     "name": "Turizm Payı Beyannamesi Genel Tebliği (Sıra No: 1)",
+     "sira": null,
+     "siraTxt": "1",
+     "rg": "02.11.2019",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=33929&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t31386",
+     "no": 31386,
+     "kind": "teblig",
+     "short": "GEKAP",
+     "name": "Geri Kazanım Katılım Payı Beyannamesi Genel Tebliği (Sıra No: 1)",
+     "sira": null,
+     "siraTxt": "1",
+     "rg": "04.04.2019",
+     "count": 20,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=31386&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "smmm-yon",
+   "folder": "gib",
+   "law": 3568,
+   "short": "SMMM Yön.",
+   "name": "Mali müşavirlik meslek yönetmelikleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "y4650",
+     "no": 4650,
+     "kind": "yonetmelik",
+     "short": "Çalışma Usul",
+     "name": "Serbest Muhasebeci Mali Müşavir ve Yeminli Mali Müşavirlerin Çalışma Usul ve Esasları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "03.01.1990",
+     "count": 76,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4650&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y9611",
+     "no": 9611,
+     "kind": "yonetmelik",
+     "short": "Ücret Esasları",
+     "name": "Serbest Muhasebeci, Serbest Muhasebeci Mali Müşavir ve Yeminli Mali Müşavir Ücretlerinin Esasları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "02.01.1990",
+     "count": 27,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9611&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y7019",
+     "no": 7019,
+     "kind": "yonetmelik",
+     "short": "YMM Tasdik",
+     "name": "Yeminli Mali Müşavirlerin Tasdik Edecekleri Belgeler, Tasdik Konuları, Tasdike İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "02.01.1990",
+     "count": 24,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7019&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y11666",
+     "no": 11666,
+     "kind": "yonetmelik",
+     "short": "Etik",
+     "name": "Serbest Muhasebeci Mali Müşavirler ve Yeminli Mali Müşavirlerin Mesleki Faaliyetlerinde Uyacakları Etik İlkeler Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "19.10.2007",
+     "count": 99,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11666&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y11726",
+     "no": 11726,
+     "kind": "yonetmelik",
+     "short": "Haksız Rekabet",
+     "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Mesleklerine İlişkin Haksız Rekabet ve Reklam Yasağı Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "21.11.2007",
+     "count": 35,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11726&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y7023",
+     "no": 7023,
+     "kind": "yonetmelik",
+     "short": "Defter-Kayıt",
+     "name": "Serbest Muhasebeci Mali Müşavirler ve Yeminli Mali Müşavirlerce Tutulacak Defter ve Kayıtlar ile Meslek Mensuplarının Bildirim Mecburiyeti Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "15.07.1992",
+     "count": 20,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7023&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y7038",
+     "no": 7038,
+     "kind": "yonetmelik",
+     "short": "Kaşe",
+     "name": "Serbest Muhasebeci ve Serbest Muhasebeci Mali Müşavirlerin Kaşe Kullanma Usul ve Esasları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "15.11.2002",
+     "count": 18,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7038&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y7025",
+     "no": 7025,
+     "kind": "yonetmelik",
+     "short": "Staj",
+     "name": "Serbest Muhasebeci Mali Müşavirlik Staj Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "23.08.1997",
+     "count": 36,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7025&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y24715",
+     "no": 24715,
+     "kind": "yonetmelik",
+     "short": "Mesleki Gelişim",
+     "name": "Türkiye Serbest Muhasebeci Mali Müşavirler ve Yeminli Mali Müşavirler Odaları Birliği Sürekli Mesleki Geliştirme Eğitimi Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "23.06.2018",
+     "count": 28,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24715&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "t19512",
+     "no": 19512,
+     "kind": "teblig",
+     "short": "Etik Sözleşme",
+     "name": "Muhasebe Meslek Mensuplarının Etik Eğitimi ve Etik Sözleşme Yapılması Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "27.03.2014",
+     "count": 15,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19512&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "gider-gt",
+   "folder": "gib",
+   "law": null,
+   "short": "BSMV GT",
+   "name": "Gider Vergileri (BSMV) Genel Tebliğleri",
+   "fixed": false,
+   "docs": [
+    {
+     "key": "t39757",
+     "no": 39757,
+     "kind": "teblig",
+     "short": "BSMV GT 92",
+     "name": "Gider Vergileri Genel Tebliği (Seri No: 92)",
+     "sira": 92,
+     "siraTxt": "92",
+     "rg": "11.10.2022",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39757&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t23412",
+     "no": 23412,
+     "kind": "teblig",
+     "short": "BSMV GT 91",
+     "name": "Gider Vergileri Genel Tebliği (Seri No: 91)",
+     "sira": 91,
+     "siraTxt": "91",
+     "rg": "11.03.2017",
+     "count": 14,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23412&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t21481",
+     "no": 21481,
+     "kind": "teblig",
+     "short": "BSMV GT 90",
+     "name": "Gider Vergileri Genel Tebliği (Seri No: 90)",
+     "sira": 90,
+     "siraTxt": "90",
+     "rg": "29.03.2016",
+     "count": 9,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21481&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t15813",
+     "no": 15813,
+     "kind": "teblig",
+     "short": "BSMV GT 89",
+     "name": "Gider Vergileri Genel Tebliği Seri No: 89",
+     "sira": 89,
+     "siraTxt": "89",
+     "rg": "19.01.2012",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15813&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t15593",
+     "no": 15593,
+     "kind": "teblig",
+     "short": "BSMV GT 88",
+     "name": "Gider Vergileri Genel Tebliği Seri No: 88",
+     "sira": 88,
+     "siraTxt": "88",
+     "rg": "17.12.2011",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15593&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t14381",
+     "no": 14381,
+     "kind": "teblig",
+     "short": "BSMV GT 87",
+     "name": "Gider Vergileri Genel Tebliği Seri No: 87",
+     "sira": 87,
+     "siraTxt": "87",
+     "rg": "22.10.2010",
+     "count": 4,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=14381&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t12286",
+     "no": 12286,
+     "kind": "teblig",
+     "short": "BSMV GT 86",
+     "name": "Gider Vergileri Genel Tebliği Seri No: 86",
+     "sira": 86,
+     "siraTxt": "86",
+     "rg": "26.07.2008",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12286&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t11372",
+     "no": 11372,
+     "kind": "teblig",
+     "short": "BSMV GT 85",
+     "name": "Gider Vergileri Genel Tebliği (Seri No: 85)",
+     "sira": 85,
+     "siraTxt": "85",
+     "rg": "13.06.2007",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11372&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t11262",
+     "no": 11262,
+     "kind": "teblig",
+     "short": "BSMV GT 84",
+     "name": "Gider Vergileri Genel Tebliği (Seri No: 84)",
+     "sira": 84,
+     "siraTxt": "84",
+     "rg": "17.04.2007",
+     "count": 3,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11262&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "smmm-tarife",
+   "folder": "gib",
+   "law": 3568,
+   "short": "SMMM Tarife",
+   "name": "Mali müşavirlik asgari ücret tarifesi",
+   "fixed": false,
+   "docs": [
+    {
+     "key": "t42771",
+     "no": 42771,
+     "kind": "teblig",
+     "short": "SMMM Tarife",
+     "name": "2026 Yılı Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Asgari Ücret Tarifesi",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "17.12.2025",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42771&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "smmm-gt",
+   "folder": "gib",
+   "law": 3568,
+   "short": "SMMM GT",
+   "name": "Mali Müşavirlik Kanunu Genel Tebliğleri",
+   "fixed": false,
+   "docs": [
+    {
+     "key": "t42828",
+     "no": 42828,
+     "kind": "teblig",
+     "short": "SMMM GT 49",
+     "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 49)",
+     "sira": 49,
+     "siraTxt": "49",
+     "rg": "30.12.2025",
+     "count": 15,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42828&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t40126",
+     "no": 40126,
+     "kind": "teblig",
+     "short": "SMMM GT 47",
+     "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 47)",
+     "sira": 47,
+     "siraTxt": "47",
+     "rg": "30.03.2023",
+     "count": 7,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40126&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t40006",
+     "no": 40006,
+     "kind": "teblig",
+     "short": "SMMM GT 46",
+     "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 46)",
+     "sira": 46,
+     "siraTxt": "46",
+     "rg": "30.12.2022",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40006&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t23535",
+     "no": 23535,
+     "kind": "teblig",
+     "short": "SMMM GT 45",
+     "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Seri No: 45)",
+     "sira": 45,
+     "siraTxt": "45",
+     "rg": "22.04.2017",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23535&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t15344",
+     "no": 15344,
+     "kind": "teblig",
+     "short": "SMMM GT 44",
+     "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 44)",
+     "sira": 44,
+     "siraTxt": "44",
+     "rg": "29.09.2011",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15344&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t14042",
+     "no": 14042,
+     "kind": "teblig",
+     "short": "SMMM GT 43",
+     "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 43)",
+     "sira": 43,
+     "siraTxt": "43",
+     "rg": "15.06.2010",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=14042&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t13673",
+     "no": 13673,
+     "kind": "teblig",
+     "short": "SMMM GT 42",
+     "name": "Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 42)",
+     "sira": 42,
+     "siraTxt": "42",
+     "rg": "31.12.2009",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13673&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t11129",
+     "no": 11129,
+     "kind": "teblig",
+     "short": "SMMM GT 41",
+     "name": "Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 41)",
+     "sira": 41,
+     "siraTxt": "41",
+     "rg": "23.02.2007",
+     "count": 2,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11129&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t10882",
+     "no": 10882,
+     "kind": "teblig",
+     "short": "SMMM GT 40",
+     "name": "Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 40)",
+     "sira": 40,
+     "siraTxt": "40",
+     "rg": "22.12.2006",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=10882&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t10673",
+     "no": 10673,
+     "kind": "teblig",
+     "short": "SMMM GT 39",
+     "name": "Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 39)",
+     "sira": 39,
+     "siraTxt": "39",
+     "rg": "30.09.2006",
+     "count": 11,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=10673&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t7960",
+     "no": 7960,
+     "kind": "teblig",
+     "short": "SMMM GT 37",
+     "name": "Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği (Sıra No: 37)",
+     "sira": 37,
+     "siraTxt": "37",
+     "rg": "03.03.2005",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7960&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t6138",
+     "no": 6138,
+     "kind": "teblig",
+     "short": "SMMM GT 36",
+     "name": "Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği Sıra No: 36",
+     "sira": 36,
+     "siraTxt": "36",
+     "rg": "22.07.2004",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6138&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t6113",
+     "no": 6113,
+     "kind": "teblig",
+     "short": "SMMM GT 35",
+     "name": "Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği Sıra No: 35",
+     "sira": 35,
+     "siraTxt": "35",
+     "rg": "27.03.2004",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6113&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t9277",
+     "no": 9277,
+     "kind": "teblig",
+     "short": "SMMM GT",
+     "name": "Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu Genel Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "09.08.2005",
+     "count": 3,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9277&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "mtv-gt",
+   "folder": "gib",
+   "law": null,
+   "short": "MTV GT",
+   "name": "Motorlu Taşıtlar Vergisi Genel Tebliği (güncel)",
+   "fixed": false,
+   "docs": [
+    {
+     "key": "t42878",
+     "no": 42878,
+     "kind": "teblig",
+     "short": "MTV GT 58",
+     "name": "Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58)",
+     "sira": 58,
+     "siraTxt": "58",
+     "rg": "31.12.2025",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42878&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "viv-gt",
+   "folder": "gib",
+   "law": null,
+   "short": "VİV GT",
+   "name": "Veraset ve İntikal Vergisi Genel Tebliği (güncel)",
+   "fixed": false,
+   "docs": [
+    {
+     "key": "t42877",
+     "no": 42877,
+     "kind": "teblig",
+     "short": "VİV GT 57",
+     "name": "Veraset ve İntikal Vergisi Kanunu Genel Tebliği (Seri No: 57)",
+     "sira": 57,
+     "siraTxt": "57",
+     "rg": "31.12.2025",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42877&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "masak-gt",
+   "folder": "gib",
+   "law": null,
+   "short": "MASAK GT",
+   "name": "MASAK Genel Tebliğleri",
+   "fixed": false,
+   "docs": [
+    {
+     "key": "t46302",
+     "no": 46302,
+     "kind": "teblig",
+     "short": "MASAK GT 34",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 34)",
+     "sira": 34,
+     "siraTxt": "34",
+     "rg": "23.09.2026",
+     "count": 7,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=46302&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t42596",
+     "no": 42596,
+     "kind": "teblig",
+     "short": "MASAK GT 30",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 30)",
+     "sira": 30,
+     "siraTxt": "30",
+     "rg": "09.09.2025",
+     "count": 19,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42596&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t42465",
+     "no": 42465,
+     "kind": "teblig",
+     "short": "MASAK GT 29",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 29)",
+     "sira": 29,
+     "siraTxt": "29",
+     "rg": "28.06.2025",
+     "count": 7,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42465&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t39833",
+     "no": 39833,
+     "kind": "teblig",
+     "short": "MASAK GT 21",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 21)",
+     "sira": 21,
+     "siraTxt": "21",
+     "rg": "17.11.2022",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39833&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t38566",
+     "no": 38566,
+     "kind": "teblig",
+     "short": "MASAK GT 19",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 19)",
+     "sira": 19,
+     "siraTxt": "19",
+     "rg": "30.04.2021",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38566&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t19995",
+     "no": 19995,
+     "kind": "teblig",
+     "short": "MASAK GT 13",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 13)",
+     "sira": 13,
+     "siraTxt": "13",
+     "rg": "25.08.2014",
+     "count": 18,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19995&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t19810",
+     "no": 19810,
+     "kind": "teblig",
+     "short": "MASAK GT 12",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 12)",
+     "sira": 12,
+     "siraTxt": "12",
+     "rg": "21.06.2014",
+     "count": 17,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19810&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t13073",
+     "no": 13073,
+     "kind": "teblig",
+     "short": "MASAK GT 8",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 8)",
+     "sira": 8,
+     "siraTxt": "8",
+     "rg": "26.05.2009",
+     "count": 1,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13073&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t12073",
+     "no": 12073,
+     "kind": "teblig",
+     "short": "MASAK GT 5",
+     "name": "Mali Suçları Araştırma Kurulu Genel Tebliği (Sıra No: 5)",
+     "sira": 5,
+     "siraTxt": "5",
+     "rg": "09.04.2008",
+     "count": 12,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12073&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "ttk-ipc",
+   "folder": "sirket",
+   "law": 6102,
+   "short": "TTK İPC",
+   "name": "TTK idari para cezaları",
+   "fixed": false,
+   "docs": [
+    {
+     "key": "y47425",
+     "no": 47425,
+     "kind": "yonetmelik",
+     "short": "TTK İPC",
+     "name": "6102 Sayılı Türk Ticaret Kanununa Göre 2027 Yılında Uygulanacak olan İdari Para Cezalarına İlişkin Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "10.12.2026",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=47425&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "t42776",
+     "no": 42776,
+     "kind": "teblig",
+     "short": "TTK İPC",
+     "name": "6102 Sayılı Türk Ticaret Kanununa Göre 2026 Yılında Uygulanacak olan İdari Para Cezalarına İlişkin Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "17.12.2025",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42776&MevzuatTur=9&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "arge-gt",
+   "folder": "tesvik",
+   "law": 5746,
+   "short": "Ar-Ge GT",
+   "name": "Ar-Ge Kanunu Genel Tebliğleri",
+   "fixed": false,
+   "docs": [
+    {
+     "key": "t39540",
+     "no": 39540,
+     "kind": "teblig",
+     "short": "Ar-Ge GT 9",
+     "name": "5746 Sayılı Araştırma, Geliştirme ve Tasarım Faaliyetlerinin Desteklenmesi Hakkında Kanun Genel Tebliği (Seri No:9)",
+     "sira": 9,
+     "siraTxt": "9",
+     "rg": "27.05.2022",
+     "count": 5,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39540&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t22892",
+     "no": 22892,
+     "kind": "teblig",
+     "short": "Ar-Ge GT 6",
+     "name": "5746 Sayılı Araştırma, Geliştirme ve Tasarım Faaliyetlerinin Desteklenmesi Hakkında Kanun Genel Tebliği (Seri No: 6)",
+     "sira": 6,
+     "siraTxt": "6",
+     "rg": "30.09.2016",
+     "count": 13,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=22892&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t22891",
+     "no": 22891,
+     "kind": "teblig",
+     "short": "Ar-Ge GT 5",
+     "name": "5746 Sayılı Araştırma, Geliştirme ve Tasarım Faaliyetlerinin Desteklenmesi Hakkında Kanun Genel Tebliği (Seri No: 5)",
+     "sira": 5,
+     "siraTxt": "5",
+     "rg": "30.09.2016",
+     "count": 9,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=22891&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t22890",
+     "no": 22890,
+     "kind": "teblig",
+     "short": "Ar-Ge GT 4",
+     "name": "5746 Sayılı Araştırma, Geliştirme ve Tasarım Faaliyetlerinin Desteklenmesi Hakkında Kanun Genel Tebliği (Seri No: 4)",
+     "sira": 4,
+     "siraTxt": "4",
+     "rg": "30.09.2016",
+     "count": 11,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=22890&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t13193",
+     "no": 13193,
+     "kind": "teblig",
+     "short": "Ar-Ge GT 3",
+     "name": "5746 Sayılı Araştırma ve Geliştirme Faaliyetlerinin Desteklenmesi Hakkında Kanun Genel Tebliği (Seri No: 3)",
+     "sira": 3,
+     "siraTxt": "3",
+     "rg": "07.07.2009",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13193&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t12314",
+     "no": 12314,
+     "kind": "teblig",
+     "short": "Ar-Ge GT 1",
+     "name": "5746 Sayılı Araştırma ve Geliştirme Faaliyetlerinin Desteklenmesi Hakkında Kanun Genel Tebliği (Seri No: 1)",
+     "sira": 1,
+     "siraTxt": "1",
+     "rg": "06.08.2008",
+     "count": 9,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12314&MevzuatTur=9&MevzuatTertip=5"
     }
    ]
   },
@@ -10342,6 +11653,138 @@
      "rg": "27.09.2008",
      "count": 23,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12462&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y19593",
+     "no": 19593,
+     "kind": "yonetmelik",
+     "short": "GSS Uygulama",
+     "name": "Genel Sağlık Sigortası Uygulamaları Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "18.04.2014",
+     "count": 56,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19593&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y38968",
+     "no": 38968,
+     "kind": "yonetmelik",
+     "short": "Maluliyet",
+     "name": "Maluliyet ve Çalışma Gücü Kaybı Tespiti İşlemleri Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "28.09.2021",
+     "count": 23,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38968&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y12460",
+     "no": 12460,
+     "kind": "yonetmelik",
+     "short": "Fiili Hizmet",
+     "name": "Fiili Hizmet Süresi Zammı Uygulamasının Usul ve Esasları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "27.09.2008",
+     "count": 14,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12460&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y200814174",
+     "no": 200814174,
+     "kind": "yonetmelik",
+     "short": "İlişiksizlik",
+     "name": "Sosyal Güvenlik Kurumu Prim ve İdari Para Cezası Borçlarının Hakedişlerden Mahsubu, Ödenmesi ve İlişiksizlik Belgesinin Aranması Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "29.09.2008",
+     "count": 14,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=200814174&MevzuatTur=3&MevzuatTertip=5"
+    },
+    {
+     "key": "y38955",
+     "no": 38955,
+     "kind": "yonetmelik",
+     "short": "e-Tebligat",
+     "name": "Sosyal Güvenlik Kurumunca Elektronik Ortamda Yapılacak Tebligata İlişkin Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "24.09.2021",
+     "count": 15,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38955&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y24634",
+     "no": 24634,
+     "kind": "yonetmelik",
+     "short": "6183 48/A",
+     "name": "Sosyal Güvenlik Kurumu Alacaklarının 6183 Sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanunun 48/A Maddesine Göre Tecil ve Taksitlendirilmesine İlişkin Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "31.05.2018",
+     "count": 22,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24634&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y12464",
+     "no": 12464,
+     "kind": "yonetmelik",
+     "short": "6183 Yetki",
+     "name": "Sosyal Güvenlik Kurumunca 6183 Sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanuna Göre Kullanılacak Yetkilere İlişkin Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "27.09.2008",
+     "count": 38,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12464&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y11326",
+     "no": 11326,
+     "kind": "yonetmelik",
+     "short": "Borçlu İlanı",
+     "name": "Sosyal Güvenlik Kurumuna Prim Borcu Olan İşverenlerin Kamuoyuna Açıklanmasına Dair Usul ve Esaslar Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "22.05.2007",
+     "count": 12,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11326&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y13236",
+     "no": 13236,
+     "kind": "yonetmelik",
+     "short": "Bildirimler",
+     "name": "Sosyal Güvenlik Kurumuna Yapılan Sigortalı ve İşyeri Bildirimlerinin Bazı Kurumlara Yapılması Gereken Bildirimler Yerine Geçmesine Dair Usul ve Esasları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "21.07.2009",
+     "count": 11,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13236&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y6669",
+     "no": 6669,
+     "kind": "yonetmelik",
+     "short": "Hizmet Birl.",
+     "name": "Sosyal Güvenlik Kurumlarına Tabi Olarak Geçen Hizmetlerin Birleştirilmesi Hakkında 24/05/1983 Tarihli ve 2829 Sayılı Kanunun Uygulama Esaslarıyla İlgili Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "09.12.1983",
+     "count": 14,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6669&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y8885",
+     "no": 8885,
+     "kind": "yonetmelik",
+     "short": "Tarım İşçileri",
+     "name": "2925 Sayılı Tarım İşçileri Sosyal Sigortalar Kanununun Uygulanmasına Dair Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "18.05.1984",
+     "count": 58,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8885&MevzuatTur=7&MevzuatTertip=5"
     }
    ]
   },
@@ -10376,6 +11819,54 @@
      "rg": "28.09.2008",
      "count": 10,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12485&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t20641",
+     "no": 20641,
+     "kind": "teblig",
+     "short": "Ev Hizmetleri",
+     "name": "Ev Hizmetlerinde 5510 Sayılı Kanunun Ek 9 uncu Maddesi Kapsamında Sigortalı Çalıştırılması Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "01.04.2015",
+     "count": 36,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20641&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t19774",
+     "no": 19774,
+     "kind": "teblig",
+     "short": "Bilgi/Belge",
+     "name": "Bankalar ve Kamu İdareleri Tarafından Yapılacak Olan Sigortalılık Kontrolü ile Kurum ve Kuruluşlardan Alınacak Bilgi ve Belgelere Dair Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "10.06.2014",
+     "count": 38,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19774&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t12491",
+     "no": 12491,
+     "kind": "teblig",
+     "short": "İş Kazası Sor.",
+     "name": "İş Kazası ve Meslek Hastalığı Sigortası Bakımından İşverenin, Üçüncü Kişilerin ve Sigortalıların Sorumluluğu ile Peşin Sermaye Değerlerinin Hesaplanmasıyla İlgili İşlemler Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "28.09.2008",
+     "count": 12,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12491&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t12504",
+     "no": 12504,
+     "kind": "teblig",
+     "short": "Ana-Baba Aylık",
+     "name": "Sigortalının Ölümünde Hak Sahibi Olan Ana ve Babaya Aylık Bağlanmasının Tespitine İlişkin Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "09.10.2008",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12504&MevzuatTur=9&MevzuatTertip=5"
     }
    ]
   },
@@ -10446,6 +11937,174 @@
      "rg": "01.08.2004",
      "count": 18,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5454&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y38393",
+     "no": 38393,
+     "kind": "yonetmelik",
+     "short": "Uzaktan",
+     "name": "Uzaktan Çalışma Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "10.03.2021",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38393&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y12459",
+     "no": 12459,
+     "kind": "yonetmelik",
+     "short": "Alt İşveren",
+     "name": "Alt İşverenlik Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "27.09.2008",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12459&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y12605",
+     "no": 12605,
+     "kind": "yonetmelik",
+     "short": "Banka Ücret",
+     "name": "Ücret, Prim, İkramiye ve Bu Nitelikteki Her Türlü İstihkakın Bankalar Aracılığıyla Ödenmesine Dair Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "18.11.2008",
+     "count": 18,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12605&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y23024",
+     "no": 23024,
+     "kind": "yonetmelik",
+     "short": "Kısmi Süreli",
+     "name": "Analık İzni veya Ücretsiz İzin Sonrası Yapılacak Kısmi Süreli Çalışmalar Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "08.11.2016",
+     "count": 19,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23024&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y18728",
+     "no": 18728,
+     "kind": "yonetmelik",
+     "short": "Gebe/Emziren",
+     "name": "Gebe veya Emziren Kadınların Çalıştırılma Şartlarıyla Emzirme Odaları ve Çocuk Bakım Yurtlarına Dair Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "16.08.2013",
+     "count": 28,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=18728&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y18628",
+     "no": 18628,
+     "kind": "yonetmelik",
+     "short": "Gece Kadın",
+     "name": "Kadın Çalışanların Gece Postalarında Çalıştırılma Koşulları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "24.07.2013",
+     "count": 15,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=18628&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y5457",
+     "no": 5457,
+     "kind": "yonetmelik",
+     "short": "Çocuk/Genç",
+     "name": "Çocuk ve Genç İşçilerin Çalıştırılma Usul ve Esasları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "06.04.2004",
+     "count": 19,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5457&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y6252",
+     "no": 6252,
+     "kind": "yonetmelik",
+     "short": "Postalar",
+     "name": "Postalar Halinde İşçi Çalıştırılarak Yürütülen İşlerde Çalışmalara İlişkin Özel Usul ve Esaslar Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "07.04.2004",
+     "count": 14,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6252&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y6247",
+     "no": 6247,
+     "kind": "yonetmelik",
+     "short": "Yüzdeler",
+     "name": "Yüzdelerden Toplanan Paraların İşçilere Dağıtılması Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "28.02.2004",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6247&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y6248",
+     "no": 6248,
+     "kind": "yonetmelik",
+     "short": "Ücret Cezası",
+     "name": "İşçi Ücretlerinden Ceza Olarak Kesilen Paraları Kullanmaya Yetkili Kurulun Teşekkülü ve Çalışma Esasları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "05.03.2004",
+     "count": 14,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6248&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y12393",
+     "no": 12393,
+     "kind": "yonetmelik",
+     "short": "İş Sayılan",
+     "name": "Sanayi, Ticaret, Tarım ve Orman İşlerinden Sayılan İşlere İlişkin Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "03.09.2008",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12393&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y5449",
+     "no": 5449,
+     "kind": "yonetmelik",
+     "short": "Kapıcı",
+     "name": "Konut Kapıcıları Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "03.03.2004",
+     "count": 12,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5449&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y22926",
+     "no": 22926,
+     "kind": "yonetmelik",
+     "short": "İstihdam Büro",
+     "name": "Özel İstihdam Büroları Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "11.10.2016",
+     "count": 34,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=22926&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y5434",
+     "no": 5434,
+     "kind": "yonetmelik",
+     "short": "İş Teftişi",
+     "name": "İş Teftişi Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "19.04.2022",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&MevzuatTur=21&MevzuatTertip=5"
     }
    ]
   },
@@ -10468,6 +12127,30 @@
      "rg": "11.06.2024",
      "count": 15,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40836&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y13170",
+     "no": 13170,
+     "kind": "yonetmelik",
+     "short": "Ücret Garanti",
+     "name": "Ücret Garanti Fonu Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "28.06.2009",
+     "count": 15,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13170&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "t31138",
+     "no": 31138,
+     "kind": "teblig",
+     "short": "İşsizlik Teşvik",
+     "name": "Çok Tehlikeli Sınıfta Yer Alan ve Ondan Fazla Çalışanı Bulunan İşyerlerinde İşsizlik Sigortası Primi İşveren Payı Teşvikinden Yararlanılmasına İlişkin Usul ve Esaslar Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "31.12.2018",
+     "count": 15,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=31138&MevzuatTur=9&MevzuatTertip=5"
     }
    ]
   },
@@ -10490,6 +12173,78 @@
      "rg": "29.12.2012",
      "count": 20,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16925&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y16924",
+     "no": 16924,
+     "kind": "yonetmelik",
+     "short": "İSG Hizmet",
+     "name": "İş Sağlığı ve Güvenliği Hizmetleri Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "29.12.2012",
+     "count": 32,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16924&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y20857",
+     "no": 20857,
+     "kind": "yonetmelik",
+     "short": "İşveren İSG",
+     "name": "İşyerlerinde İşveren veya İşveren Vekili Tarafından Yürütülecek İş Sağlığı ve Güvenliği Hizmetlerine İlişkin Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "29.06.2015",
+     "count": 24,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20857&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y45087",
+     "no": 45087,
+     "kind": "yonetmelik",
+     "short": "İSG Eğitim",
+     "name": "Çalışanların İş Sağlığı ve Güvenliği Eğitimlerinin Usul ve Esasları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "02.04.2026",
+     "count": 30,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=45087&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y17031",
+     "no": 17031,
+     "kind": "yonetmelik",
+     "short": "İSG Kurul",
+     "name": "İş Sağlığı ve Güvenliği Kurulları Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "18.01.2013",
+     "count": 16,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17031&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y18493",
+     "no": 18493,
+     "kind": "yonetmelik",
+     "short": "Acil Durum",
+     "name": "İşyerlerinde Acil Durumlar Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "18.06.2013",
+     "count": 25,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=18493&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "t16909",
+     "no": 16909,
+     "kind": "teblig",
+     "short": "Tehlike Sınıfı",
+     "name": "İş Sağlığı ve Güvenliğine İlişkin İşyeri Tehlike Sınıfları Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "26.12.2012",
+     "count": 6,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16909&MevzuatTur=9&MevzuatTertip=5"
     }
    ]
   },
@@ -10536,6 +12291,54 @@
      "rg": "31.05.2013",
      "count": 20,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=18419&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y16548",
+     "no": 16548,
+     "kind": "yonetmelik",
+     "short": "e-Genel Kurul",
+     "name": "Anonim Şirketlerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "28.08.2012",
+     "count": 18,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16548&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y16547",
+     "no": 16547,
+     "kind": "yonetmelik",
+     "short": "Faaliyet Raporu",
+     "name": "Şirketlerin Yıllık Faaliyet Raporunun Asgari İçeriğinin Belirlenmesi Hakkında Yönetmelik",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "28.08.2012",
+     "count": 19,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16547&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y16907",
+     "no": 16907,
+     "kind": "yonetmelik",
+     "short": "Bağımsız Den.",
+     "name": "Bağımsız Denetim Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "26.12.2012",
+     "count": 59,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16907&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "key": "y5550",
+     "no": 5550,
+     "kind": "yonetmelik",
+     "short": "TTSG",
+     "name": "Türkiye Ticaret Sicili Gazetesi Yönetmeliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "09.08.2004",
+     "count": 19,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5550&MevzuatTur=7&MevzuatTertip=5"
     }
    ]
   },
@@ -10606,6 +12409,198 @@
      "rg": "30.12.2012",
      "count": 18,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16927&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t24813",
+     "no": 24813,
+     "kind": "teblig",
+     "short": "TTK 376",
+     "name": "6102 Sayılı Türk Ticaret Kanununun 376 ncı Maddesinin Uygulanmasına İlişkin Usul ve Esaslar Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "15.09.2018",
+     "count": 17,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24813&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t40844",
+     "no": 40844,
+     "kind": "teblig",
+     "short": "Enflasyon",
+     "name": "Enflasyon Düzeltmesi Uygulayan Şirketlerde Esas Alınacak Finansal Tablolara İlişkin Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "15.06.2024",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40844&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t16480",
+     "no": 16480,
+     "kind": "teblig",
+     "short": "Kâr Payı Avansı",
+     "name": "Kâr Payı Avansı Dağıtımı Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "09.08.2012",
+     "count": 13,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16480&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t42482",
+     "no": 42482,
+     "kind": "teblig",
+     "short": "e-Ticari Defter",
+     "name": "İşletmenin Muhasebesiyle İlgili Olmayan Ticari Defterlerin Elektronik Ortamda Tutulması Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "14.02.2025",
+     "count": 20,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42482&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t34192",
+     "no": 34192,
+     "kind": "teblig",
+     "short": "TSM",
+     "name": "Ticaret Sicili Müdürlükleri Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "17.01.2020",
+     "count": 30,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=34192&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t23093",
+     "no": 23093,
+     "kind": "teblig",
+     "short": "Kuruluş İmza",
+     "name": "Şirket Kuruluş Sözleşmesinin Ticaret Sicili Müdürlüklerinde İmzalanması Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "06.12.2016",
+     "count": 20,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23093&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t16729",
+     "no": 16729,
+     "kind": "teblig",
+     "short": "Yapı Değişikliği",
+     "name": "Şirketlerde Yapı Değişikliği ve Ayni Sermaye Konulmasında Siciller Arası İşbirliğine İlişkin Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "31.10.2012",
+     "count": 8,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16729&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t16711",
+     "no": 16711,
+     "kind": "teblig",
+     "short": "Kayıtlı Sermaye",
+     "name": "Halka Açık Olmayan Şirketlerde Kayıtlı Sermaye Sistemine İlişkin Esaslar Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "19.10.2012",
+     "count": 11,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16711&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t16557",
+     "no": 16557,
+     "kind": "teblig",
+     "short": "EGKS",
+     "name": "Anonim Şirketlerin Genel Kurullarında Uygulanacak Elektronik Genel Kurul Sistemi Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "29.08.2012",
+     "count": 12,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16557&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t16556",
+     "no": 16556,
+     "kind": "teblig",
+     "short": "Birikimli Oy",
+     "name": "Halka Açık Olmayan Anonim Şirketlerin Genel Kurullarında Birikimli Oy Kullanımına İlişkin Esaslar Hakkında Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "29.08.2012",
+     "count": 10,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16556&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t20618",
+     "no": 20618,
+     "kind": "teblig",
+     "short": "Tasfiye Bankası",
+     "name": "Sermaye Şirketlerinin Tasfiyesinde Şirket Alacaklılarının Alacaklarının Yatırılacağı Bankanın Belirlenmesine İlişkin Tebliğ",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "20.03.2015",
+     "count": 11,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20618&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t12953",
+     "no": 12953,
+     "kind": "teblig",
+     "short": "İş Ortaklığı",
+     "name": "Ticaret Şirketlerinin Tüzel Kişiliği Bulunmayan Bir Ortaklık Yapısı ile İşlettikleri Ticari İşletmelerin Ticaret Sicillerine Tescili Hakkında Tebliğ (İç Ticaret: 2009/2)",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "01.04.2009",
+     "count": 7,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12953&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t13936",
+     "no": 13936,
+     "kind": "teblig",
+     "short": "MERSİS",
+     "name": "Merkezi Tüzel Kişilik Bilgi Sisteminin Ticaret Sicili Memurluklarında Uygulanması Hakkında Tebliğ (İç Ticaret 2010/1)",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "16.04.2010",
+     "count": 11,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13936&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t23810",
+     "no": 23810,
+     "kind": "teblig",
+     "short": "BOBİ FRS",
+     "name": "Büyük ve Orta Boy İşletmeler için Finansal Raporlama Standardı Hakkında Tebliğ (Sıra No: 56)",
+     "sira": null,
+     "siraTxt": "56",
+     "rg": "29.07.2017",
+     "count": 10,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23810&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t17057",
+     "no": 17057,
+     "kind": "teblig",
+     "short": "BD Yetki",
+     "name": "Bağımsız Denetim Yetkilendirme Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "25.01.2013",
+     "count": 27,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17057&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t17054",
+     "no": 17054,
+     "kind": "teblig",
+     "short": "BD Sicil",
+     "name": "Bağımsız Denetim Resmi Sicil Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "25.01.2013",
+     "count": 32,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17054&MevzuatTur=9&MevzuatTertip=5"
     }
    ]
   },
@@ -10650,6 +12645,40 @@
      "rg": "10.08.2016",
      "count": 46,
      "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=22742&MevzuatTur=7&MevzuatTertip=5"
+    }
+   ]
+  },
+  {
+   "id": "yatirim",
+   "folder": "tesvik",
+   "law": 5520,
+   "short": "Yatırım",
+   "name": "Yatırım teşvik tebliğleri",
+   "fixed": true,
+   "docs": [
+    {
+     "key": "t42456",
+     "no": 42456,
+     "kind": "teblig",
+     "short": "Yatırım 2025/1",
+     "name": "Yatırımlarda Devlet Yardımları Hakkında Kararın Uygulanmasına İlişkin Tebliğ (Tebliğ No: 2025/1)",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "21.06.2025",
+     "count": 31,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42456&MevzuatTur=9&MevzuatTertip=5"
+    },
+    {
+     "key": "t24633",
+     "no": 24633,
+     "kind": "teblig",
+     "short": "E-TUYS",
+     "name": "Yatırım Teşvik Belgesi İşlemlerinin Elektronik Ortamda Yürütülmesine İlişkin Yetkilendirme Tebliği",
+     "sira": null,
+     "siraTxt": null,
+     "rg": "31.05.2018",
+     "count": 15,
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24633&MevzuatTur=9&MevzuatTertip=5"
     }
    ]
   }
