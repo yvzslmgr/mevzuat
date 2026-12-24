@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19",
+ "fetched": "2026-12-24",
  "folders": [
   {
    "id": "gib",
@@ -5557,19 +5557,6 @@
      "rg": "24.07.2026",
      "count": 8,
      "source": "https://kms.kaysis.gov.tr/Home/Goster/209294"
-    },
-    {
-     "key": "g212566",
-     "no": 212566,
-     "kind": "genelge",
-     "short": "Genelge 2026/17",
-     "name": "Yabancı Ülke Vatandaşlarının Kronik Hastalıklarına İlişkin Sağlık Hizmeti Bedellerinin Ödenmesi",
-     "siraTxt": "2026/17",
-     "order": 2026017,
-     "file": "s-sgk-gen-2026.json",
-     "rg": "21.07.2026",
-     "count": 6,
-     "source": "https://kms.kaysis.gov.tr/Home/Goster/212566"
     },
     {
      "key": "g209152",
