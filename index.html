@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mevzuat kütüphanesi</title>
-<meta name="claude:search" content="Türk vergi, ticaret ve sosyal güvenlik kanunları ile vergi tebliğleri, SGK genelge ve yönetmelikleri ile iş hukuku yönetmeliklerini madde madde okumak için bir mevzuat kütüphanesi. TFRS/TMS muhasebe standartları da vardır. Belgeler GİB, Şirket, SGK, Teşvik ve TFRS klasörlerinde; kanun, tebliğ ya da yönetmelik açılınca madde veya bölüm listesi gelir, metin ileri ve geri düğmeleriyle gezilir, metin içinde arama yapılır. Beyaz zemin, yeşil vurgulu sade bir okuma ekranı; kanun okuyucu, tebliğ arşivi, mevzuat rehberi.">
+<meta name="claude:search" content="Türk vergi, ticaret ve sosyal güvenlik kanunları ile vergi tebliğleri, SGK genelge ve yönetmelikleri ile iş hukuku yönetmeliklerini madde madde okumak için bir mevzuat kütüphanesi. TFRS/TMS muhasebe standartları da vardır. Belgeler klasörlerde; metin ileri ve geri düğmeleriyle gezilir, içinde arama yapılır. Şirket işlemleri ekranı ticaret sicili evrakını ve örnek metinleri, Luca banka ekranı ekstreden fiş satırlarını hazırlar. Beyaz zemin, yeşil vurgulu sade bir okuma ekranı; kanun okuyucu, tebliğ arşivi, mevzuat rehberi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -1917,8 +1917,15 @@ async function sirketView() {
   });
 
   r.addEventListener('click', (e) => {
-    if (e.target.closest('#sReset')) {
-      if (confirm('Form temizlensin mi?')) {
+    const sil = e.target.closest('#sReset');
+    if (sil) {
+      // Claude'daki uygulamada confirm() kapalı; onay ikinci basışla alınır
+      if (!sil.dataset.onay) {
+        const eski = sil.textContent;
+        sil.dataset.onay = '1';
+        sil.textContent = 'Silmek için bir daha basın';
+        setTimeout(() => { delete sil.dataset.onay; sil.textContent = eski; }, 4000);
+      } else {
         state.islemler = [];
         state.alanlar = {};
         save();
@@ -2068,7 +2075,7 @@ async function lucaView() {
       <h2 class="sec">4. Luca’ya aktarma</h2>
       ${eksikKod.length ? `<div class="note" style="margin-bottom:12px;"><strong>Ana hesap kodu kaldı: ${eksikKod.map(esc).join(', ')}.</strong> Alt hesapları yukarıya yazın.</div>` : ''}
       <p class="hint">${esc(D.aktarim)}</p>
-      ${dosya.map((d, i) => `<div class="luca-dis"><span>${esc(d.ilk)} – ${esc(d.son)} (${d.fis} fiş, ${d.satir} satır)</span><button class="btn" type="button" data-kopya="${i}">Satırları kopyala</button><button class="btn" type="button" data-indir="${i}">CSV indir</button></div>`).join('')}`;
+      ${dosya.map((d, i) => `<div class="luca-dis"><span>${esc(d.ilk)} – ${esc(d.son)} (${d.fis} fiş, ${d.satir} satır)</span><button class="btn" type="button" data-kopya="${i}">Satırları kopyala</button>${window.claude?.use ? '' : `<button class="btn" type="button" data-indir="${i}">CSV indir</button>`}</div>`).join('')}`;
   }
 
   fisListe(); hesapla();
@@ -2109,7 +2116,7 @@ async function lucaView() {
         try { ok = document.execCommand('copy'); } catch {}
         t.remove();
       }
-      b.textContent = ok ? 'Kopyalandı ✓' : 'Kopyalanamadı; CSV indirin';
+      b.textContent = ok ? 'Kopyalandı ✓' : (window.claude?.use ? 'Kopyalanamadı' : 'Kopyalanamadı; CSV indirin');
       setTimeout(() => { b.textContent = eski; }, 2000);
     } else if (b.dataset.indir !== undefined) {
       const d = dosya[b.dataset.indir], a = document.createElement('a');
