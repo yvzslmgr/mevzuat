@@ -138,6 +138,98 @@ h1.pt{font-size:clamp(28px,5vw,40px);margin:4px 0 6px}
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   gap: 10px;
 }
+.luca-t {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.luca-t th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--mute);
+  padding: 6px 8px;
+}
+.luca-t td {
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.luca-t .sayi {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.luca-t input {
+  width: 96px;
+  min-height: 44px;
+  font-size: 16px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+}
+.luca-t .hint {
+  display: block;
+  margin: 2px 0 0;
+}
+.luca-t tr.kontrol td:first-child {
+  box-shadow: inset 3px 0 0 #c98a1b;
+}
+.luca-t tr.belirsiz td:first-child {
+  box-shadow: inset 3px 0 0 #b4533c;
+}
+.luca-dis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 12px;
+}
+@media (max-width: 640px) {
+  .luca-t thead {
+    display: none;
+  }
+  .luca-t tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    border-top: 1px solid var(--line);
+    padding: 8px 0;
+  }
+  .luca-t td {
+    border: 0;
+    padding: 3px 8px;
+  }
+  .luca-t td.genis {
+    grid-column: 1 / -1;
+  }
+}
+.opt-baslik {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+.mal-wrap {
+  overflow-x: auto;
+}
+.mal {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mal td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.mal td:last-child {
+  text-align: right;
+  padding-left: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.mal .top td {
+  font-weight: 700;
+}
 .opt {
   display: flex;
   gap: 10px;
@@ -386,6 +478,7 @@ pre.doc {
   <button id="next" aria-label="Sonraki madde">Sonraki ›<span id="nextL"></span></button>
 </nav>
 <script src="sirket.js"></script>
+<script src="luca.js"></script>
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -500,7 +593,7 @@ async function home() {
       return `<a class="tile" href="#k-${f.id}"><div class="n">${nl + nt}</div><h2>${esc(f.name)}</h2><p>${nl ? `${nl} kanun${nt ? ` · ${nt} diğer belge` : ''}` : `${nt} belge`} · ${esc(f.desc)}</p></a>`;
     }).join('')}</div>
     <h2 class="sec">Araçlar</h2>
-    <div class="grid"><a class="tile" href="#sirket"><h2>Şirket işlemleri</h2><p>Ltd / AŞ kuruluş, adres, müdür, hisse devri, sermaye… Gerekli evrak listesi, dilekçe, taahhütname ve karar örnekleri.</p></a></div>
+    <div class="grid"><a class="tile" href="#sirket"><h2>Şirket işlemleri</h2><p>Ltd, AŞ ve şahıs işletmesi: kuruluş, adres, müdür, hisse devri, sermaye, tür değiştirme, terk… Evrak listesi, dilekçe, karar ve rapor örnekleri, yaklaşık harç.</p></a><a class="tile" href="#luca"><h2>Luca banka</h2><p>Banka hareketi hangi hesaba yazılır? Ekstreyi yapıştırın: hesap önerisi, bakiye kontrolü ve Luca'ya aktarılacak fiş dosyası.</p></a></div>
     ${recent.length ? `<h2 class="sec">Son okunanlar</h2><ul class="list">${recent.map((r) => `<li><a href="#${esc(r.h)}"><span class="k">${esc(r.short)}</span><span class="t">${esc(r.label)}<span class="s">${esc(r.title)}</span></span></a></li>`).join('')}</ul>` : ''}`;
   exportRows = ix.laws.map((l) => ({ Kanun: `${l.no} sayılı ${l.name}`, Kısaltma: l.short, Madde: String(l.count), Kaynak: l.source }));
 }
@@ -1562,7 +1655,10 @@ async function sirketView() {
     islemler: [],
     alanlar: {}
   });
-
+  // Bozuk ya da eski kayıt sayfayı kilitlemesin
+  if (!D.turler.some((t) => t.id === state.tur)) state.tur = 'ltd';
+  if (!Array.isArray(state.islemler)) state.islemler = [];
+  if (!state.alanlar || typeof state.alanlar !== 'object') state.alanlar = {};
   state.islemler = globalThis.SirketEvrak.secimiDuzelt(D, state.tur, state.islemler).ids;
   const save = () => store.set('sirket.form', state);
 
@@ -1575,7 +1671,7 @@ async function sirketView() {
       return;
     }
     sForm.innerHTML = req.map(id => {
-      const f = D.alanlar[id] || {};
+      const f = globalThis.SirketEvrak.alanBilgi(D, id, state.tur);
       const val = state.alanlar[id] !== undefined ? state.alanlar[id] : (f.varsayilan || '');
       const cls = f.cok ? 'sform-row full' : 'sform-row';
       const inputEl = f.cok
@@ -1611,7 +1707,7 @@ async function sirketView() {
     let html = '';
 
     if (res.eksik && res.eksik.length) {
-      const missingLabels = res.eksik.map(id => D.alanlar[id]?.etiket || id).join(', ');
+      const missingLabels = res.eksik.map(id => globalThis.SirketEvrak.alanBilgi(D, id, state.tur).etiket).join(', ');
       html += `<div class="note" style="margin-bottom:16px;"><strong>Boş kalan bilgiler (metinlerde ..... olarak görünür):</strong> ${esc(missingLabels)}</div>`;
     }
 
@@ -1627,7 +1723,7 @@ async function sirketView() {
       banka: 'banka',
       mudurluk: 'müdürlükte'
     };
-    html += `<h2 class="sec">Ticaret odasına verilecek dosya (sırasıyla)</h2><ol class="ev-ol">`;
+    html += `<h2 class="sec">${(res.belgeler || []).some((b) => b.id === 'dilekce') ? 'Ticaret odasına verilecek dosya (sırasıyla)' : 'Hazırlanacak belgeler (sicile başvuru gerekmez)'}</h2><ol class="ev-ol">`;
     (res.belgeler || []).forEach(b => {
       const rz = b.id === 'harc' ? 'Müdürlükte ödenir' : (ROZET[b.kaynak] || b.kaynak);
       html += `<li>${esc(b.ad)}${b.kosul ? ' (varsa)' : ''}<span class="rozet">${esc(rz)}</span></li>`;
@@ -1682,6 +1778,8 @@ async function sirketView() {
       });
     }
 
+    html += maliyetHtml(res.maliyet);
+
     if (res.sablonlar && res.sablonlar.length) {
       html += `<h2 class="sec">Dilekçe ve örnek metinler</h2>`;
       res.sablonlar.forEach((s, idx) => {
@@ -1699,12 +1797,30 @@ async function sirketView() {
     sOut.innerHTML = html;
   }
 
+  // Yaklaşık harç ve ücretler (tutarlar sirket.json → sabitler, geçerlilik yılıyla)
+  function maliyetHtml(m) {
+    if (!m || (!m.satirlar.length && !m.notlar.length)) return '';
+    const tl = globalThis.SirketEvrak.tl;
+    const satir = (ad, tutar, alt) => `<tr><td>${esc(ad)}${alt ? `<span class="hint" style="display:block;margin:0;">${esc(alt)}</span>` : ''}</td><td>${esc(tutar)}</td></tr>`;
+    const o = m.oda;
+    return `<h2 class="sec">Yaklaşık harç ve ücretler (${esc(m.yil)})</h2>
+      ${m.gecerli ? '' : `<div class="note" style="margin-bottom:12px;"><strong>Bu tutarlar ${esc(m.yil)} yılına ait, güncel değil.</strong> ${esc(m.sonrakiYil)}</div>`}
+      <div class="mal-wrap"><table class="mal">
+        ${m.satirlar.map(s => satir(s.ad, s.tutar === null ? 'müdürlükten öğrenin' : (s.tutar === 0 ? 'yok' : tl(s.tutar)), [s.islem, s.dayanak].filter(Boolean).join(' · '))).join('')}
+        <tr class="top"><td>Kanuni harç ve pay toplamı</td><td>${esc(tl(m.toplam))}</td></tr>
+        ${satir('Tasdikname (istenirse)', tl(m.tasdikname))}
+        ${o.hizmet ? satir('Oda hizmet bedeli', tl(o.hizmet), 'Örnek: ' + o.ad) : ''}
+        ${o.sahisIlan ? satir('Kuruluş ilanı', tl(o.sahisIlan), 'Örnek: ' + o.ad) : satir('Sicil gazetesi ilanı', 'kelime başına ' + tl(o.ilanKelime), 'Örnek: ' + o.ad)}
+      </table></div>
+      <p class="hint">${esc(m.notlar.join(' '))} ${esc(o.not)} Dayanak: ${esc(m.dayanak)}.${m.gecerli ? ' ' + esc(m.sonrakiYil) : ''}</p>`;
+  }
+
   function renderOpts() {
     const box = $('#sOpts');
     if (!box) return;
     const items = D.islemler.filter(it => it.turler.includes(state.tur));
     const kilit = globalThis.SirketEvrak.uyumsuzlar(D, state.tur, state.islemler);
-    box.innerHTML = items.map(it => {
+    const kart = it => {
       const checked = state.islemler.includes(it.id) ? 'checked' : '';
       const neden = kilit[it.id];
       return `<label class="opt${neden ? ' off' : ''}">
@@ -1715,6 +1831,10 @@ async function sirketView() {
           ${neden ? `<div class="opt-why">Birlikte seçilemez: ${esc(neden)}</div>` : ''}
         </div>
       </label>`;
+    };
+    box.innerHTML = D.gruplar.map(g => {
+      const l = items.filter(it => it.grup === g.id);
+      return l.length ? `<h3 class="opt-baslik">${esc(g.ad)}</h3>${l.map(kart).join('')}` : '';
     }).join('');
     const birl = globalThis.SirketEvrak.birlikteler(D, state.islemler);
     box.innerHTML += birl.map(c =>
@@ -1727,7 +1847,7 @@ async function sirketView() {
     <h1 class="pt">Şirket işlemleri</h1>
     <p class="hint">${esc(D.aciklama || '')}</p>
 
-    <h2 class="sec">1. Şirket türü</h2>
+    <h2 class="sec">1. İşletme türü</h2>
     <div class="seg" id="sTur">
       ${D.turler.map(t => `
         <label>
@@ -1865,6 +1985,141 @@ async function sirketView() {
   }
 }
 
+// ---------- Luca banka ----------
+let LUCA = null;
+// Ekstre yalnız bellekte tutulur, hiçbir yere kaydedilmez; cari listesi ve ayarlar bu cihazda kalır
+let lucaMetin = '';
+let lucaElle = {};
+async function lucaView() {
+  if (!LUCA) LUCA = await (await fetch('data/luca-banka.json')).json();
+  const D = LUCA, L = globalThis.LucaBanka, vs = D.varsayilan;
+  const ayar = { banka: vs.banka, onek: vs.onek, stopaj: vs.stopaj, cari: '', kod: {}, ...store.get('luca.ayar', {}) };
+  crumb([['Kütüphane', 'home'], ['Luca banka']]); setBack('home');
+  document.title = 'Luca banka';
+  exportRows = [];
+  const fisHtml = (f) => `<table class="luca-t"><tbody>${f.satirlar.map((s) => `<tr><td class="genis">${esc(s.hesap)} ${esc(s.ad)}</td><td class="sayi">${s.borc ? 'Borç ' + L.yaz(s.borc, true) : ''}</td><td class="sayi">${s.alacak ? 'Alacak ' + L.yaz(s.alacak, true) : ''}</td></tr>`).join('')}</tbody></table>`;
+  $('#view').innerHTML = `<div id="luca">
+    <h1>Luca banka</h1>
+    <p class="hint">Ekstreyi yapıştırın; her harekete hesap önerilir, bakiye denetlenir ve Luca’ya aktarılacak fiş satırları hazırlanır. Ekstre bu sayfadan dışarı gönderilmez ve kaydedilmez.</p>
+    <h2 class="sec">1. Ekstre</h2>
+    <div class="sform">
+      <div class="sform-row full"><label for="lEkstre">Excel’den kopyalanan satırlar (başlık satırıyla birlikte)</label>
+        <textarea id="lEkstre" rows="7" spellcheck="false" placeholder="Tarih&#9;Açıklama&#9;Giriş&#9;Çıkış&#9;Bakiye"></textarea></div>
+      <div class="sform-row full"><label for="lCari">Cari listesi: açıklamada geçen ad = hesap kodu (bu cihazda saklanır)</label>
+        <textarea id="lCari" rows="3" spellcheck="false" placeholder="ÖRNEK TİCARET = 120.01&#10;TEDARİKÇİ A = 320.01"></textarea></div>
+      <div class="sform-row"><label for="lBanka">Banka hesap kodu</label><input id="lBanka" inputmode="decimal"></div>
+      <div class="sform-row"><label for="lOnek">Fiş no ön eki</label><input id="lOnek"></div>
+      <div class="sform-row"><label for="lStopaj">Mevduat faizi stopaj oranı, %</label><input id="lStopaj" inputmode="decimal"><span class="hint">${esc(vs.stopajNot)}</span></div>
+    </div>
+    <div class="luca-dis" style="margin-top:12px;"><button class="btn" id="lOrnek" type="button">Hayalî örneği dene</button><button class="btn" id="lSil" type="button">Ekstreyi temizle</button></div>
+    <div id="lSonuc" aria-live="polite"></div>
+    <h2 class="sec">Hareket bul: hangi hesaba yazılır?</h2>
+    <div class="sform"><div class="sform-row full"><label for="lAra">Ör. kira, çek, kredi, 193</label><input id="lAra" type="search"></div></div>
+    <div id="lFis" style="margin-top:12px;"></div>
+    <h2 class="sec">Luca’da adım adım</h2>
+    <ol class="ev-ol">${D.adimlar.map((a) => `<li><strong>${esc(a.ad)}.</strong> ${esc(a.metin)}</li>`).join('')}</ol>
+    <p class="hint">Menü adları Luca yardım makalelerinden alındı, programda denenmedi; sürümünüzde farklı olabilir. Hesap seçimleri ofis önerisidir. Kayıt süresi: işlemler 10 günden, fişle çalışan işletmede deftere geçiş 45 günden geç olamaz (VUK md. 219).</p>
+  </div>`;
+  const alan = { lCari: 'cari', lBanka: 'banka', lOnek: 'onek', lStopaj: 'stopaj' };
+  for (const [id, k] of Object.entries(alan)) $('#' + id).value = ayar[k];
+  $('#lEkstre').value = lucaMetin;
+  let dosya = [];
+
+  function fisListe() {
+    const q = L.norm($('#lAra').value);
+    const l = D.fisler.filter((f) => !q || L.norm([f.no, f.ad, f.neden, ...f.satirlar.map((s) => s.hesap + ' ' + s.ad)].join(' ')).includes(q));
+    $('#lFis').innerHTML = l.length ? l.map((f) => `<details class="doc-wrap"><summary>${esc(f.ad)}<span class="rozet">${esc(f.tip === 'mahsup' ? 'Mahsup' : f.tip === 'tahsil' ? 'Tahsil' : 'Tediye')} fişi</span></summary>${fisHtml(f)}<p class="hint">Neden: ${esc(f.neden)}</p></details>`).join('') : '<p class="hint">Eşleşen hareket yok.</p>';
+  }
+
+  function hesapla() {
+    const kutu = $('#lSonuc');
+    exportRows = []; dosya = [];
+    if (!lucaMetin.trim()) { kutu.innerHTML = ''; return; }
+    const e = L.ekstreOku(lucaMetin);
+    if (!e.hareketler.length) { kutu.innerHTML = `<div class="note">${esc(e.uyari.join(' '))}</div>`; return; }
+    const o = L.oner(D, e.hareketler, ayar).map((x, i) => {
+      const el = lucaElle[i];
+      return el ? { ...x, hesap: el, ana: null, durum: 'tamam', ad: 'Elle girildi', neden: '', not: '', stopaj: x.stopaj && el.split('.')[0] === '642' } : x;
+    });
+    const say = (d) => o.filter((x) => x.durum === d).length;
+    const fis = L.fisYap(D, o, ayar);
+    dosya = L.dosyalar(D, fis);
+    exportRows = fis.flat().map((s) => ({ 'Fiş No': s.no, 'Fiş Tarihi': s.tarih, 'Hesap Kodu': s.hesap, Açıklama: s.aciklama, Borç: L.yaz(s.borc), Alacak: L.yaz(s.alacak) }));
+    // Öneride kullanılan ana hesaplar ve hâlâ alt hesabı yazılmamış olanlar
+    const anaKod = [...new Set([...o.filter((x) => x.ana).map((x) => x.ana), ...(o.some((x) => x.stopaj) ? [vs.stopajHesabi] : [])])].filter((h) => /^\d{3}$/.test(h)).sort();
+    const eksikKod = [...new Set(fis.flat().map((s) => s.hesap).filter((h) => /^\d{3}$/.test(h)))].sort();
+    const z = e.zincir, para = (k) => L.yaz(k, true);
+    const bakiye = !z.bakilan ? '' : z.hata ? `<div class="note"><strong>Bakiye ${z.hata} yerde tutmuyor.</strong> İşaretli satırdan önce eksik satır ya da yanlış tutar var. Düzeltmeden fiş kesmeyin.</div>` : '<p>✓ Bakiye her satırda tutuyor.</p>';
+    kutu.innerHTML = `<h2 class="sec">2. Kontrol</h2>${bakiye}
+      <div class="mal-wrap"><table class="mal">
+        ${e.devir === null ? '' : `<tr><td>Devir bakiyesi</td><td>${para(e.devir)}</td></tr>`}
+        <tr><td>Giriş toplamı</td><td>${para(e.giris)}</td></tr><tr><td>Çıkış toplamı</td><td>${para(e.cikis)}</td></tr>
+        ${e.son === null ? '' : `<tr class="top"><td>Son bakiye (Luca’da 102 bakiyesi bununla aynı olmalı)</td><td>${para(e.son)}</td></tr>`}
+      </table></div>
+      ${e.uyari.map((u) => `<p class="hint">${esc(u)}</p>`).join('')}
+      ${e.atlanan.length ? `<details class="doc-wrap"><summary>${e.atlanan.length} satır hareket sayılmadı</summary><p class="hint">${e.atlanan.map(esc).join('<br>')}</p></details>` : ''}
+      <h2 class="sec">3. Hesap önerileri (${o.length} hareket)</h2>
+      <p>${say('tamam')} hazır, ${say('kontrol')} kontrol edilecek, ${say('belirsiz')} belirsiz.</p>
+      <table class="luca-t"><thead><tr><th>Tarih</th><th class="sayi">Tutar</th><th>Açıklama ve öneri</th><th>Karşı hesap</th></tr></thead><tbody>
+      ${o.map((x, i) => `<tr class="${x.durum}"><td>${esc(x.tarih)}</td><td class="sayi">${x.yon === 'giris' ? '+' : '−'}${para(Math.abs(x.tutar))}</td>
+        <td class="genis">${esc(x.aciklama)}<span class="hint"><strong>${x.durum === 'kontrol' ? 'Kontrol edin: ' : x.durum === 'belirsiz' ? 'Belirsiz: ' : ''}</strong>${esc([x.ad, x.neden, x.not].filter(Boolean).join('. ').replace(/\.\./g, '.'))}</span>${x.kirik ? '<span class="hint"><strong>Bakiye burada tutmuyor.</strong></span>' : ''}${x.tekrar ? '<span class="hint">Aynı tarih, tutar ve açıklamada başka satır var; mükerrer mi bakın.</span>' : ''}</td>
+        <td class="genis"><input data-i="${i}" value="${esc(x.hesap)}" inputmode="decimal" aria-label="${esc(x.tarih)} ${esc(x.aciklama)} karşı hesap kodu"></td></tr>`).join('')}</tbody></table>
+      ${anaKod.length ? `<h2 class="sec">Alt hesap kodlarınız</h2><p class="hint">${esc(D.altHesapNot)}</p><div class="sform">${anaKod.map((h) => `<div class="sform-row"><label for="lKod${h}">${h}</label><input id="lKod${h}" data-kod="${h}" value="${esc(ayar.kod[h] || '')}" inputmode="decimal" placeholder="${h}.01"></div>`).join('')}</div>` : ''}
+      <h2 class="sec">4. Luca’ya aktarma</h2>
+      ${eksikKod.length ? `<div class="note" style="margin-bottom:12px;"><strong>Ana hesap kodu kaldı: ${eksikKod.map(esc).join(', ')}.</strong> Alt hesapları yukarıya yazın.</div>` : ''}
+      <p class="hint">${esc(D.aktarim)}</p>
+      ${dosya.map((d, i) => `<div class="luca-dis"><span>${esc(d.ilk)} – ${esc(d.son)} (${d.fis} fiş, ${d.satir} satır)</span><button class="btn" type="button" data-kopya="${i}">Satırları kopyala</button><button class="btn" type="button" data-indir="${i}">CSV indir</button></div>`).join('')}`;
+  }
+
+  fisListe(); hesapla();
+  const r = $('#luca');
+  let bekle = null;
+  r.addEventListener('input', (e) => {
+    const id = e.target.id;
+    if (id === 'lAra') return fisListe();
+    if (id === 'lEkstre') { lucaMetin = e.target.value; lucaElle = {}; }
+    else if (alan[id]) { ayar[alan[id]] = e.target.value; store.set('luca.ayar', ayar); }
+    else return;
+    clearTimeout(bekle); bekle = setTimeout(() => { if (r.isConnected) hesapla(); }, 250);
+  });
+  r.addEventListener('change', (e) => {
+    const i = e.target.dataset.i, k = e.target.dataset.kod;
+    if (i === undefined && k === undefined) return;
+    const v = e.target.value.trim();
+    if (k !== undefined) { if (/^\d{3}(\.\d+)+$/.test(v)) ayar.kod[k] = v; else delete ayar.kod[k]; store.set('luca.ayar', ayar); } else if (/^\d{3}(\.\d+)*$/.test(v)) lucaElle[i] = v; else delete lucaElle[i];
+    // Yeniden çizimde klavye odağı kaybolmasın
+    setTimeout(() => {
+      const a = document.activeElement?.dataset || {}, odak = a.i ?? a.kod, ad = a.i !== undefined ? 'i' : 'kod';
+      hesapla();
+      if (odak !== undefined) r.querySelector(`[data-${ad}="${odak}"]`)?.focus();
+    }, 0);
+  });
+  r.addEventListener('click', async (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'lOrnek' || b.id === 'lSil') {
+      lucaMetin = b.id === 'lOrnek' ? D.ornekEkstre : ''; lucaElle = {};
+      $('#lEkstre').value = lucaMetin; hesapla();
+    } else if (b.dataset.kopya !== undefined) {
+      const eski = b.textContent;
+      let ok = false;
+      try { await navigator.clipboard.writeText(dosya[b.dataset.kopya].tablo); ok = true; } catch {
+        const t = document.createElement('textarea');
+        t.value = dosya[b.dataset.kopya].tablo; document.body.append(t); t.select();
+        try { ok = document.execCommand('copy'); } catch {}
+        t.remove();
+      }
+      b.textContent = ok ? 'Kopyalandı ✓' : 'Kopyalanamadı; CSV indirin';
+      setTimeout(() => { b.textContent = eski; }, 2000);
+    } else if (b.dataset.indir !== undefined) {
+      const d = dosya[b.dataset.indir], a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([d.csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = `luca-${d.ilk}_${d.son}.csv`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+  });
+}
+
 // ---------- yönlendirme ----------
 let lastDoc = null;
 async function route() {
@@ -1875,6 +2130,7 @@ async function route() {
   try {
     await getIndex();
     if (h === 'sirket') await sirketView();
+    else if (h === 'luca') await lucaView();
     else if ((m = h.match(/^k-([a-z]+)$/))) await folder(m[1]);
     else if ((m = h.match(/^s-([a-z0-9-]+)$/))) { if (lastDoc !== h) q = ''; lastDoc = h; await series(m[1]); }
     else if ((m = h.match(/^([ltygf]\d+)-(.+)$/))) { lastDoc = m[1]; await article(m[1], m[2]); }

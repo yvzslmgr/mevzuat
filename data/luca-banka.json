@@ -1,0 +1,1673 @@
+{
+  "surum": "2026-12-28",
+  "aciklama": "Banka hareketi → hesap önerisi ve örnek fişler. Ayrıntılı rehber: docs/luca-banka/rehber. Hesap seçimleri ofis önerisidir; hesap planınıza göre değiştirin.",
+  "varsayilan": {
+    "banka": "102.01",
+    "onek": "BNK",
+    "stopaj": "17,5",
+    "stopajNot": "TL mevduat, 6 aya kadar vade, 09.07.2025 sonrası açılan ya da yenilenen hesap: %17,5 (CK 10041). 1 yıla kadar %15, daha uzun %10. Kesin tutar dekonttadır; oranı her yıl kontrol edin.",
+    "stopajHesabi": "193",
+    "enCokFis": 50,
+    "enCokSatir": 400
+  },
+  "belirsiz": {
+    "giris": {
+      "hesap": "336.99",
+      "ad": "Belirsiz gelen para",
+      "fis": "F35a",
+      "neden": "Karşı taraf bulunamadı; geçici hesapta bekler.",
+      "not": "Kimden geldiğini bulun. Cari varsa listeye ekleyin, yoksa önce Luca’da açın."
+    },
+    "cikis": {
+      "hesap": "136.99",
+      "ad": "Belirsiz giden para",
+      "fis": "F35b",
+      "neden": "Karşı taraf bulunamadı; geçici hesapta bekler.",
+      "not": "Neye ödendiğini bulun. Cari varsa listeye ekleyin, yoksa önce Luca’da açın."
+    }
+  },
+  "kurallar": [
+    {
+      "id": "teminat_kom",
+      "ad": "Teminat mektubu",
+      "yon": "cikis",
+      "kelimeler": [
+        "TEMINAT MEKTUBU"
+      ],
+      "hesap": "770",
+      "fis": "F29",
+      "neden": "Bankanın mektup için aldığı bedel.",
+      "kontrol": "Krediyle ilgiliyse 780.",
+      "once": true
+    },
+    {
+      "id": "masraf_iade",
+      "ad": "Banka ücreti iadesi",
+      "yon": "giris",
+      "kelimeler": [
+        "MASRAF IADE",
+        "UCRET IADE",
+        "KOMISYON IADE",
+        "BSMV IADE"
+      ],
+      "hesap": "770",
+      "fis": "F31c",
+      "neden": "İlk kaydın tersi.",
+      "once": true
+    },
+    {
+      "id": "kredi_masraf",
+      "ad": "Kredi masrafı ya da faizi",
+      "yon": "cikis",
+      "kelimeler": [
+        "KREDI FAIZ",
+        "KREDI TAHSIS",
+        "KREDI DOSYA",
+        "KREDI KOMISYON",
+        "KREDI BSMV",
+        "FAIZ TAHAKKUK",
+        "KMH FAIZ"
+      ],
+      "hesap": "780",
+      "fis": "F08",
+      "neden": "Borçlanma maliyeti finansman gideridir.",
+      "once": true
+    },
+    {
+      "id": "pos_kom",
+      "ad": "POS komisyonu",
+      "yon": "cikis",
+      "kelimeler": [
+        "POS KOMISYON",
+        "UYE ISYERI KOMISYON",
+        "POS UCRET",
+        "POS KIRA"
+      ],
+      "hesap": "653",
+      "fis": "F06",
+      "neden": "Kartlı satışın komisyonudur.",
+      "once": true
+    },
+    {
+      "id": "masraf",
+      "ad": "Banka masrafı ve BSMV",
+      "yon": "cikis",
+      "kelimeler": [
+        "=MASRAF",
+        "MASRAFI",
+        "MASRAFLARI",
+        "=BSMV",
+        "=KOMISYON",
+        "KOMISYONU",
+        "EFT UCRET",
+        "HAVALE UCRET",
+        "FAST UCRET",
+        "ISLEM UCRET",
+        "HESAP ISLETIM",
+        "=UCRETI"
+      ],
+      "hesap": "770",
+      "fis": "F04",
+      "neden": "BSMV dahil banka ücreti giderdir; KDV yoktur.",
+      "once": true,
+      "haric": [
+        "MAAS",
+        "=KIRA",
+        "KIRASI"
+      ]
+    },
+    {
+      "id": "gecici_vergi",
+      "ad": "Geçici vergi",
+      "yon": "cikis",
+      "kelimeler": [
+        "GECICI VERGI",
+        "GECICI KURUMLAR",
+        "GECICI GELIR"
+      ],
+      "hesap": "193",
+      "fis": "F22",
+      "neden": "Yıl sonu vergisinden düşülecek peşin vergi.",
+      "once": true
+    },
+    {
+      "id": "gecikme",
+      "ad": "Gecikme zammı",
+      "yon": "cikis",
+      "kelimeler": [
+        "GECIKME ZAMMI",
+        "GECIKME FAIZI"
+      ],
+      "hesap": "689",
+      "fis": "F23",
+      "neden": "Kanunen kabul edilmeyen gider.",
+      "once": true,
+      "kontrol": "Ödemenin tamamı mı gecikme zammı, yoksa vergi/prim aslı da var mı? Varsa ayırın."
+    },
+    {
+      "id": "sgk",
+      "ad": "SGK primi",
+      "yon": "cikis",
+      "kelimeler": [
+        "=SGK",
+        "SOSYAL GUVENLIK"
+      ],
+      "hesap": "361",
+      "fis": "F24",
+      "neden": "Bordro tahakkukunda 361’e yazılan borç kapanır.",
+      "once": true
+    },
+    {
+      "id": "vergi",
+      "ad": "Vergi ödemesi",
+      "yon": "cikis",
+      "kelimeler": [
+        "=KDV",
+        "=KDV2",
+        "MUHTASAR",
+        "=GIB",
+        "=VERGI",
+        "VERGISI",
+        "VERGILER",
+        "VERGI DAIRESI",
+        "DAMGA"
+      ],
+      "hesap": "360",
+      "fis": "F21",
+      "neden": "Tahakkukta 360’a yazılan borç kapanır.",
+      "once": true
+    },
+    {
+      "id": "kart",
+      "ad": "Kredi kartı ekstresi",
+      "yon": "cikis",
+      "kelimeler": [
+        "KREDI KARTI",
+        "KREDI KART",
+        "KK ODEME",
+        "KART BORC"
+      ],
+      "hesap": "309",
+      "fis": "F26b",
+      "neden": "Harcamalar kart fişinde gider yazılmıştır; burada yalnız borç kapanır.",
+      "once": true
+    },
+    {
+      "id": "faiz",
+      "ad": "Mevduat faizi (net)",
+      "yon": "giris",
+      "kelimeler": [
+        "FAIZ"
+      ],
+      "hesap": "642",
+      "fis": "F11",
+      "neden": "Brüt faiz gelir, kesilen stopaj 193 peşin vergidir.",
+      "stopaj": true,
+      "kontrol": "Brüt tutar, stopaj oranından hesaplanır. Dekonttaki brüt faiz ve stopajla karşılaştırın."
+    },
+    {
+      "id": "stopaj",
+      "ad": "Mevduat stopajı",
+      "yon": "cikis",
+      "kelimeler": [
+        "STOPAJ"
+      ],
+      "hesap": "193",
+      "fis": "F11",
+      "neden": "Yıl sonu vergisinden düşülecek peşin vergi.",
+      "kontrol": "Banka faizi brüt, stopajı ayrı satırda gösteriyorsa ayarlardaki stopaj oranını 0 yapın; yoksa stopaj iki kez yazılır."
+    },
+    {
+      "id": "pos_giris",
+      "ad": "POS tahsilatının hesaba geçmesi",
+      "yon": "giris",
+      "kelimeler": [
+        "=POS",
+        "UYE ISYERI"
+      ],
+      "hesap": "108",
+      "fis": "F06",
+      "neden": "Slip gününde 108’e yazılan alacak kapanır.",
+      "kontrol": "Komisyon kesilip net yattıysa farkı 653’e yazın. Slip günü kayıt yapılmadıysa satışı ya da 120’yi kullanın."
+    },
+    {
+      "id": "maas",
+      "ad": "Maaş ödemesi",
+      "yon": "cikis",
+      "kelimeler": [
+        "MAAS",
+        "UCRET ODEME",
+        "PERSONEL UCRET"
+      ],
+      "hesap": "335",
+      "fis": "F25",
+      "neden": "Bordro fişinde 335’e yazılan net ücret kapanır.",
+      "haric": [
+        "AVANS"
+      ]
+    },
+    {
+      "id": "maas_avans",
+      "ad": "Personel avansı",
+      "yon": "cikis",
+      "kelimeler": [
+        "MAAS AVANS",
+        "PERSONEL AVANS"
+      ],
+      "hesap": "196",
+      "fis": "F25b",
+      "neden": "Ücretten düşülecek avans."
+    },
+    {
+      "id": "kira",
+      "ad": "Kira ödemesi",
+      "yon": "cikis",
+      "kelimeler": [
+        "=KIRA",
+        "KIRASI",
+        "KIRALAMA"
+      ],
+      "hesap": "336",
+      "fis": "F27b",
+      "neden": "Tahakkukta 336’ya yazılan net kira kapanır.",
+      "kontrol": "Kira tahakkuku (770 / 360 / 336) kesildi mi? Mal sahibi şirketse faturası 320’den kapanır."
+    },
+    {
+      "id": "kredi_kul",
+      "ad": "Kredi kullanımı",
+      "yon": "giris",
+      "kelimeler": [
+        "KREDI KULLANDIRIM",
+        "KREDI KULLANIM",
+        "=KREDI"
+      ],
+      "hesap": "300",
+      "fis": "F07",
+      "neden": "Bankaya doğan anapara borcu.",
+      "haric": [
+        "KREDI KARTI",
+        "KREDI KART"
+      ],
+      "kontrol": "Vade bir yılı aşıyorsa 400. Kesilen masraf varsa brüt krediyi yazıp masrafı 780’e alın."
+    },
+    {
+      "id": "kredi_taksit",
+      "ad": "Kredi taksiti",
+      "yon": "cikis",
+      "kelimeler": [
+        "KREDI TAKSIT",
+        "KREDI ODEME",
+        "KREDI TAHSILAT",
+        "KREDI GERI",
+        "TAKSIT"
+      ],
+      "hesap": "300",
+      "fis": "F08",
+      "neden": "Anapara borçtan düşer.",
+      "kontrol": "Taksidi ödeme planından ayırın: anapara 300 (uzun vadeliyse 303), faiz ve BSMV 780."
+    },
+    {
+      "id": "teminat",
+      "ad": "Depozito / teminat",
+      "yon": "cikis",
+      "kelimeler": [
+        "DEPOZITO",
+        "TEMINAT"
+      ],
+      "hesap": "126",
+      "fis": "F28a",
+      "neden": "Geri alınacak para, gider değil.",
+      "kontrol": "Süre bir yıldan uzunsa 226."
+    },
+    {
+      "id": "teminat_iade",
+      "ad": "Teminat iadesi",
+      "yon": "giris",
+      "kelimeler": [
+        "DEPOZITO",
+        "TEMINAT"
+      ],
+      "hesap": "126",
+      "fis": "F28b",
+      "neden": "Verilen teminat geri gelir.",
+      "kontrol": "Müşteriden alınan teminatsa 326 kullanılır."
+    },
+    {
+      "id": "cek_odeme",
+      "ad": "Verilen çekin ödenmesi",
+      "yon": "cikis",
+      "kelimeler": [
+        "=CEK",
+        "CEKIN"
+      ],
+      "hesap": "103",
+      "fis": "F13b",
+      "neden": "Çek verilirken satıcı borcu kapanmıştı; şimdi 103 kapanır."
+    },
+    {
+      "id": "cek_tahsil",
+      "ad": "Alınan çekin tahsili",
+      "yon": "giris",
+      "kelimeler": [
+        "=CEK",
+        "CEKIN"
+      ],
+      "hesap": "101",
+      "fis": "F12c",
+      "neden": "Portföydeki çek paraya döner."
+    },
+    {
+      "id": "senet_odeme",
+      "ad": "Borç senedi ödemesi",
+      "yon": "cikis",
+      "kelimeler": [
+        "SENET",
+        "SENEDI"
+      ],
+      "hesap": "321",
+      "fis": "F15",
+      "neden": "Senet borcu kapanır."
+    },
+    {
+      "id": "senet_tahsil",
+      "ad": "Alacak senedi tahsili",
+      "yon": "giris",
+      "kelimeler": [
+        "SENET",
+        "SENEDI"
+      ],
+      "hesap": "121",
+      "fis": "F14",
+      "neden": "Senet alacağı kapanır.",
+      "kontrol": "Tahsil masrafı kesildiyse farkı 770’e yazın."
+    },
+    {
+      "id": "kasaya",
+      "ad": "Bankadan kasaya nakit çekme",
+      "yon": "cikis",
+      "kelimeler": [
+        "NAKIT CEKIM",
+        "PARA CEKME",
+        "=ATM",
+        "NAKIT CEKILEN"
+      ],
+      "hesap": "100",
+      "fis": "F33",
+      "neden": "Para kasaya girer.",
+      "kontrol": "Parayı ortak kendisi için çektiyse 131."
+    },
+    {
+      "id": "kasadan",
+      "ad": "Kasadan bankaya nakit yatırma",
+      "yon": "giris",
+      "kelimeler": [
+        "NAKIT YATIRMA",
+        "PARA YATIRMA",
+        "NAKIT YATAN",
+        "=ATM"
+      ],
+      "hesap": "100",
+      "fis": "F32",
+      "neden": "Para kasadan çıkar.",
+      "kontrol": "Parayı ortak kendi cebinden yatırdıysa 331; müşteri yatırdıysa 120."
+    },
+    {
+      "id": "virman",
+      "ad": "Kendi hesapları arası virman",
+      "yon": null,
+      "kelimeler": [
+        "VIRMAN",
+        "HESAPLAR ARASI",
+        "HESAPLARIM ARASI"
+      ],
+      "hesap": "102.04",
+      "fis": "F16",
+      "neden": "Para bir bankanızdan ötekine geçer.",
+      "kontrol": "Öteki bankanın ekstresinde de görünür; yalnız bir kez fiş kesin. Hesap kodunu öteki bankanızın koduyla değiştirin."
+    },
+    {
+      "id": "vadeli",
+      "ad": "Vadeli hesaba aktarma",
+      "yon": null,
+      "kelimeler": [
+        "VADELI HESAP",
+        "VADELI MEVDUAT",
+        "VADE BAGLAMA"
+      ],
+      "hesap": "102.02",
+      "fis": "F10",
+      "neden": "Yalnız alt hesap değişir."
+    },
+    {
+      "id": "bloke",
+      "ad": "Bloke işlemi",
+      "yon": null,
+      "kelimeler": [
+        "BLOKE"
+      ],
+      "hesap": "102.03",
+      "fis": "F30",
+      "neden": "Para hâlâ işletmenin; yalnız kullanılamaz."
+    },
+    {
+      "id": "doviz",
+      "ad": "Döviz alım satımı",
+      "yon": null,
+      "kelimeler": [
+        "DOVIZ ALIS",
+        "DOVIZ SATIS",
+        "ARBITRAJ"
+      ],
+      "hesap": "102.10",
+      "fis": "F18",
+      "neden": "Para döviz hesabına ya da döviz hesabından geçer.",
+      "kontrol": "Satışta defter değeriyle fark 646 ya da 656’ya yazılır; BSMV’yi ayırın."
+    },
+    {
+      "id": "sermaye",
+      "ad": "Sermaye ödemesi",
+      "yon": "giris",
+      "kelimeler": [
+        "SERMAYE"
+      ],
+      "hesap": "501",
+      "fis": "F34a",
+      "neden": "Ortağın sermaye taahhüdü ödenir.",
+      "kontrol": "Taahhüt 501’de mi bakın; borç verdiyse 331."
+    },
+    {
+      "id": "fatura",
+      "ad": "Fatura ödemesi (elektrik, su, telefon…)",
+      "yon": "cikis",
+      "kelimeler": [
+        "ELEKTRIK",
+        "DOGALGAZ",
+        "=SU",
+        "TELEFON",
+        "INTERNET",
+        "=TURKCELL",
+        "=VODAFONE",
+        "TELEKOM"
+      ],
+      "hesap": "770",
+      "fis": "F26a",
+      "neden": "Genel yönetim gideridir.",
+      "kontrol": "Fatura daha önce işlendiyse 320’yi kapatın. İşlenmediyse KDV’yi 191’e ayırın."
+    },
+    {
+      "id": "kartla_alis",
+      "ad": "Banka kartıyla alışveriş",
+      "yon": "cikis",
+      "kelimeler": [
+        "=POS",
+        "ALISVERIS",
+        "HARCAMA"
+      ],
+      "hesap": "770",
+      "fis": "F26a",
+      "neden": "Banka kartıyla yapılan harcama.",
+      "kontrol": "Fiş ya da fatura olmadan gider yazılamaz. Belgeyi bulun, KDV’yi 191’e ayırın; mal alımıysa 153."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "Hazırlık",
+      "metin": "Luca’da şirketi ve dönemi seçin. 102 altında banka alt hesabı, 120 ve 320 altında cariler açık olsun. Cari yoksa Muhasebe > Hesap Planı ekranında önce açın."
+    },
+    {
+      "ad": "Banka entegrasyonu varsa",
+      "metin": "Muhasebe > Fiş İşlemleri > Banka Entegrasyon ekranında bankayı seçip Güncel Detay ile hareketleri listeleyin. İşlem Kodu Kural Tanımı’nda EFT gelir için 120, EFT gider için 320 kuralını Sezgisel yöntemle tanımlayın. Satırları işaretleyip Karşı Hesap Kodu Getir, sonra Fiş Kes."
+    },
+    {
+      "ad": "Banka dosyası varsa",
+      "metin": "Muhasebe > Banka İşlemleri > Banka Aktarımı (Excel) ekranında bankanın şablonunu alın, CSV dosyasını yükleyin. Yükleme uyarısında Tamam derseniz önceki yüklenen satırlar silinir. Ekstre Detayları’nı kontrol edin."
+    },
+    {
+      "ad": "Kural tanımlayın",
+      "metin": "Kural Tanımları’nda açıklamada geçen kelimeyi yazın. Tutar artıysa Hesap Kodu, eksiyse Karşılık Hesap Kodu çalışır. Cari için Sezgisel seçin: BÜYÜK = aktif (120), KÜÇÜK = pasif (320). Kaydet, sonra Uygula."
+    },
+    {
+      "ad": "Mükerrer denetimi",
+      "metin": "Muavin (Mükerrer) Denetim ile daha önce işlenen satırları bulun. İki banka arasındaki virman iki ekstrede de görünür; bir kez fiş kesin."
+    },
+    {
+      "ad": "Fiş kesin",
+      "metin": "Fiş Detayları’nda boş hesapları Hesap Kodu Gir ile doldurun, Fiş Kes’e basın."
+    },
+    {
+      "ad": "Son kontrol",
+      "metin": "102 hesabının muavin bakiyesi, ekstrenin son bakiyesiyle aynı olmalı. 336.99 ve 136.99’da kalanları dönem sonuna kadar araştırın."
+    }
+  ],
+  "aktarim": "Aşağıda hazırlanan fişler Luca’da Excel Veri Aktarımı ekranına gider: Şablon indir, satırları şablona yapıştır, Dosya seç, Yükle, fişi kontrol edip Fiş Kes. Banka Aktarımı (Excel) ekranına yüklenmez. Ekranın tam menü yolu ve sütun sırası Luca’da denenmedi; indirdiğiniz şablonun başlıklarıyla karşılaştırın ve önce bir fişle deneyin.",
+  "fisler": [
+    {
+      "no": "F01",
+      "ad": "Gelen havale/EFT (müşteri)",
+      "tip": "mahsup",
+      "neden": "Banka artar, müşteriden alacak kapanır. Cari açık değilse önce 120 altında hesabı açın.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 2500000,
+          "alacak": 0
+        },
+        {
+          "hesap": "120",
+          "ad": "Alıcılar",
+          "borc": 0,
+          "alacak": 2500000
+        }
+      ]
+    },
+    {
+      "no": "F02",
+      "ad": "Teslimden önce avans (müşteri)",
+      "tip": "mahsup",
+      "neden": "Mal ya da hizmet teslim edilmedi; gelir değil borçtur. Teslimde 340 kapanır.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 1000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "340",
+          "ad": "Alınan Sipariş Avansları",
+          "borc": 0,
+          "alacak": 1000000
+        }
+      ]
+    },
+    {
+      "no": "F03",
+      "ad": "Giden havale (satıcı, faturalı)",
+      "tip": "mahsup",
+      "neden": "Satıcıya borç kapanır.",
+      "satirlar": [
+        {
+          "hesap": "320",
+          "ad": "Satıcılar",
+          "borc": 1800000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 1800000
+        }
+      ]
+    },
+    {
+      "no": "F03b",
+      "ad": "Giden havale (faturasız avans)",
+      "tip": "mahsup",
+      "neden": "Fatura gelmeden ödenen sipariş avansıdır. Fatura gelince 159 kapanır.",
+      "satirlar": [
+        {
+          "hesap": "159",
+          "ad": "Verilen Sipariş Avansları",
+          "borc": 1800000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 1800000
+        }
+      ]
+    },
+    {
+      "no": "F04",
+      "ad": "EFT/havale ücreti + BSMV",
+      "tip": "mahsup",
+      "neden": "BSMV gidere dahildir, KDV yoktur (KDVK md. 17/4-e).",
+      "satirlar": [
+        {
+          "hesap": "770",
+          "ad": "Genel Yönetim Giderleri",
+          "borc": 2100,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 2100
+        }
+      ]
+    },
+    {
+      "no": "F05",
+      "ad": "POS satışı (slip günü, KDV %20 örnek)",
+      "tip": "mahsup",
+      "neden": "Para henüz bankada değil; POS alacağı 108'de bekler.",
+      "satirlar": [
+        {
+          "hesap": "108",
+          "ad": "Diğer Hazır Değerler",
+          "borc": 1200000,
+          "alacak": 0
+        },
+        {
+          "hesap": "600",
+          "ad": "Yurt İçi Satışlar",
+          "borc": 0,
+          "alacak": 1000000
+        },
+        {
+          "hesap": "391",
+          "ad": "Hesaplanan KDV",
+          "borc": 0,
+          "alacak": 200000
+        }
+      ]
+    },
+    {
+      "no": "F05b",
+      "ad": "POS satışı, cari tahsilatı (slip günü)",
+      "tip": "mahsup",
+      "neden": "Satış daha önce faturalanmışsa POS çekimi tahsilattır; 120 kapanır.",
+      "satirlar": [
+        {
+          "hesap": "108",
+          "ad": "Diğer Hazır Değerler",
+          "borc": 1200000,
+          "alacak": 0
+        },
+        {
+          "hesap": "120",
+          "ad": "Alıcılar",
+          "borc": 0,
+          "alacak": 1200000
+        }
+      ]
+    },
+    {
+      "no": "F06",
+      "ad": "POS'un hesaba geçmesi (komisyon BSMV dahil)",
+      "tip": "mahsup",
+      "neden": "108'deki POS alacağı kapanır; bankanın kestiği komisyon giderdir.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 1176000,
+          "alacak": 0
+        },
+        {
+          "hesap": "653",
+          "ad": "Komisyon Giderleri",
+          "borc": 24000,
+          "alacak": 0
+        },
+        {
+          "hesap": "108",
+          "ad": "Diğer Hazır Değerler",
+          "borc": 0,
+          "alacak": 1200000
+        }
+      ]
+    },
+    {
+      "no": "F07",
+      "ad": "Kısa vadeli kredi kullanımı",
+      "tip": "mahsup",
+      "neden": "Anapara borçtur; dosya masrafı ve BSMV finansman gideridir.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 9895000,
+          "alacak": 0
+        },
+        {
+          "hesap": "780",
+          "ad": "Finansman Giderleri",
+          "borc": 105000,
+          "alacak": 0
+        },
+        {
+          "hesap": "300",
+          "ad": "Banka Kredileri",
+          "borc": 0,
+          "alacak": 10000000
+        }
+      ]
+    },
+    {
+      "no": "F08",
+      "ad": "Kredi taksiti (anapara 8.000 + faiz 3.000 + BSMV 150)",
+      "tip": "mahsup",
+      "neden": "Anapara borçtan düşer; faiz ve BSMV finansman gideridir.",
+      "satirlar": [
+        {
+          "hesap": "300",
+          "ad": "Banka Kredileri",
+          "borc": 800000,
+          "alacak": 0
+        },
+        {
+          "hesap": "780",
+          "ad": "Finansman Giderleri",
+          "borc": 315000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 1115000
+        }
+      ]
+    },
+    {
+      "no": "F09a",
+      "ad": "Uzun vadeli kredi kullanımı (hayalî 500.000 TL)",
+      "tip": "mahsup",
+      "neden": "Vadesi bir yılı aşan kredi 400'e yazılır.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 50000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "400",
+          "ad": "Banka Kredileri (uzun vadeli)",
+          "borc": 0,
+          "alacak": 50000000
+        }
+      ]
+    },
+    {
+      "no": "F09b",
+      "ad": "Yıl sonu: 12 ay içindeki kısmın kısa vadeye aktarımı (hayalî 100.000 TL)",
+      "tip": "mahsup",
+      "neden": "Yıl sonunda 12 ay içinde ödenecek kısım kısa vadeye aktarılır.",
+      "satirlar": [
+        {
+          "hesap": "400",
+          "ad": "Banka Kredileri (uzun vadeli)",
+          "borc": 10000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "303",
+          "ad": "Uzun Vadeli Kredilerin Anapara Taksit ve Faizleri",
+          "borc": 0,
+          "alacak": 10000000
+        }
+      ]
+    },
+    {
+      "no": "F09c",
+      "ad": "Uzun vadeli kredi taksit ödemesi (anapara 10.000 + faiz 3.000)",
+      "tip": "mahsup",
+      "neden": "Kısa vadeye aktarılan taksit 303'ten kapanır.",
+      "satirlar": [
+        {
+          "hesap": "303",
+          "ad": "Uzun Vadeli Kredilerin Anapara Taksit ve Faizleri",
+          "borc": 1000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "780",
+          "ad": "Finansman Giderleri",
+          "borc": 300000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 1300000
+        }
+      ]
+    },
+    {
+      "no": "F10",
+      "ad": "Vadeli mevduata yatırma (hayalî 500.000 TL)",
+      "tip": "mahsup",
+      "neden": "Yalnız alt hesap değişir; para hâlâ işletmenindir.",
+      "satirlar": [
+        {
+          "hesap": "102.02",
+          "ad": "Bankalar - vadeli [uygulama]",
+          "borc": 50000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102.01",
+          "ad": "Bankalar - vadesiz [uygulama]",
+          "borc": 0,
+          "alacak": 50000000
+        }
+      ]
+    },
+    {
+      "no": "F11",
+      "ad": "Vadeli mevduat faizi (brüt 10.000, stopaj 1.750)",
+      "tip": "mahsup",
+      "neden": "Faiz brüt gelir yazılır; bankanın kestiği stopaj peşin ödenen vergidir.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 825000,
+          "alacak": 0
+        },
+        {
+          "hesap": "193",
+          "ad": "Peşin Ödenen Vergiler ve Fonlar",
+          "borc": 175000,
+          "alacak": 0
+        },
+        {
+          "hesap": "642",
+          "ad": "Faiz Gelirleri",
+          "borc": 0,
+          "alacak": 1000000
+        }
+      ]
+    },
+    {
+      "no": "F12a",
+      "ad": "Müşteri çeki alındı (hayalî 50.000 TL)",
+      "tip": "mahsup",
+      "neden": "Çek alındığında alacak kapanır, banka değişmez.",
+      "satirlar": [
+        {
+          "hesap": "101",
+          "ad": "Alınan Çekler",
+          "borc": 5000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "120",
+          "ad": "Alıcılar",
+          "borc": 0,
+          "alacak": 5000000
+        }
+      ]
+    },
+    {
+      "no": "F12b",
+      "ad": "Çek bankaya tahsile verildi",
+      "tip": "mahsup",
+      "neden": "Çek portföyden tahsile geçer; yalnız alt hesap değişir.",
+      "satirlar": [
+        {
+          "hesap": "101.01",
+          "ad": "Tahsildeki Çekler [uygulama]",
+          "borc": 5000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "101.02",
+          "ad": "Çek portföyü [uygulama]",
+          "borc": 0,
+          "alacak": 5000000
+        }
+      ]
+    },
+    {
+      "no": "F12c",
+      "ad": "Tahsilde çek bankaya geçti",
+      "tip": "mahsup",
+      "neden": "Banka yalnız çek tahsil edilince artar.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 5000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "101.01",
+          "ad": "Tahsildeki Çekler [uygulama]",
+          "borc": 0,
+          "alacak": 5000000
+        }
+      ]
+    },
+    {
+      "no": "F13a",
+      "ad": "Verilen çek düzenlendi (hayalî 40.000 TL)",
+      "tip": "mahsup",
+      "neden": "Çek verildiğinde satıcı borcu kapanır, banka değişmez.",
+      "satirlar": [
+        {
+          "hesap": "320",
+          "ad": "Satıcılar",
+          "borc": 4000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "103",
+          "ad": "Verilen Çekler ve Ödeme Emirleri",
+          "borc": 0,
+          "alacak": 4000000
+        }
+      ]
+    },
+    {
+      "no": "F13b",
+      "ad": "Verilen çek bankadan ödendi",
+      "tip": "mahsup",
+      "neden": "Çek ödenince banka azalır, 103 kapanır.",
+      "satirlar": [
+        {
+          "hesap": "103",
+          "ad": "Verilen Çekler ve Ödeme Emirleri",
+          "borc": 4000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 4000000
+        }
+      ]
+    },
+    {
+      "no": "F14",
+      "ad": "Alacak senedi tahsili (tahsil masrafı 100)",
+      "tip": "mahsup",
+      "neden": "Senet alacağı kapanır; bankanın tahsil masrafı giderdir.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 1490000,
+          "alacak": 0
+        },
+        {
+          "hesap": "770",
+          "ad": "Genel Yönetim Giderleri",
+          "borc": 10000,
+          "alacak": 0
+        },
+        {
+          "hesap": "121",
+          "ad": "Alacak Senetleri",
+          "borc": 0,
+          "alacak": 1500000
+        }
+      ]
+    },
+    {
+      "no": "F15",
+      "ad": "Borç senedi ödemesi",
+      "tip": "mahsup",
+      "neden": "Senet borcu kapanır.",
+      "satirlar": [
+        {
+          "hesap": "321",
+          "ad": "Borç Senetleri",
+          "borc": 1500000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 1500000
+        }
+      ]
+    },
+    {
+      "no": "F16",
+      "ad": "Virman: kendi bankalar arası (TEK fiş)",
+      "tip": "mahsup",
+      "neden": "Hareket iki ekstrede de görünür ama bir kez kaydedilir.",
+      "satirlar": [
+        {
+          "hesap": "102.04",
+          "ad": "Bankalar - ikinci banka [uygulama]",
+          "borc": 3000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102.01",
+          "ad": "Bankalar - vadesiz [uygulama]",
+          "borc": 0,
+          "alacak": 3000000
+        }
+      ]
+    },
+    {
+      "no": "F17a",
+      "ad": "Virman, çıkış günü (yolda)",
+      "tip": "mahsup",
+      "neden": "Para yolda; ikinci bankaya geçene kadar 108'de bekler.",
+      "satirlar": [
+        {
+          "hesap": "108",
+          "ad": "Diğer Hazır Değerler",
+          "borc": 3000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102.01",
+          "ad": "Bankalar - vadesiz [uygulama]",
+          "borc": 0,
+          "alacak": 3000000
+        }
+      ]
+    },
+    {
+      "no": "F17b",
+      "ad": "Virman, giriş günü",
+      "tip": "mahsup",
+      "neden": "Yoldaki para ikinci bankaya geçince 108 kapanır.",
+      "satirlar": [
+        {
+          "hesap": "102.04",
+          "ad": "Bankalar - ikinci banka [uygulama]",
+          "borc": 3000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "108",
+          "ad": "Diğer Hazır Değerler",
+          "borc": 0,
+          "alacak": 3000000
+        }
+      ]
+    },
+    {
+      "no": "F18",
+      "ad": "Döviz alış (1.000 USD, hayalî kur 40; BSMV binde 2 = 80 TL)",
+      "tip": "mahsup",
+      "neden": "Döviz, alış maliyetiyle izlenir; kambiyo BSMV'si giderdir.",
+      "satirlar": [
+        {
+          "hesap": "102.10",
+          "ad": "Bankalar - USD (TL karşılığı) [uygulama]",
+          "borc": 4000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "770",
+          "ad": "Genel Yönetim Giderleri",
+          "borc": 8000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102.01",
+          "ad": "Bankalar - vadesiz [uygulama]",
+          "borc": 0,
+          "alacak": 4008000
+        }
+      ]
+    },
+    {
+      "no": "F19",
+      "ad": "Döviz satış (defter 40.000, satış 42.000 TL)",
+      "tip": "mahsup",
+      "neden": "Defter değeriyle satış tutarı arasındaki fark kambiyo kârı (zararsa 656).",
+      "satirlar": [
+        {
+          "hesap": "102.01",
+          "ad": "Bankalar - vadesiz [uygulama]",
+          "borc": 4200000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102.10",
+          "ad": "Bankalar - USD (TL karşılığı) [uygulama]",
+          "borc": 0,
+          "alacak": 4000000
+        },
+        {
+          "hesap": "646",
+          "ad": "Kambiyo Kârları",
+          "borc": 0,
+          "alacak": 200000
+        }
+      ]
+    },
+    {
+      "no": "F20a",
+      "ad": "Yıl sonu kur artışı (hayalî 1.000 TL)",
+      "tip": "mahsup",
+      "neden": "Yıl sonunda döviz hesabı değerlenir (VUK md. 280).",
+      "satirlar": [
+        {
+          "hesap": "102.10",
+          "ad": "Bankalar - USD (TL karşılığı) [uygulama]",
+          "borc": 100000,
+          "alacak": 0
+        },
+        {
+          "hesap": "646",
+          "ad": "Kambiyo Kârları",
+          "borc": 0,
+          "alacak": 100000
+        }
+      ]
+    },
+    {
+      "no": "F20b",
+      "ad": "Yıl sonu kur azalışı (hayalî 1.000 TL)",
+      "tip": "mahsup",
+      "neden": "Kur düştüyse fark kambiyo zararıdır.",
+      "satirlar": [
+        {
+          "hesap": "656",
+          "ad": "Kambiyo Zararları",
+          "borc": 100000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102.10",
+          "ad": "Bankalar - USD (TL karşılığı) [uygulama]",
+          "borc": 0,
+          "alacak": 100000
+        }
+      ]
+    },
+    {
+      "no": "F20c",
+      "ad": "Döviz kredisi kur farkı (hayalî 2.000 TL)",
+      "tip": "mahsup",
+      "neden": "Kredinin kur farkı finansman gideridir.",
+      "satirlar": [
+        {
+          "hesap": "780",
+          "ad": "Finansman Giderleri",
+          "borc": 200000,
+          "alacak": 0
+        },
+        {
+          "hesap": "300",
+          "ad": "Banka Kredileri",
+          "borc": 0,
+          "alacak": 200000
+        }
+      ]
+    },
+    {
+      "no": "F21",
+      "ad": "Vergi ödemesi (KDV/muhtasar, tahakkuk 360'ta)",
+      "tip": "mahsup",
+      "neden": "Vergi, tahakkukta 360'a yazılmıştır; ödeme borcu kapatır.",
+      "satirlar": [
+        {
+          "hesap": "360",
+          "ad": "Ödenecek Vergi ve Fonlar",
+          "borc": 2450000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 2450000
+        }
+      ]
+    },
+    {
+      "no": "F22",
+      "ad": "Geçici vergi ödemesi (hayalî 10.000 TL)",
+      "tip": "mahsup",
+      "neden": "Yıl sonu vergisinden düşülecek peşin vergidir.",
+      "satirlar": [
+        {
+          "hesap": "193",
+          "ad": "Peşin Ödenen Vergiler ve Fonlar",
+          "borc": 1000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 1000000
+        }
+      ]
+    },
+    {
+      "no": "F23",
+      "ad": "Vergi gecikme zammı (hayalî 500 TL; KKEG)",
+      "tip": "mahsup",
+      "neden": "Gecikme zammı gider yazılır ama kanunen kabul edilmez; beyannamede eklenir.",
+      "satirlar": [
+        {
+          "hesap": "689",
+          "ad": "Diğer Olağandışı Gider ve Zararlar",
+          "borc": 50000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 50000
+        }
+      ]
+    },
+    {
+      "no": "F24",
+      "ad": "SGK primi ödemesi (tahakkuk 361'de)",
+      "tip": "mahsup",
+      "neden": "Prim, bordro tahakkukunda 361'e yazılmıştır.",
+      "satirlar": [
+        {
+          "hesap": "361",
+          "ad": "Ödenecek Sosyal Güvenlik Kesintileri",
+          "borc": 3200000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 3200000
+        }
+      ]
+    },
+    {
+      "no": "F25",
+      "ad": "Maaş ödemesi (hayalî 90.000 TL)",
+      "tip": "mahsup",
+      "neden": "Net ücret, bordro fişinde 335'e yazılmıştır.",
+      "satirlar": [
+        {
+          "hesap": "335",
+          "ad": "Personele Borçlar",
+          "borc": 9000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 9000000
+        }
+      ]
+    },
+    {
+      "no": "F25b",
+      "ad": "Personel avansı (hayalî 20.000 TL)",
+      "tip": "mahsup",
+      "neden": "Ücretten düşülecek avanstır, gider değildir.",
+      "satirlar": [
+        {
+          "hesap": "196",
+          "ad": "Personel Avansları",
+          "borc": 2000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 2000000
+        }
+      ]
+    },
+    {
+      "no": "F26a",
+      "ad": "Şirket kredi kartı harcaması (KDV %20 örnek)",
+      "tip": "mahsup",
+      "neden": "Gider ve KDV harcama günü yazılır; borç bankaya doğar.",
+      "satirlar": [
+        {
+          "hesap": "770",
+          "ad": "Genel Yönetim Giderleri",
+          "borc": 100000,
+          "alacak": 0
+        },
+        {
+          "hesap": "191",
+          "ad": "İndirilecek KDV",
+          "borc": 20000,
+          "alacak": 0
+        },
+        {
+          "hesap": "309",
+          "ad": "Diğer Mali Borçlar",
+          "borc": 0,
+          "alacak": 120000
+        }
+      ]
+    },
+    {
+      "no": "F26b",
+      "ad": "Kredi kartı ekstre ödemesi",
+      "tip": "mahsup",
+      "neden": "Yalnız kart borcu kapanır; tekrar gider yazılmaz.",
+      "satirlar": [
+        {
+          "hesap": "309",
+          "ad": "Diğer Mali Borçlar",
+          "borc": 120000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 120000
+        }
+      ]
+    },
+    {
+      "no": "F27a",
+      "ad": "İşyeri kirası tahakkuku (mal sahibi gerçek kişi, stopaj %20)",
+      "tip": "mahsup",
+      "neden": "Brüt kira giderdir; stopaj devlete, net tutar mal sahibine borçtur.",
+      "satirlar": [
+        {
+          "hesap": "770",
+          "ad": "Genel Yönetim Giderleri",
+          "borc": 3000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "360",
+          "ad": "Ödenecek Vergi ve Fonlar",
+          "borc": 0,
+          "alacak": 600000
+        },
+        {
+          "hesap": "336",
+          "ad": "Diğer Çeşitli Borçlar",
+          "borc": 0,
+          "alacak": 2400000
+        }
+      ]
+    },
+    {
+      "no": "F27b",
+      "ad": "Kira ödemesi (net)",
+      "tip": "mahsup",
+      "neden": "Tahakkukta 336'ya yazılan net kira kapanır.",
+      "satirlar": [
+        {
+          "hesap": "336",
+          "ad": "Diğer Çeşitli Borçlar",
+          "borc": 2400000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 2400000
+        }
+      ]
+    },
+    {
+      "no": "F28a",
+      "ad": "Nakit teminat verildi (hayalî 10.000 TL)",
+      "tip": "mahsup",
+      "neden": "Geri alınacak paradır, gider değildir. Süre bir yıldan uzunsa 226.",
+      "satirlar": [
+        {
+          "hesap": "126",
+          "ad": "Verilen Depozito ve Teminatlar",
+          "borc": 1000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 1000000
+        }
+      ]
+    },
+    {
+      "no": "F28b",
+      "ad": "Nakit teminat iadesi",
+      "tip": "mahsup",
+      "neden": "Verilen teminat geri gelir.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 1000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "126",
+          "ad": "Verilen Depozito ve Teminatlar",
+          "borc": 0,
+          "alacak": 1000000
+        }
+      ]
+    },
+    {
+      "no": "F29",
+      "ad": "Teminat mektubu komisyonu (hayalî 500 TL)",
+      "tip": "mahsup",
+      "neden": "Bankanın hizmet bedelidir. Krediyle ilgiliyse 780.",
+      "satirlar": [
+        {
+          "hesap": "770",
+          "ad": "Genel Yönetim Giderleri",
+          "borc": 50000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 50000
+        }
+      ]
+    },
+    {
+      "no": "F30",
+      "ad": "Bloke edilen para (hayalî 20.000 TL)",
+      "tip": "mahsup",
+      "neden": "Para hâlâ işletmenindir; yalnız kullanılamayan alt hesaba geçer.",
+      "satirlar": [
+        {
+          "hesap": "102.03",
+          "ad": "Bankalar - bloke [uygulama]",
+          "borc": 2000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102.01",
+          "ad": "Bankalar - vadesiz [uygulama]",
+          "borc": 0,
+          "alacak": 2000000
+        }
+      ]
+    },
+    {
+      "no": "F31a",
+      "ad": "Satıcıdan iade gelişi (hayalî 5.000 TL)",
+      "tip": "mahsup",
+      "neden": "Satıcının geri ödediği tutar, ödemenin tersidir.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 500000,
+          "alacak": 0
+        },
+        {
+          "hesap": "320",
+          "ad": "Satıcılar",
+          "borc": 0,
+          "alacak": 500000
+        }
+      ]
+    },
+    {
+      "no": "F31b",
+      "ad": "Müşteriye iade ödemesi (hayalî 3.000 TL)",
+      "tip": "mahsup",
+      "neden": "Müşteriye geri ödenen tutar, tahsilatın tersidir.",
+      "satirlar": [
+        {
+          "hesap": "120",
+          "ad": "Alıcılar",
+          "borc": 300000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 300000
+        }
+      ]
+    },
+    {
+      "no": "F31c",
+      "ad": "İade edilen banka ücreti (hayalî 50 TL)",
+      "tip": "mahsup",
+      "neden": "Daha önce gider yazılan ücret geri gelir.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 5000,
+          "alacak": 0
+        },
+        {
+          "hesap": "770",
+          "ad": "Genel Yönetim Giderleri",
+          "borc": 0,
+          "alacak": 5000
+        }
+      ]
+    },
+    {
+      "no": "F32",
+      "ad": "Kasadan bankaya yatırma (hayalî 5.000 TL)",
+      "tip": "tediye",
+      "neden": "Kasadan çıkış, bankaya giriş.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 500000,
+          "alacak": 0
+        },
+        {
+          "hesap": "100",
+          "ad": "Kasa",
+          "borc": 0,
+          "alacak": 500000
+        }
+      ]
+    },
+    {
+      "no": "F33",
+      "ad": "Bankadan kasaya çekme (hayalî 5.000 TL)",
+      "tip": "tahsil",
+      "neden": "Bankadan çıkış, kasaya giriş.",
+      "satirlar": [
+        {
+          "hesap": "100",
+          "ad": "Kasa",
+          "borc": 500000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 500000
+        }
+      ]
+    },
+    {
+      "no": "F34a",
+      "ad": "Ortak şirkete para koydu (hayalî 10.000 TL)",
+      "tip": "mahsup",
+      "neden": "Şirketin ortağa borcudur. Sermaye taahhüdü ödemesiyse 501.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 1000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "331",
+          "ad": "Ortaklara Borçlar",
+          "borc": 0,
+          "alacak": 1000000
+        }
+      ]
+    },
+    {
+      "no": "F34b",
+      "ad": "Ortak şirketten para çekti (hayalî 10.000 TL)",
+      "tip": "mahsup",
+      "neden": "Şirketin ortaktan alacağıdır; adat faizi hesaplanması gerekir.",
+      "satirlar": [
+        {
+          "hesap": "131",
+          "ad": "Ortaklardan Alacaklar",
+          "borc": 1000000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 1000000
+        }
+      ]
+    },
+    {
+      "no": "F35a",
+      "ad": "Belirsiz gelen para (hayalî 7.500 TL)",
+      "tip": "mahsup",
+      "neden": "Sahibi bulunana kadar bekler; bulununca cariye aktarılır.",
+      "satirlar": [
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 750000,
+          "alacak": 0
+        },
+        {
+          "hesap": "336.99",
+          "ad": "Diğer Çeşitli Borçlar - belirsiz [uygulama]",
+          "borc": 0,
+          "alacak": 750000
+        }
+      ]
+    },
+    {
+      "no": "F35b",
+      "ad": "Belirsiz giden para (hayalî 7.500 TL)",
+      "tip": "mahsup",
+      "neden": "Neye ödendiği bulunana kadar bekler.",
+      "satirlar": [
+        {
+          "hesap": "136.99",
+          "ad": "Diğer Çeşitli Alacaklar - belirsiz [uygulama]",
+          "borc": 750000,
+          "alacak": 0
+        },
+        {
+          "hesap": "102",
+          "ad": "Bankalar",
+          "borc": 0,
+          "alacak": 750000
+        }
+      ]
+    }
+  ],
+  "ornekEkstre": "tarih;açıklama;giriş;çıkış;bakiye\n01.03.2026;DEVİR BAKİYESİ;;;50000,00\n02.03.2026;ÖRNEK TİCARET EFT GELEN;12000,00;;62000,00\n03.03.2026;KIRTASIYE ALIS POS;;850,50;61149,50\n04.03.2026;KREDI KARTI EKSTRE ODEMESI;;4320,75;56828,75\n05.03.2026;TEDARIKCI A EFT GIDEN;;5000,00;51828,75\n06.03.2026;ORNEK URETIM HAVALE TAHSILAT;25000,00;;76828,75\n09.03.2026;KOMISYON MASRAFI;;45,00;76783,75\n10.03.2026;BSMV KESINTISI;;2,25;76781,50\n11.03.2026;NAKIT YATIRMA;3000,00;;79781,50\n12.03.2026;MAAS ODEMESI TOPLU;;18750,00;61031,50\n13.03.2026;ELEKTRIK FATURASI;;1240,30;59791,20\n16.03.2026;BILINMEYEN GELEN HAVALE;1500,00;;61291,20\n17.03.2026;ORNEK TICARET EFT GELEN;8400,00;;69691,20\n18.03.2026;FAIZ GELIRI;215,40;;69906,60\n19.03.2026;VADELI CEK ODEMESI;;7600,00;62306,60\n20.03.2026;ATM NAKIT CEKIM;;2000,00;60306,60\n23.03.2026;TEDARIKCI B EFT GIDEN;;1200,00;59106,60",
+  "altHesapNot": "Luca ana hesaba kayıt kabul etmez. Hesap planınızda alt hesabı olan kodlar için alt hesabı yazın (ör. 770.01); bu cihazda saklanır."
+}

@@ -1,12 +1,16 @@
 // Şirket evrak motoru: sirket.json verisinden evrak listesi, dilekçe ve karar örnekleri üretir.
 // Hem uygulamada (<script src="sirket.js">) hem Node'da (scripts/sirket/evrak.mjs) kullanılır. İlk taslak: OmniRoute gemini-3.8-flash.
 (() => {
+// Boş kalması doğal olan alanlar: yerine nokta konmaz
+const BOS_OLABILIR = new Set(['donemBaslik', 'ibraOyNotu']);
+
 // Şablon içerisindeki {{anahtar}} alanlarını değerler ile doldurur
 function doldur(metin, degerler, eksik) {
   if (!metin || typeof metin !== 'string') return '';
   return metin.replace(/\{\{\s*([^}]+)\s*\}\}/g, (_, k) => {
     const anahtar = k.trim();
     const val = degerler ? degerler[anahtar] : undefined;
+    if (val === '' && BOS_OLABILIR.has(anahtar)) return '';
     if (val === undefined || val === null || val === '') {
       if (eksik && typeof eksik.add === 'function') eksik.add(anahtar);
       return '..........';
@@ -18,23 +22,76 @@ function doldur(metin, degerler, eksik) {
 // Seçilen tür ve işlemlere göre zorunlu / gerekli alan listesini döndürür
 function gerekliAlanlar(D, tur, islemIds = []) {
   const seciliIds = new Set(Array.isArray(islemIds) ? islemIds : []);
-  const sonuc = ['mudurluk', 'unvan', 'basvuran', 'sifat', 'tckn', 'telefon'];
+  const turBilgi = (D?.turler || []).find(t => t.id === tur) || {};
+  const secili = (D?.islemler || []).filter(i => seciliIds.has(i.id) && i.turler?.includes(tur));
+  const sonuc = [...(turBilgi.temelAlanlar || ['mudurluk', 'unvan', 'basvuran', 'sifat', 'tckn', 'telefon'])];
 
-  if (!seciliIds.has('kurulus')) {
-    sonuc.push('mersis', 'sicilNo', 'kararTarihi', 'kararNo');
-  }
+  // Kuruluşta sicil numarası henüz yoktur; karar bilgisi yalnız karar alınan işlemlerde sorulur
+  if (!secili.some(i => i.yeniKayit || i.id === 'kurulus')) sonuc.push('mersis', 'sicilNo');
+  if (secili.some(i => i.karar?.[tur] || i.yonMetni)) sonuc.push('kararTarihi', 'kararNo');
 
   let gkVar = false;
   for (const id of seciliIds) {
     const islem = (D?.islemler || []).find(i => i.id === id);
     if (islem && islem.turler && islem.turler.includes(tur) && Array.isArray(islem.alanlar)) {
-      sonuc.push(...islem.alanlar);
+      sonuc.push(...islem.alanlar, ...(islem.turAlanlar?.[tur] || []));
     }
     if (islem && islem.karar?.[tur] === 'gk') gkVar = true;
   }
   if (gkVar) sonuc.push('toplantiBaskani', 'gkTarihi', 'ortaklar', 'sermaye');
 
   return [...new Set(sonuc)];
+}
+
+// Alanın türe göre etiketi ve örneği (ör. şahıs işletmesinde "İşletme sahibi")
+function alanBilgi(D, id, tur) {
+  const a = D?.alanlar?.[id] || {};
+  return { ...a, etiket: a.turEtiket?.[tur] || a.etiket || id, ornek: a.turOrnek?.[tur] || a.ornek || '' };
+}
+
+// Seçili işlemlerin 2026 vb. harç tablosuna göre yaklaşık maliyeti. Tutarlar kuruş; işlem başına ayrı hesaplanır.
+function maliyet(D, tur, islemler, v, bugun = new Date()) {
+  const h = D?.sabitler?.harclar;
+  const o = D?.sabitler?.odaUcretleri;
+  if (!h || !o) return null;
+  const tarife = tur === 'sahis' ? h.gercek : h.sirket;
+  const AD = { tescil: 'Tescil harcı', temsilci: 'Temsilci tescil harcı (1 kişi)', degisiklik: 'Değişiklik tescil harcı', silme: 'Kayıt silme harcı' };
+  const satirlar = [];
+  const notlar = [];
+  let hizmet = 0;
+  let sahisIlan = false;
+  const esZamanli = islemler.some(i => i.id === 'sermaye') && islemler.some(i => i.id === 'azaltim');
+  for (const i of islemler) {
+    const l = Array.isArray(i.maliyet) ? i.maliyet : (i.maliyet?.[tur] || []);
+    for (const m of l) {
+      if (m && m.not) { notlar.push(m.not); continue; }
+      const [kalem, ozelAd] = String(m).split('|');
+      if (tarife[kalem]) satirlar.push({ islem: i.ad, ad: ozelAd || AD[kalem], tutar: tarife[kalem], tur: 'harc' });
+      else if (kalem === 'istisna') satirlar.push({ islem: i.ad, ad: 'Ticaret sicili harcı: istisna', tutar: 0, tur: 'harc', dayanak: h.istisna });
+      else if (kalem === 'hizmet') hizmet = Math.max(hizmet, o.hizmet);
+      else if (kalem === 'hizmetYapi') hizmet = Math.max(hizmet, o.hizmetYapi);
+      else if (kalem === 'sahisIlan') sahisIlan = true;
+      else if (kalem.startsWith('rekabet')) {
+        const oran = D.sabitler.rekabetPayiOrani;
+        const matrah = esZamanli ? NaN : sayiParseTr(kalem.endsWith('artis') ? v.artis : v.sermaye);
+        satirlar.push({ islem: i.ad, ad: `Rekabet Kurumu payı (${oran.metin})`, tutar: isNaN(matrah) ? null : Math.round(matrah * 100 * oran.oran), tur: 'pay', dayanak: oran.dayanak });
+      }
+    }
+  }
+  if (islemler.length > 1) notlar.push('Birden çok işlemde harç her işlem için ayrı yazıldı; tek kararla yapılan değişikliklerde müdürlük daha az harç alabilir.');
+  const iso = `${bugun.getFullYear()}-${String(bugun.getMonth() + 1).padStart(2, '0')}-${String(bugun.getDate()).padStart(2, '0')}`;
+  const gecerli = iso >= h.baslangic && iso <= h.bitis;
+  return {
+    satirlar, notlar, gecerli, yil: h.bitis.slice(0, 4), dayanak: h.dayanak, sonrakiYil: h.sonrakiYil,
+    toplam: satirlar.reduce((t, s) => t + (s.tutar || 0), 0),
+    tasdikname: tarife.tasdikname,
+    oda: { ad: o.oda, not: o.not, hizmet, ilanKelime: o.ilanKelime, sahisIlan: sahisIlan ? o.sahisKurulusIlani : 0 }
+  };
+}
+
+// Kuruşu "1.234,50 TL" biçiminde yazar
+function tl(kurus) {
+  return (kurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
 }
 
 // Türkçe sayı formatını ("1.250.000,50") sayıya çevirir
@@ -107,6 +164,10 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     .filter(i => i && i.turler && i.turler.includes(tur));
   const duzel = secimiDuzelt(D, tur, istenen.map(i => i.id));
   const uyari = duzel.uyari;
+  for (const x of Array.isArray(islemler) ? islemler : []) {
+    const id = typeof x === 'string' ? x : x?.id;
+    if (!istenen.some(i => i.id === id)) uyari.push(`"${id}" işlemi bu işletme türünde yok, dikkate alınmadı.`);
+  }
   const seciliIslemler = duzel.ids.map(id => istenen.find(i => i.id === id));
   const seciliIds = new Set(seciliIslemler.map(i => i.id));
   const kombinasyonlar = birlikteler(D, [...seciliIds]);
@@ -118,6 +179,12 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     v[k] = typeof val === 'string' ? val.trim() : val;
   }
 
+  // Boş bırakılan alanlarda varsayılan değer
+  for (const id of gerekliAlanlar(D, tur, [...seciliIds])) {
+    const vs = D?.alanlar?.[id]?.varsayilan;
+    if (vs && !v[id]) v[id] = vs;
+  }
+
   // Hesaplanan alanlar
   v.tarih = tarih || v.tarih || bugunTr();
   v.turAd = (turBilgi.ad || '').toLowerCase();
@@ -127,6 +194,16 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
   v.faaliyetSon = (seciliIds.has('faaliyet') && v.yeniFaaliyet) ? v.yeniFaaliyet : (v.faaliyet || '');
   v.naceSon = (seciliIds.has('faaliyet') && v.yeniNace) ? v.yeniNace : (v.nace || '');
   v.gkTarihiSon = v.gkTarihi || v.kararTarihi || '';
+  // İşlemin tescilden sonraki değerleri (ör. { adresSon: 'yeniAdres' })
+  for (const i of seciliIslemler) {
+    for (const [hedef, kaynak] of Object.entries(i.son || {})) if (v[kaynak]) v[hedef] = v[kaynak];
+  }
+  if (tur === 'sahis') v.sifat = v.sahisSifat || 'İşletme sahibi';
+  v.sermayeSatiri = v.sermayeSon ? `${v.sermayeSon} TL` : 'tahsis edilmemiştir';
+  v.mirascilarSatir = (v.mirascilar || '').split('\n').map(s => s.trim()).filter(Boolean).join('; ');
+  v.yeniTurAd = tur === 'ltd' ? 'anonim şirket' : 'limited şirket';
+  // Tasfiye halinde genel kurulu tasfiye memuru çağırır (TTK md. 535/2)
+  const tasfiyeKarari = seciliIslemler.some(i => i.cagri === 'tasfiye');
 
   const eskiS = sayiParseTr(v.sermaye);
   const yeniS = sayiParseTr(v.yeniSermaye);
@@ -183,7 +260,8 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
   const belgeMap = new Map();
   const belgeEkle = (bId, adi) => {
     if (!belgeMap.has(bId)) {
-      belgeMap.set(bId, { id: bId, ...(D?.belgeler?.[bId] || {}), islemler: [] });
+      const b = D?.belgeler?.[bId] || {};
+      belgeMap.set(bId, { id: bId, ...b, ad: b.turAd?.[tur] || b.ad, islemler: [] });
     }
     belgeMap.get(bId).islemler.push(adi);
   };
@@ -195,6 +273,16 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     for (const bId of (c.cikar || [])) belgeMap.delete(bId);
   }
   if (olaganVar && !denetimli) belgeMap.delete('denetim_raporu');
+  // Kuruluş, pay devri, sermaye artırımı ve tür değişikliğinde harç alınmaz, yalnız ilan ücreti ödenir
+  const tescilli = seciliIslemler.filter(i => !i.tescilYok?.includes(tur));
+  const istisna = (i) => (Array.isArray(i.maliyet) ? i.maliyet : i.maliyet?.[tur] || []).includes('istisna');
+  if (belgeMap.has('harc') && tescilli.every(istisna)) {
+    Object.assign(belgeMap.get('harc'), { ad: 'İlan (TTSG) ücretinin ödenmesi', dayanak: 'TSY md. 31; 492 s. Harçlar Kanunu md. 123/3', neden: 'İşlem harçtan müstesnadır; ilan ve oda hizmet ücreti ödenir.' });
+  }
+  if (belgeMap.has('yon_karar')) {
+    const gkGerek = seciliIslemler.some(i => i.karar?.[tur] === 'gk');
+    belgeMap.get('yon_karar').ad = `${tur === 'as' ? 'Yönetim kurulu kararı' : 'Müdürler kurulu kararı (tek müdür varsa müdür kararı)'}${gkGerek ? ' — genel kurulun toplantıya çağrılması ve gündem dahil' : ''}, noter onaylı`;
+  }
   const belgeler = Array.from(belgeMap.values())
     .map((b, i) => ({ b, i }))
     .sort((x, y) => ((x.b.sira ?? 90) - (y.b.sira ?? 90)) || (x.i - y.i))
@@ -283,19 +371,26 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
 
   // Dilekçe kararlar özeti
   const gruplar = [];
-  if (gkRaw.length && turBilgi?.gk) gruplar.push(`${turBilgi.gk} kararı`);
-  if (yonRaw.length && turBilgi?.yon) gruplar.push(`${turBilgi.yon} kararı`);
+  const kt = v.kararTarihi || '..........';
+  const gt = v.gkTarihiSon || '..........';
+  const yonAd = tasfiyeKarari ? 'tasfiye memuru' : turBilgi?.yon;
+  if (gkRaw.length && turBilgi?.gk) gruplar.push({ t: gt, ad: `${turBilgi.gk} kararı` });
+  if (yonRaw.length && yonAd) gruplar.push({ t: kt, ad: `${yonAd} kararı` });
   if (gruplar.length) {
-    const kt = v.kararTarihi || '..........';
     if (!v.kararTarihi) eksikSet.add('kararTarihi');
-    v.kararlar = `${kt} tarihli ${gruplar.join(' ve ')}`;
+    // Tarihler aynıysa bir kez yazılır
+    v.kararlar = gruplar.length === 2 && gruplar[0].t === gruplar[1].t
+      ? `${gt} tarihli ${gruplar[0].ad} ve ${gruplar[1].ad}`
+      : gruplar.map(g => `${g.t} tarihli ${g.ad}`).join(' ve ');
+    v.kararCumlesi = `şirketimizin ${v.kararlar} ile aşağıdaki hususlar karara bağlanmıştır:`;
   } else {
     v.kararlar = 'başvurusu';
+    v.kararCumlesi = 'şirketimizle ilgili tescil edilecek hususlar aşağıdadır:';
   }
 
   // İşlem listesi ve ekler
-  v.islemListesi = seciliIslemler.map((islem, idx) => {
-    const raw = metinAl(islem.kararMetni);
+  v.islemListesi = tescilli.map((islem, idx) => {
+    const raw = metinAl(islem.kararMetni) || metinAl(islem.talepMetni);
     if (raw) {
       const dolu = doldur(raw, v, eksikSet).trim().replace(/,\s*$/, '');
       return `${idx + 1}. ${islem.ad}: ${dolu}`;
@@ -328,9 +423,11 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
       musteriItems.push(`[ ] ${b.ad}${b.kosul ? ` — ${b.kosul}` : ''}`);
     }
   }
+  const istege = new Set(turBilgi.istege || []);
   for (const aId of reqAlanlar) {
+    if (istege.has(aId) || D?.alanlar?.[aId]?.varsayilan) continue;
     if (v[aId] === undefined || v[aId] === null || v[aId] === '') {
-      musteriItems.push(`[ ] Bilgi: ${D?.alanlar?.[aId]?.etiket || aId}`);
+      musteriItems.push(`[ ] Bilgi: ${alanBilgi(D, aId, tur).etiket}`);
     }
   }
   v.musteriListesi = musteriItems.length ? musteriItems.join('\n') : '- yok';
@@ -355,9 +452,12 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     sablonlar.push({ id: sId, ad: ozelAd || s.ad, metin });
   };
 
-  if (seciliIds.has('kurulus')) sablonEkle('dilekce_kurulus', {}, 'Kuruluş tescil dilekçesi');
-  else sablonEkle('dilekce', {}, 'Tescil dilekçesi — ' + seciliIslemler.map(i => i.ad).join(' + '));
-  if (yonRaw.length) sablonEkle('yon_karar', { maddeler: yonMetin });
+  const ozelDilekce = seciliIslemler.find(i => i.dilekceSablon)?.dilekceSablon;
+  if (!belgeMap.has('dilekce')) { /* sicile başvuru yok (ör. AŞ pay devri) */ }
+  else if (seciliIds.has('kurulus')) sablonEkle('dilekce_kurulus', {}, 'Kuruluş tescil dilekçesi');
+  else if (ozelDilekce) sablonEkle(ozelDilekce);
+  else sablonEkle(turBilgi.dilekce || 'dilekce', {}, 'Tescil dilekçesi — ' + tescilli.map(i => i.ad).join(' + '));
+  if (yonRaw.length) sablonEkle(tasfiyeKarari ? 'tasfiye_karar' : 'yon_karar', { maddeler: yonMetin });
   if (gkRaw.length) sablonEkle('gk_karar', { maddeler: gkMetin });
   if (gkRaw.length && belgeSet.has('hazirun')) sablonEkle('hazirun');
   if (olaganVar && belgeSet.has('faaliyet_raporu')) sablonEkle('faaliyet_raporu');
@@ -372,9 +472,11 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     } else {
       const gorev = tur === 'ltd' ? 'şirket müdürlüğü' : 'yönetim kurulu üyeliği';
       kisiler = [];
-      if (seciliIds.has('mudur') || !seciliIds.has('mudur_ekle')) {
+      const gecici = seciliIds.has('gecici_uye');
+      if (seciliIds.has('mudur') || gecici || !seciliIds.has('mudur_ekle')) {
         kisiler.push(v.yeniMudur
-          ? { kisi: v.yeniMudur, kisiTckn: v.yeniMudurTckn, kisiAdres: v.yeniMudurAdres, gorev }
+          ? { kisi: v.yeniMudur, kisiTckn: v.yeniMudurTckn, kisiAdres: v.yeniMudurAdres, gorev,
+            ...(gecici ? { gorevSure: 'ilk genel kurula kadar geçici olarak' } : {}) }
           : {});
       }
       if (seciliIds.has('mudur_ekle')) {
@@ -398,7 +500,13 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     } else {
       kisiler = [];
       if (seciliIds.has('pay')) kisiler.push({ kisi: v.devralan, kisiTckn: v.devralanTckn });
-      if (seciliIds.has('mudur')) kisiler.push({ kisi: v.yeniMudur, kisiTckn: v.yeniMudurTckn });
+      if (seciliIds.has('miras')) {
+        for (const s of (v.mirascilar || '').split('\n').map(x => x.trim()).filter(Boolean)) {
+          const p = s.split(/\s*[-–]\s*/);
+          kisiler.push({ kisi: p[0], kisiTckn: p[1] });
+        }
+      }
+      if (seciliIds.has('mudur') || seciliIds.has('gecici_uye')) kisiler.push({ kisi: v.yeniMudur, kisiTckn: v.yeniMudurTckn });
       if (seciliIds.has('mudur_ekle')) kisiler.push({ kisi: v.ekMudur, kisiTckn: v.ekMudurTckn });
       if (!kisiler.length) kisiler = [{}];
     }
@@ -406,6 +514,16 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     for (const p of kisiler) {
       sablonEkle('sgk_beyan', p, p.kisi && sBase ? `${sBase.ad} – ${p.kisi}` : sBase?.ad);
     }
+  }
+
+  // Belgeye bağlı diğer örnek metinler: yeni belge eklemek için motoru değiştirmek gerekmez
+  const islenen = new Set(['dilekce', 'yon_karar', 'gk_karar', 'hazirun', 'faaliyet_raporu', 'tadil', 'taahhutname',
+    'devir_sozlesmesi', 'gorev_kabul', 'sgk_beyan', 'tasfiye_karar']);
+  for (const b of belgeler) {
+    if (!b.sablon || islenen.has(b.sablon)) continue;
+    if (b.sablonKosul && !norm(v[b.sablonKosul.alan]).includes(b.sablonKosul.icerir)) continue;
+    islenen.add(b.sablon);
+    sablonEkle(b.sablon);
   }
 
   sablonEkle('istek_listesi');
@@ -436,7 +554,8 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     'tadilMaddeleri', 'islemAdlari', 'musteriListesi', 'hazirlaListesi',
     'disListesi', 'maddeler', 'kisi', 'kisiTckn', 'kisiAdres', 'gorev',
     'toplantiTuru', 'TOPLANTI_TURU', 'donemBaslik', 'ibraOyNotu', 'ibraEdilenlerSon', 'donem',
-    'gundemListesi', 'tutanakMaddeleri', 'sonGundemNo', 'hazirunSatirlari', 'temsilEdilen'
+    'gundemListesi', 'tutanakMaddeleri', 'sonGundemNo', 'hazirunSatirlari', 'temsilEdilen',
+    'kararCumlesi', 'sermayeSatiri', 'mirascilarSatir', 'yeniTurAd', ...(turBilgi.istege || [])
   ]);
   if (eksikSet.has('gkTarihiSon')) eksikSet.add('gkTarihi');
   eksikSet.delete('gkTarihiSon');
@@ -444,9 +563,9 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
   if (gkRaw.length && !ortakSatirlar.length) eksikSet.add('ortaklar');
   const eksik = Array.from(eksikSet).filter(k => k === 'artis' || !hesaplananAlanlar.has(k));
 
-  return { islemler: seciliIslemler, belgeler, sablonlar, notlar, eksik, uyari, kombinasyonlar };
+  return { islemler: seciliIslemler, belgeler, sablonlar, notlar, eksik, uyari, kombinasyonlar, maliyet: maliyet(D, tur, seciliIslemler, v) };
 }
 
 // Global nesneye bağla (Browser & Node.js uyumlu)
-globalThis.SirketEvrak = { gerekliAlanlar, olustur, doldur, uyumsuzlar, secimiDuzelt, birlikteler };
+globalThis.SirketEvrak = { gerekliAlanlar, alanBilgi, maliyet, tl, olustur, doldur, uyumsuzlar, secimiDuzelt, birlikteler };
 })();

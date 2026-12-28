@@ -1,6 +1,6 @@
 {
-  "surum": "2026-12-18",
-  "aciklama": "Limited ve anonim şirket ticaret sicili işlemleri: işlem → müdürlüğe verilecek evrak → hazırlanacak dilekçe/karar örnekleri. Dayanak: 6102 sayılı TTK ve Ticaret Sicili Yönetmeliği (TSY, RG 27.01.2013). Müdürlükler uygulamada ek belge isteyebilir: başvurudan önce ilgili ticaret sicili müdürlüğünün güncel listesini kontrol edin.",
+  "surum": "2026-12-28",
+  "aciklama": "Limited şirket, anonim şirket ve şahıs işletmesi ticaret sicili işlemleri: işlem → müdürlüğe verilecek evrak → hazırlanacak dilekçe, karar ve rapor örnekleri → yaklaşık harç. Dayanak: 6102 sayılı TTK ve Ticaret Sicili Yönetmeliği. Örnekler taslaktır; müdürlüğün güncel listesiyle karşılaştırın.",
   "sabitler": {
     "_not": "Tutarlar ve oranlar yıla göre değişebilir; geçerlilik tarihiyle tutulur.",
     "asgariSermaye": [
@@ -21,6 +21,37 @@
       "oran": 0.0004,
       "metin": "on binde 4",
       "dayanak": "4054 sayılı Kanun md. 39/1-c (kuruluşta sermayenin, artırımda artırılan tutarın on binde dördü)"
+    },
+    "harclar": {
+      "baslangic": "2026-01-01",
+      "bitis": "2026-12-31",
+      "dayanak": "492 sayılı Harçlar Kanunu (1) sayılı tarife, C) Ticaret sicili harçları",
+      "sirket": {
+        "tescil": 3535450,
+        "temsilci": 859880,
+        "degisiklik": 859880,
+        "silme": 270750,
+        "tasdikname": 89580
+      },
+      "gercek": {
+        "tescil": 546610,
+        "temsilci": 270750,
+        "degisiklik": 270750,
+        "silme": 105300,
+        "tasdikname": 89580
+      },
+      "istisna": "492 sayılı Kanun md. 123/3 (kuruluş, pay devri, sermaye artırımı, birleşme, bölünme ve tür değişikliği)",
+      "sonrakiYil": "2027 tutarları yıl sonunda yayımlanan Harçlar Kanunu Genel Tebliği ile belirlenir. 2026 yılı yeniden değerleme oranı %27,83 olarak ilan edildi (VUK Genel Tebliği 599, RG 24.11.2026); harçlarda buna yakın bir artış beklenir, kesin tutar için tebliğe bakın."
+    },
+    "odaUcretleri": {
+      "baslangic": "2026-01-01",
+      "bitis": "2026-12-31",
+      "oda": "Ankara Ticaret Odası",
+      "not": "Oda ücretleridir, kanuni harç değildir; her oda kendi meclisinde belirler. Kendi odanızdan öğrenin.",
+      "hizmet": 78000,
+      "hizmetYapi": 325000,
+      "ilanKelime": 553,
+      "sahisKurulusIlani": 70800
     }
   },
   "turler": [
@@ -39,6 +70,26 @@
       "gk": "genel kurul",
       "yon": "yönetim kurulu",
       "yonetici": "yönetim kurulu üyesi"
+    },
+    {
+      "id": "sahis",
+      "ad": "Şahıs işletmesi",
+      "ek": "",
+      "gk": "",
+      "yon": "",
+      "yonetici": "işletme sahibi",
+      "dilekce": "dilekce_sahis",
+      "temelAlanlar": [
+        "mudurluk",
+        "unvan",
+        "basvuran",
+        "sahisSifat",
+        "tckn",
+        "telefon"
+      ],
+      "istege": [
+        "sermaye"
+      ]
     }
   ],
   "kaynaklar": {
@@ -137,7 +188,10 @@
       "kaynak": "musteri",
       "dayanak": "Uygulama (TSY md. 23/5: kimliğin ispatı)",
       "neden": "Başvuranların ve tescil edilecek kişilerin kimliği doğrulanır.",
-      "sira": 80
+      "sira": 80,
+      "turAd": {
+        "sahis": "Kimlik fotokopisi (işletme sahibi ve varsa temsilci)"
+      }
     },
     "ikametgah": {
       "ad": "Yerleşim yeri (ikametgâh) belgesi — e-Devlet'ten barkodlu",
@@ -218,14 +272,22 @@
       "kaynak": "musteri",
       "dayanak": "Uygulama; VUK md. 153, 160 (vergi dairesine bildirim ve yoklama)",
       "neden": "Vergi dairesi yeni adresi yoklama ile tespit eder; müdürlükler de çoğu zaman ister.",
-      "sira": 72
+      "sira": 72,
+      "turAd": {
+        "sahis": "İş yerine ait kira sözleşmesi ya da tapu fotokopisi"
+      }
     },
     "istifa": {
       "ad": "Ayrılan müdürün / YK üyesinin istifa dilekçesi",
       "kaynak": "musteri",
       "dayanak": "Uygulama",
       "kosul": "Ayrılış istifa ile ise",
-      "sira": 59
+      "sira": 59,
+      "sablon": "istifa",
+      "sablonKosul": {
+        "alan": "ayrilisNedeni",
+        "icerir": "istifa"
+      }
     },
     "devir_sozlesmesi": {
       "ad": "Noter onaylı esas sermaye payı devir sözleşmesi (onaylı örneği müdürlüğe verilir)",
@@ -248,25 +310,29 @@
       "dayanak": "TSY md. 94/1-c (Ltd), 73/1-d (AŞ)",
       "kosul": "İç kaynaklardan ya da sermaye taahhüdü yoluyla artırımda (md. 94/2 - 73/2'deki beyan ve bilanço verilirse aranmaz)",
       "neden": "Mevcut sermayenin tamamının ödendiği ve iç kaynakların gerçekten var olduğu bağımsız meslek mensubunca tespit edilir.",
-      "sira": 61
+      "sira": 61,
+      "sablon": "smmm_rapor"
     },
     "yk_beyan": {
       "ad": "Yönetim kurulunun sermaye artırımı beyanı (artırım türüne göre)",
       "kaynak": "hazirla",
       "dayanak": "TSY md. 73/1-ç; TTK md. 457",
-      "sira": 62
+      "sira": 62,
+      "sablon": "yk_beyan"
     },
     "azaltim_raporu": {
       "ad": "Sermaye azaltımının sebebini, amacını ve şeklini gösteren müdür / YK raporu (genel kurulca onaylı)",
       "kaynak": "hazirla",
       "dayanak": "TSY md. 96/1-b (Ltd), 79/1-c (AŞ)",
-      "sira": 63
+      "sira": 63,
+      "sablon": "azaltim_raporu"
     },
     "azaltim_smmm": {
       "ad": "Azaltıma rağmen alacakları karşılayacak aktif bulunduğuna dair SMMM/YMM raporu",
       "kaynak": "smmm",
       "dayanak": "TSY md. 96/1-c, 79/1-ç",
-      "sira": 64
+      "sira": 64,
+      "sablon": "smmm_azaltim"
     },
     "alacakli_ilan": {
       "ad": "Alacaklılara yedişer gün arayla üç kez çağrı yapıldığını gösteren sicil gazeteleri",
@@ -290,7 +356,8 @@
       "ad": "Denetçinin görevi kabul ve bağımsızlık (TTK md. 400) beyanı",
       "kaynak": "musteri",
       "dayanak": "TSY md. 108/4",
-      "sira": 87
+      "sira": 87,
+      "sablon": "denetci_beyan"
     },
     "tasfiye_kabul": {
       "ad": "Tasfiye memurunun görev kabul belgesi",
@@ -345,6 +412,232 @@
       "dayanak": "TTK md. 397",
       "sira": 77,
       "neden": "Yalnız bağımsız denetime tabi şirketlerde."
+    },
+    "tasfiye_karar": {
+      "ad": "Tasfiye memurunun genel kurulu toplantıya çağrı kararı (gündem dahil)",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 535/2 (Ltd için md. 643 ile)",
+      "sira": 20,
+      "neden": "Tasfiye halinde genel kurulu yönetim kurulu ya da müdür değil, tasfiye memuru toplantıya çağırır.",
+      "sablon": "tasfiye_karar"
+    },
+    "temsil_belgesi": {
+      "ad": "Genel kurulda temsil belgesi (vekâletname)",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 425, 617/3",
+      "sira": 42,
+      "neden": "Ortak toplantıya kendisi gelmiyorsa onu temsil edecek kişiye yazılı yetki verir.",
+      "sablon": "temsil_belgesi",
+      "kosul": "Bir ortak toplantıya temsilci gönderiyorsa."
+    },
+    "tek_bildirim": {
+      "ad": "Tek ortak durumunun şirkete yazılı bildirimi",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 574/2 (Ltd), 338/2 (AŞ)",
+      "sira": 48,
+      "neden": "Yedi günlük tescil süresi bu bildirimin alınmasıyla başlar; tarihini ispatlar.",
+      "sablon": "tek_bildirim"
+    },
+    "miras_belgesi": {
+      "ad": "Mirasçılık belgesi (veraset ilamı)",
+      "kaynak": "musteri",
+      "dayanak": "TSY md. 103/1-b; 51/2",
+      "sira": 53,
+      "neden": "Payın ya da işletmenin kime geçtiğini gösterir; sulh hukuk mahkemesi veya noter verir."
+    },
+    "miras_muvafakat": {
+      "ad": "Mirasçıların muvafakatnamesi",
+      "kaynak": "noter",
+      "dayanak": "TSY md. 51/2; müdürlük uygulaması",
+      "sira": 55,
+      "neden": "İşletmeyi ya da payı mirasçılardan yalnız biri devralıyorsa diğerlerinin onayı gerekir.",
+      "sablon": "muvafakatname",
+      "kosul": "Mirasçılardan yalnız biri devralıyorsa; küçük mirasçı varsa kayyım kararı da istenebilir."
+    },
+    "tasfiye_raporu": {
+      "ad": "Tasfiye memuru raporu (malvarlığının dağıtımına başlanmadığına dair)",
+      "kaynak": "hazirla",
+      "dayanak": "TSY md. 88/2-b; TTK md. 548/1",
+      "sira": 46,
+      "neden": "Dağıtıma başlanmışsa tasfiyeden dönülemez; müdürlük bunu raporla denetler.",
+      "sablon": "tasfiye_raporu"
+    },
+    "mahkeme_karari": {
+      "ad": "Ek tasfiyeye ilişkin mahkeme kararı (kesinleşme şerhli)",
+      "kaynak": "musteri",
+      "dayanak": "TTK md. 547; TSY md. 89",
+      "sira": 12,
+      "neden": "Silinen şirketi yalnız mahkeme kararı yeniden sicile döndürür."
+    },
+    "acente_belge": {
+      "ad": "Acentelik yetki belgesinin noter onaylı örneği",
+      "kaynak": "noter",
+      "dayanak": "TSY md. 48/1",
+      "sira": 30,
+      "neden": "Sicile işlenecek yetki, süre ve müvekkil unvanı bu belgeden alınır."
+    },
+    "acente_fesih": {
+      "ad": "Fesihname ya da azilnamenin noter onaylı örneği",
+      "kaynak": "noter",
+      "dayanak": "TSY md. 29/3, 48",
+      "sira": 30,
+      "neden": "Tescilli yetkinin sona erdiğini gösterir; kayıt buna göre silinir."
+    },
+    "temsilci_belge": {
+      "ad": "Ticari temsilcinin atanmasına ve yetkisine ilişkin belgenin noter onaylı örneği",
+      "kaynak": "noter",
+      "dayanak": "TSY md. 47/1-a",
+      "sira": 30,
+      "neden": "Atama şirkette genel kurul ya da yönetim kurulu kararıyla, şahıs işletmesinde işletme sahibinin belgesiyle yapılır.",
+      "sablon": "temsilci_belgesi"
+    },
+    "ic_yonerge": {
+      "ad": "İç yönerge (kararla birlikte noter onaylı)",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 367, 371/7 (Ltd için md. 629/3)",
+      "sira": 35,
+      "neden": "Sınırlı yetkili kişilerin yetki konusu ve sınırı kararda değil iç yönergede yazılır; iç yönergede kişi adı yer almaz.",
+      "sablon": "ic_yonerge"
+    },
+    "tur_plani": {
+      "ad": "Tür değiştirme planı",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 185; TSY md. 130/1-a",
+      "sira": 32,
+      "sablon": "tur_plani"
+    },
+    "tur_raporu": {
+      "ad": "Tür değiştirme raporu",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 186; TSY md. 130/1-c",
+      "sira": 33,
+      "neden": "KOBİ niteliğindeki şirkette tüm ortaklar onaylarsa raporun yerine vazgeçme beyanı verilir.",
+      "sablon": "tur_raporu",
+      "kosul": "Vazgeçme beyanı verilmiyorsa."
+    },
+    "tur_vazgecme": {
+      "ad": "Rapordan vazgeçme beyanı (tüm ortaklar)",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 186/3; TSY md. 130/2",
+      "sira": 34,
+      "neden": "Yalnız küçük ve orta ölçekli şirketler yararlanır; KOBİ olduğu SMMM raporunda ya da KOBİ beyannamesinde gösterilir.",
+      "sablon": "tur_vazgecme",
+      "kosul": "Yalnız KOBİ ise, rapor yerine."
+    },
+    "tur_inceleme": {
+      "ad": "İnceleme hakkının kullandırıldığına dair beyan",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 188",
+      "sira": 36,
+      "neden": "Belgeler genel kuruldan 30 gün önce ortakların incelemesine açılmalıdır.",
+      "sablon": "tur_inceleme"
+    },
+    "tur_bilanco": {
+      "ad": "Onaylı son bilanço (gerekiyorsa ara bilanço)",
+      "kaynak": "smmm",
+      "dayanak": "TSY md. 130/1-ç; TTK md. 184",
+      "sira": 60,
+      "neden": "Bilanço günü ile plan tarihi arasında altı aydan fazla varsa ya da malvarlığı önemli ölçüde değiştiyse ara bilanço çıkarılır."
+    },
+    "tur_smmm": {
+      "ad": "SMMM / YMM raporu (sermayenin ödendiği, karşılıksız kalmadığı, özvarlık tespiti)",
+      "kaynak": "smmm",
+      "dayanak": "TSY md. 130/1-e",
+      "sira": 61,
+      "neden": "Tür değiştirecek şirketin sermayesinin gerçekten var olduğunu gösterir.",
+      "sablon": "smmm_rapor"
+    },
+    "mal_listesi": {
+      "ad": "Sicile kayıtlı mal ve haklar beyanı (tapu, gemi, marka vb.)",
+      "kaynak": "hazirla",
+      "dayanak": "TSY md. 130/1-f",
+      "sira": 62,
+      "neden": "Kayıtların yeni tür adına güncellenmesi için ilgili sicillere bildirilir.",
+      "sablon": "mal_listesi"
+    },
+    "tur_kurulus": {
+      "ad": "Yeni türün kuruluş belgeleri (yeni sözleşme, imza beyannamesi, görev kabul vb.)",
+      "kaynak": "mudurluk",
+      "dayanak": "TSY md. 130/1-d; TTK md. 184",
+      "sira": 16,
+      "neden": "Sermaye şirketlerinde ortakların sözleşmeyi imzalaması ve asgari ortak sayısına ilişkin hükümler uygulanmaz (TTK md. 184)."
+    },
+    "vergi_levha": {
+      "ad": "Vergi levhası (ya da işe başlama yoklama fişi)",
+      "kaynak": "musteri",
+      "dayanak": "Oda / müdürlük uygulaması",
+      "sira": 74,
+      "neden": "Adres, faaliyet ve işe başlama tarihi vergi kaydıyla karşılaştırılır."
+    },
+    "vergi_yoklama": {
+      "ad": "Vergi dairesi yoklama tutanağı",
+      "kaynak": "musteri",
+      "dayanak": "Oda / müdürlük uygulaması",
+      "sira": 74,
+      "neden": "Yeni adreste fiilen faaliyet bulunduğunu gösterir."
+    },
+    "vergi_terk": {
+      "ad": "Vergi dairesinden işi bırakma (terk) yazısı",
+      "kaynak": "musteri",
+      "dayanak": "Oda / müdürlük uygulaması; VUK md. 160, 168",
+      "sira": 74,
+      "neden": "Terk tarihi buradan alınır; 15 günlük başvuru süresi bu tarihe göre denetlenir."
+    },
+    "taahhutname_sahis": {
+      "ad": "Taahhütname (işletme sahibinin kimlik ve yerleşim bilgileriyle)",
+      "kaynak": "hazirla",
+      "dayanak": "TSY md. 24, 49/1-a, 50/3",
+      "sira": 50,
+      "neden": "Aynı bilgiler dilekçede verilirse ayrıca taahhütname aranmaz (TSY md. 24/2).",
+      "sablon": "taahhutname_sahis"
+    },
+    "mal_beyani": {
+      "ad": "Mal beyanı (aktif, pasif ve alacaklı listesi)",
+      "kaynak": "hazirla",
+      "dayanak": "İİK md. 44; TSY md. 51/4",
+      "sira": 52,
+      "neden": "Ticareti terk eden tacir bütün aktif ve pasifini, alacaklılarının ad ve adresleriyle bildirir. Beyandan itibaren iki ay haczi kabil mallarını devredemez.",
+      "sablon": "mal_beyani"
+    },
+    "isletme_devir": {
+      "ad": "Ticari işletme devir sözleşmesi",
+      "kaynak": "noter",
+      "dayanak": "TTK md. 11/3; TSY md. 133",
+      "sira": 30,
+      "neden": "Devir, sözleşmenin tamamının tesciliyle hüküm ifade eder; şarta bağlı devir ve devir vaadi tescil edilmez.",
+      "sablon": "isletme_devir"
+    },
+    "ruchan": {
+      "ad": "Rüçhan (yeni pay alma) hakkı kullanım bildirimi",
+      "kaynak": "hazirla",
+      "dayanak": "TTK md. 461/3 (AŞ), 591/3 (Ltd)",
+      "sira": 63,
+      "neden": "Ortaklara en az 15 gün süre verilir. AŞ'de bu karar artırımdan önce tescil edilir (TSY md. 74/1).",
+      "sablon": "ruchan",
+      "kosul": "Artırım taahhüt yoluyla yapılıyor ve ortakların tamamı taahhüdü toplantıda vermiyorsa."
+    },
+    "mudur_beyan": {
+      "ad": "Müdürler kurulu beyanı (yalnız iç kaynaklardan artırımda, SMMM raporu yerine)",
+      "kaynak": "hazirla",
+      "dayanak": "TSY md. 94/2",
+      "sira": 62,
+      "neden": "Onaylı bilançoyla birlikte verilirse SMMM/YMM raporu aranmaz.",
+      "sablon": "yk_beyan",
+      "kosul": "Artırım yalnız iç kaynaklardan yapılıyorsa."
+    },
+    "sicil_kayit": {
+      "ad": "Merkezin sicil kaydını gösteren belge (sicil tasdiknamesi)",
+      "kaynak": "mudurluk",
+      "dayanak": "TSY md. 120",
+      "sira": 70,
+      "kosul": "Merkez başka bir müdürlükte kayıtlıysa."
+    },
+    "miras_belgesi_terk": {
+      "ad": "Mirasçılık belgesi (veraset ilamı)",
+      "kaynak": "musteri",
+      "dayanak": "TSY md. 51/2",
+      "sira": 79,
+      "kosul": "Terk nedeni işletme sahibinin ölümüyse."
     }
   },
   "alanlar": {
@@ -354,8 +647,12 @@
       "varsayilan": "ÇANAKKALE TİCARET SİCİLİ MÜDÜRLÜĞÜ"
     },
     "unvan": {
-      "etiket": "Şirketin ticaret unvanı",
-      "ornek": "ÖRNEK GIDA SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      "etiket": "Ticaret unvanı",
+      "ornek": "ÖRNEK GIDA SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "turOrnek": {
+        "sahis": "ALİ YILMAZ ÖRNEK MARKET",
+        "as": "ÖRNEK GIDA SANAYİ VE TİCARET ANONİM ŞİRKETİ"
+      }
     },
     "mersis": {
       "etiket": "MERSİS numarası",
@@ -366,12 +663,18 @@
       "ornek": "12345"
     },
     "adres": {
-      "etiket": "Şirket merkez adresi (mevcut)",
+      "etiket": "Merkez adresi (mevcut)",
       "ornek": "Kemalpaşa Mah. Örnek Sok. No:1 Merkez / Çanakkale"
     },
     "sermaye": {
       "etiket": "Sermaye (mevcut / kuruluş), TL",
-      "ornek": "50.000"
+      "ornek": "50.000",
+      "turEtiket": {
+        "sahis": "Tahsis edilen sermaye, TL (zorunlu değil)"
+      },
+      "turOrnek": {
+        "as": "250.000"
+      }
     },
     "nace": {
       "etiket": "Ana faaliyet NACE kodu",
@@ -388,19 +691,31 @@
     "ortaklar": {
       "etiket": "Ortaklar (her satıra: Ad Soyad – T.C. No – pay tutarı TL)",
       "ornek": "Ali Yılmaz – 11111111111 – 30.000\nAyşe Kaya – 22222222222 – 20.000",
-      "cok": true
+      "cok": true,
+      "turOrnek": {
+        "as": "Ali Yılmaz – 11111111111 – 150.000\nAyşe Kaya – 22222222222 – 100.000"
+      }
     },
     "basvuran": {
       "etiket": "Başvuran / imzalayan ad soyad",
-      "ornek": "Ali Yılmaz"
+      "ornek": "Ali Yılmaz",
+      "turEtiket": {
+        "sahis": "İşletme sahibi / başvuran ad soyad"
+      }
     },
     "sifat": {
       "etiket": "İmzalayanın sıfatı",
-      "ornek": "Şirket Müdürü"
+      "ornek": "Şirket Müdürü",
+      "turOrnek": {
+        "as": "Yönetim Kurulu Başkanı"
+      }
     },
     "tckn": {
       "etiket": "İmzalayanın T.C. kimlik no",
-      "ornek": "11111111111"
+      "ornek": "11111111111",
+      "turEtiket": {
+        "sahis": "Başvuranın T.C. kimlik no"
+      }
     },
     "telefon": {
       "etiket": "Telefon",
@@ -468,7 +783,10 @@
     },
     "yeniSermaye": {
       "etiket": "Yeni sermaye, TL",
-      "ornek": "100.000"
+      "ornek": "100.000",
+      "turOrnek": {
+        "as": "500.000"
+      }
     },
     "artisKaynagi": {
       "etiket": "Artırımın karşılanma şekli",
@@ -476,7 +794,11 @@
     },
     "yeniUnvan": {
       "etiket": "Yeni ticaret unvanı",
-      "ornek": "YENİ ÖRNEK GIDA SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      "ornek": "YENİ ÖRNEK GIDA SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "turOrnek": {
+        "sahis": "ALİ YILMAZ YENİ ÖRNEK MARKET",
+        "as": "YENİ ÖRNEK GIDA SANAYİ VE TİCARET ANONİM ŞİRKETİ"
+      }
     },
     "yeniFaaliyet": {
       "etiket": "Yeni ana faaliyet",
@@ -555,6 +877,231 @@
       "etiket": "Bağımsız denetime tabi mi? (evet/hayır)",
       "ornek": "hayır",
       "varsayilan": "hayır"
+    },
+    "sahisSifat": {
+      "etiket": "Başvuranın sıfatı",
+      "ornek": "İşletme sahibi",
+      "varsayilan": "İşletme sahibi"
+    },
+    "yerlesim": {
+      "etiket": "İşletme sahibinin yerleşim yeri",
+      "ornek": "Kemalpaşa Mah. No:1 Merkez / Çanakkale"
+    },
+    "ykBaskani": {
+      "etiket": "Yönetim kurulu başkanı",
+      "ornek": "Ali Yılmaz"
+    },
+    "ykVekili": {
+      "etiket": "Yönetim kurulu başkan vekili",
+      "ornek": "Ayşe Kaya"
+    },
+    "temsilKisi": {
+      "etiket": "Temsile yetkili kişi (ad soyad, T.C. no)",
+      "ornek": "Ali Yılmaz (11111111111)"
+    },
+    "tekOrtak": {
+      "etiket": "Tek ortak / tek pay sahibi (ad soyad ya da unvan, T.C. / MERSİS no)",
+      "ornek": "Ali Yılmaz (11111111111)"
+    },
+    "tekOrtakAdres": {
+      "etiket": "Tek ortağın yerleşim yeri / merkezi",
+      "ornek": "Kemalpaşa Mah. No:1 Merkez / Çanakkale"
+    },
+    "tekOrtakUyruk": {
+      "etiket": "Tek ortağın vatandaşlığı",
+      "ornek": "T.C."
+    },
+    "tekOrtakDiger": {
+      "etiket": "Aynı kişinin tek ortağı olduğu diğer şirketler (müdürlük ve MERSİS no; yoksa \"yoktur\")",
+      "ornek": "yoktur",
+      "varsayilan": "yoktur"
+    },
+    "tekTarih": {
+      "etiket": "Ortak sayısının değiştiği işlem tarihi",
+      "ornek": "10.01.2027"
+    },
+    "muris": {
+      "etiket": "Vefat eden kişi (ad soyad, T.C. no)",
+      "ornek": "Ayşe Kaya (22222222222)"
+    },
+    "mirascilar": {
+      "etiket": "Mirasçılar (her satıra: Ad Soyad – T.C. No – pay tutarı TL)",
+      "ornek": "Mehmet Kaya – 66666666666 – 10.000\nElif Kaya – 77777777777 – 10.000",
+      "cok": true,
+      "turEtiket": {
+        "sahis": "Diğer mirasçılar (her satıra: Ad Soyad – T.C. No)"
+      },
+      "turOrnek": {
+        "sahis": "Mehmet Yılmaz – 66666666666\nElif Yılmaz – 77777777777"
+      }
+    },
+    "mirasPay": {
+      "etiket": "Miras kalan pay tutarı, TL",
+      "ornek": "20.000"
+    },
+    "mirasBelgesi": {
+      "etiket": "Mirasçılık belgesi (veren makam, tarih, sayı)",
+      "ornek": "Çanakkale 1. Noterliği, 05.01.2027, 00123"
+    },
+    "kapananSube": {
+      "etiket": "Kapatılan şubenin unvanı ve sicil no",
+      "ornek": "ÖRNEK GIDA LİMİTED ŞİRKETİ BİGA ŞUBESİ (54321)"
+    },
+    "kapananSubeAdres": {
+      "etiket": "Kapatılan şubenin adresi",
+      "ornek": "İstiklal Mah. No:10 Biga / Çanakkale"
+    },
+    "subeKapanisTarihi": {
+      "etiket": "Şube faaliyetinin sona erdiği tarih",
+      "ornek": "31.12.2026"
+    },
+    "donusNedeni": {
+      "etiket": "Tasfiyeden dönüş nedeni",
+      "ornek": "şirketin yeniden faaliyete geçecek olması"
+    },
+    "mahkeme": {
+      "etiket": "Mahkeme kararı (mahkeme, tarih, esas / karar no)",
+      "ornek": "Çanakkale Asliye Ticaret Mahkemesi, 10.12.2026, E. 2026/100 K. 2026/200"
+    },
+    "ekTasfiyeAdres": {
+      "etiket": "Ek tasfiye işlemlerinin yürütüleceği adres",
+      "ornek": "Kemalpaşa Mah. No:1 Merkez / Çanakkale"
+    },
+    "muvekkil": {
+      "etiket": "Yetki veren şirket (müvekkil) unvanı",
+      "ornek": "ÖRNEK SİGORTA ANONİM ŞİRKETİ"
+    },
+    "acenteBelge": {
+      "etiket": "Acentelik yetki belgesi (noter, tarih, yevmiye no)",
+      "ornek": "Çanakkale 1. Noterliği, 05.01.2027, 00456"
+    },
+    "acenteYetki": {
+      "etiket": "Acentenin yetkileri",
+      "ornek": "sigorta sözleşmesi yapma ve prim tahsil etme"
+    },
+    "acenteSure": {
+      "etiket": "Acentelik süresi",
+      "ornek": "süresiz",
+      "varsayilan": "süresiz"
+    },
+    "acenteFesih": {
+      "etiket": "Fesihname / azilname (noter, tarih, yevmiye no)",
+      "ornek": "Çanakkale 1. Noterliği, 20.12.2026, 07890"
+    },
+    "temsilci": {
+      "etiket": "Ticari temsilci (ad soyad, T.C. no)",
+      "ornek": "Can Ak (44444444444)"
+    },
+    "temsilciAdres": {
+      "etiket": "Ticari temsilcinin yerleşim yeri",
+      "ornek": "Esenler Mah. No:3 Merkez / Çanakkale"
+    },
+    "temsilciYetki": {
+      "etiket": "Temsil yetkisinin kapsamı ve süresi",
+      "ornek": "işletmenin tüm işlerinde münferit imza ile, süresiz"
+    },
+    "yonergeNo": {
+      "etiket": "İç yönerge tarihi ve numarası",
+      "ornek": "15.01.2027 tarihli 1 no.lu"
+    },
+    "yonergeYetki": {
+      "etiket": "İç yönergedeki yetki grupları (her satıra: grup – konu ve sınır)",
+      "ornek": "A Grubu – banka işlemleri, 500.000 TL\nB Grubu – resmî kurum başvuruları, sınırsız",
+      "cok": true
+    },
+    "senetTuru": {
+      "etiket": "Senet türü (hamiline / nama)",
+      "ornek": "hamiline"
+    },
+    "payAdedi": {
+      "etiket": "Senede bağlanacak pay adedi ve itibari değeri",
+      "ornek": "2.500 adet, her biri 100 TL"
+    },
+    "yeniTurUnvan": {
+      "etiket": "Yeni türdeki ticaret unvanı",
+      "ornek": "ÖRNEK GIDA SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+      "turOrnek": {
+        "as": "ÖRNEK GIDA SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      }
+    },
+    "bilancoTarihi": {
+      "etiket": "Esas alınan bilanço tarihi",
+      "ornek": "30.11.2026"
+    },
+    "planTarihi": {
+      "etiket": "Tür değiştirme planı tarihi",
+      "ornek": "10.12.2026"
+    },
+    "kayitliMallar": {
+      "etiket": "Tapu, gemi, marka vb. sicillere kayıtlı mallar (yoksa \"yoktur\")",
+      "ornek": "yoktur",
+      "varsayilan": "yoktur"
+    },
+    "ozvarlik": {
+      "etiket": "Tespit edilen özvarlık tutarı, TL",
+      "ornek": "75.000",
+      "turOrnek": {
+        "as": "310.000"
+      }
+    },
+    "smmm": {
+      "etiket": "Raporu düzenleyen SMMM / YMM (ad soyad, oda sicil no)",
+      "ornek": "Serap Er (0000)"
+    },
+    "raporTarihi": {
+      "etiket": "Rapor tarihi",
+      "ornek": "20.01.2027"
+    },
+    "azaltimNedeni": {
+      "etiket": "Sermaye azaltımının sebebi ve amacı",
+      "ornek": "bilançodaki geçmiş yıl zararlarının kapatılması"
+    },
+    "odenmisSermaye": {
+      "etiket": "Mevcut sermayenin ödenen kısmı, TL",
+      "ornek": "50.000",
+      "turOrnek": {
+        "as": "250.000"
+      }
+    },
+    "terkTarihi": {
+      "etiket": "Faaliyetin sona erdiği tarih",
+      "ornek": "31.12.2026"
+    },
+    "terkNedeni": {
+      "etiket": "Terk nedeni",
+      "ornek": "işin bırakılması"
+    },
+    "alacaklilar": {
+      "etiket": "Alacaklılar (her satıra: ad / unvan – adres – tutar; yoksa \"yoktur\")",
+      "ornek": "yoktur",
+      "cok": true,
+      "varsayilan": "yoktur"
+    },
+    "aktifler": {
+      "etiket": "Mal ve alacaklar (her satıra bir kalem ve değeri)",
+      "ornek": "Kasa ve banka: 15.000 TL\nDemirbaş: 40.000 TL",
+      "cok": true
+    },
+    "devralanIsletme": {
+      "etiket": "İşletmeyi devralan (ad soyad / unvan, T.C. / MERSİS no)",
+      "ornek": "Mehmet Demir (33333333333)"
+    },
+    "devralanAdres": {
+      "etiket": "Devralanın tebligat adresi",
+      "ornek": "Esenler Mah. No:3 Merkez / Çanakkale"
+    },
+    "isletmeBedeli": {
+      "etiket": "İşletmenin devir bedeli, TL",
+      "ornek": "300.000"
+    },
+    "odemeSekli": {
+      "etiket": "Ödeme şartları",
+      "ornek": "tamamı devir tarihinde banka havalesiyle"
+    },
+    "haricUnsurlar": {
+      "etiket": "Devir dışında bırakılan unsurlar (yoksa \"yoktur\")",
+      "ornek": "yoktur",
+      "varsayilan": "yoktur"
     }
   },
   "islemler": [
@@ -638,7 +1185,452 @@
           "AŞ'de yalnız yönetim kurulu üyesi olan ortaklar 4/b sigortalısı sayılır (5510 md. 4/1-b-3).",
           "Esas sermayesi belli tutarı aşan AŞ'lerin sözleşmeli avukat bulundurma yükümlülüğü vardır (1136 s. Avukatlık K. md. 35); güncel sınırı kontrol edin."
         ]
+      },
+      "grup": "kur",
+      "maliyet": [
+        "istisna",
+        "rekabet:sermaye"
+      ]
+    },
+    {
+      "id": "tasfiye",
+      "ad": "Tasfiyeye giriş (fesih)",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Şirketin sona ermesi ve tasfiye memurunun tescili.",
+      "sure": {
+        "ltd": "Karardan sonra gecikmeksizin; ardından alacaklılara 3 ilan.",
+        "as": "Karardan sonra gecikmeksizin; ardından alacaklılara 3 ilan."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 636-643; TSY md. 86, 104",
+        "as": "TTK md. 529-548; TSY md. 86"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "kararMetni": "Şirketin feshedilerek tasfiyeye girmesine; tasfiye memuru olarak {{tasfiyeMemuru}} seçilmesine, şirketin bundan sonra \"Tasfiye Halinde {{unvan}}\" unvanını kullanmasına ve tasfiye memurunun şirketi bu unvan altında münferit imzasıyla temsil ve ilzamına,",
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "imza_beyannamesi",
+          "tasfiye_kabul",
+          "kimlik",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "gk_karar",
+          "yon_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "imza_beyannamesi",
+          "tasfiye_kabul",
+          "kimlik",
+          "izin",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "unvan",
+        "tasfiyeMemuru"
+      ],
+      "notlar": {
+        "ltd": [
+          "Fesih kararı için temsil edilen oyların en az üçte ikisi ile oy hakkı bulunan esas sermayenin salt çoğunluğunun birlikte sağlanması gerekir (TTK md. 621/1).",
+          "Tasfiye başlangıç bilançosu çıkarılır, vergi dairesine tasfiyeye giriş bildirilir; kurumlar vergisinde tasfiye dönemi başlar (KVK md. 17).",
+          "Alacaklılara sicil gazetesinde yedişer gün arayla üç ilan yapılır (TTK md. 541).",
+          "Karar değişirse, dağıtıma başlanmadan \"Tasfiyeden dönüş\" yapılabilir (TTK md. 548)."
+        ],
+        "as": [
+          "Tasfiye başlangıç bilançosu çıkarılır; alacaklılara üç ilan yapılır (TTK md. 541).",
+          "Karar değişirse, dağıtıma başlanmadan \"Tasfiyeden dönüş\" yapılabilir (TTK md. 548)."
+        ]
+      },
+      "gundem": "Şirketin feshi, tasfiyeye girmesi ve tasfiye memuru seçimi",
+      "grup": "kur",
+      "maliyet": [
+        "degisiklik",
+        "temsilci"
+      ]
+    },
+    {
+      "id": "tasfiyeden_donus",
+      "ad": "Tasfiyeden dönüş",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Tasfiye halindeki şirketin genel kurul kararıyla yeniden faaliyete geçmesi.",
+      "sure": {
+        "ltd": "Karardan sonra gecikmeksizin. Kararı tasfiye memuru tescil ettirir (TTK md. 548/1).",
+        "as": "Karardan sonra gecikmeksizin. Kararı tasfiye memuru tescil ettirir (TTK md. 548/1)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 548, 643; TSY md. 88, 104",
+        "as": "TTK md. 548; TSY md. 88"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "cagri": "tasfiye",
+      "gundem": "Tasfiyeden dönülmesi, tasfiye memurunun görevinin sona ermesi ve yönetici seçimi",
+      "kararMetni": {
+        "ltd": "{{donusNedeni}} nedeniyle tasfiyeden dönülmesine ve şirketin faaliyetine devam etmesine (TTK md. 548); şirket unvanından \"Tasfiye Halinde\" ibaresinin çıkarılmasına; tasfiye memuru {{tasfiyeMemuru}} için verilen temsil yetkisinin kaldırılmasına; şirket müdürlüğüne {{gorevSure}} olarak {{yeniMudur}} (T.C. Kimlik No: {{yeniMudurTckn}}, yerleşim yeri: {{yeniMudurAdres}}) seçilmesine ve şirketi {{temsilSekli}} temsil ve ilzama yetkili kılınmasına,",
+        "as": "{{donusNedeni}} nedeniyle tasfiyeden dönülmesine ve şirketin faaliyetine devam etmesine (TTK md. 548); şirket unvanından \"Tasfiye Halinde\" ibaresinin çıkarılmasına; tasfiye memuru {{tasfiyeMemuru}} için verilen temsil yetkisinin kaldırılmasına ve yönetim kurulu üyeliğine {{gorevSure}} olarak {{yeniMudur}} (T.C. Kimlik No: {{yeniMudurTckn}}, yerleşim yeri: {{yeniMudurAdres}}) seçilmesine,"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "tasfiye_karar",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "tasfiye_raporu",
+          "gorev_kabul",
+          "imza_beyannamesi",
+          "kimlik",
+          "oda_kayit",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "tasfiye_karar",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "tasfiye_raporu",
+          "gorev_kabul",
+          "imza_beyannamesi",
+          "kimlik",
+          "izin",
+          "oda_kayit",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "tasfiyeMemuru",
+        "donusNedeni",
+        "yeniMudur",
+        "yeniMudurTckn",
+        "yeniMudurAdres",
+        "gorevSure"
+      ],
+      "notlar": {
+        "ltd": [
+          "Karar için sermayenin en az %60'ının oyu gerekir; sözleşme bu oranı artırabilir (TTK md. 548/1).",
+          "Malvarlığının ortaklara dağıtımına başlanmışsa tasfiyeden dönülemez.",
+          "En az bir ortağın şirketi yönetim hakkı ve temsil yetkisi bulunmalıdır (TTK md. 623/1).",
+          "Vergi dairesine tasfiyeden vazgeçildiğini bildirin; tasfiye dönemi beyannamelerini kontrol edin."
+        ],
+        "as": [
+          "Karar için sermayenin en az %60'ının oyu gerekir; esas sözleşme bu oranı artırabilir (TTK md. 548/1).",
+          "Malvarlığının pay sahiplerine dağıtımına başlanmışsa tasfiyeden dönülemez.",
+          "Yeni yönetim kurulu, görev dağılımı ve temsil yetkisi için ayrıca karar alır (TTK md. 366, 370); bu karar da tescil edilir.",
+          "Genel kurulda Bakanlık temsilcisi gerekip gerekmediğini müdürlükten teyit edin."
+        ]
+      },
+      "grup": "kur",
+      "maliyet": [
+        "degisiklik",
+        "temsilci",
+        "degisiklik|Tasfiye memurunun yetkisinin kaldırılması"
+      ],
+      "turAlanlar": {
+        "ltd": [
+          "temsilSekli"
+        ],
+        "as": []
       }
+    },
+    {
+      "id": "kapanis",
+      "ad": "Tasfiye sonu (sicilden terkin)",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Tasfiyenin tamamlanması ve şirket kaydının silinmesi.",
+      "sure": {
+        "ltd": "Alacaklılara yapılan üçüncü çağrıdan itibaren en az 3 ay geçmedikçe kalan varlık dağıtılamaz (TTK md. 543/2); dağıtım bitip son bilanço onaylanınca başvurulur (TSY md. 86).",
+        "as": "Alacaklılara yapılan üçüncü çağrıdan itibaren en az 3 ay geçmedikçe kalan varlık dağıtılamaz (TTK md. 543/2); dağıtım bitip son bilanço onaylanınca başvurulur (TSY md. 86)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 541-545; TSY md. 86/2",
+        "as": "TTK md. 541-545; TSY md. 86/2"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "kararMetni": "Tasfiye memurunca hazırlanan {{kapanisTarihi}} tarihli tasfiye sonu bilançosunun onaylanmasına, tasfiyenin tamamlandığının kabulüne, tasfiye memurunun ibrasına ve şirketin ticaret sicilinden kaydının silinmesine,",
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "tasfiye_karar",
+          "kesin_bilanco",
+          "alacakli_ilan",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "gk_karar",
+          "tasfiye_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "kesin_bilanco",
+          "alacakli_ilan",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "unvan",
+        "kapanisTarihi"
+      ],
+      "notlar": {
+        "ltd": [
+          "Genel kurulu tasfiye memuru toplantıya çağırır (TTK md. 535/2, 643); sicile de tasfiye memuru başvurur.",
+          "Defterler ve belgeler tasfiye memurunca 10 yıl saklanır (TTK md. 545).",
+          "Tasfiye sonu beyannamesi vergi dairesine verilir ve mükellefiyet terk ettirilir; SGK işyeri kaydı kapatılır."
+        ],
+        "as": [
+          "Genel kurulu tasfiye memuru toplantıya çağırır (TTK md. 535/2); sicile de tasfiye memuru başvurur.",
+          "Defterler ve belgeler 10 yıl saklanır (TTK md. 545). Tasfiye sonu kurumlar vergisi beyannamesini unutmayın."
+        ]
+      },
+      "gundem": "Tasfiye sonu bilançosunun onaylanması ve şirketin sicilden terkini",
+      "grup": "kur",
+      "maliyet": [
+        "silme"
+      ],
+      "cagri": "tasfiye"
+    },
+    {
+      "id": "ek_tasfiye",
+      "ad": "Ek tasfiye (ihya)",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Sicilden silinmiş şirketin mahkeme kararıyla yeniden tescili (ör. sonradan çıkan taşınmaz, dava ya da borç).",
+      "sure": {
+        "ltd": "Mahkeme kararının kesinleşmesinden sonra.",
+        "as": "Mahkeme kararının kesinleşmesinden sonra."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 547, 643; TSY md. 89, 104",
+        "as": "TTK md. 547; TSY md. 89"
+      },
+      "karar": {
+        "ltd": null,
+        "as": null
+      },
+      "talepMetni": "{{mahkeme}} sayılı kararla şirketin ek tasfiye için yeniden tesciline ve tasfiye memuru olarak {{tasfiyeMemuru}} atanmasına karar verilmiştir. Ek tasfiye işlemleri {{ekTasfiyeAdres}} adresinde yürütülecektir",
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "mahkeme_karari",
+          "imza_beyannamesi",
+          "kimlik",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "mahkeme_karari",
+          "imza_beyannamesi",
+          "kimlik",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "mahkeme",
+        "tasfiyeMemuru",
+        "ekTasfiyeAdres"
+      ],
+      "notlar": {
+        "ltd": [
+          "Davayı son tasfiye memurları, yönetim kurulu üyeleri, pay sahipleri ya da alacaklılar açabilir (TTK md. 547/1).",
+          "Unvana yeniden \"Tasfiye Halinde\" ibaresi eklenir; tescille şirket tüzel kişiliğini yeniden kazanır (TSY md. 89).",
+          "Ek işlem bitince şirket yeniden sicilden silinir; vergi dairesinde mükellefiyetin durumunu ayrıca sorun."
+        ],
+        "as": [
+          "Davayı son tasfiye memurları, yönetim kurulu üyeleri, pay sahipleri ya da alacaklılar açabilir (TTK md. 547/1).",
+          "Unvana yeniden \"Tasfiye Halinde\" ibaresi eklenir; tescille şirket tüzel kişiliğini yeniden kazanır (TSY md. 89).",
+          "Ek işlem bitince şirket yeniden sicilden silinir; vergi dairesinde mükellefiyetin durumunu ayrıca sorun."
+        ]
+      },
+      "grup": "kur",
+      "maliyet": [
+        "degisiklik"
+      ]
+    },
+    {
+      "id": "s_kurulus",
+      "ad": "Kuruluş (ilk tescil)",
+      "yeniKayit": true,
+      "dilekceSablon": "dilekce_kurulus_sahis",
+      "aciklama": "Gerçek kişi tacirin ticari işletmesini ve unvanını ticaret siciline ilk kez tescil ettirmesi.",
+      "sure": {
+        "sahis": "İşletmenin açıldığı günden itibaren 15 gün içinde (TTK md. 40/1)."
+      },
+      "dayanak": {
+        "sahis": "TTK md. 11, 40, 41, 46; TSY md. 49-50"
+      },
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "taahhutname_sahis",
+          "imza_beyannamesi",
+          "kimlik",
+          "ikametgah",
+          "vergi_levha",
+          "adres_belge",
+          "oda_kayit",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "adres",
+        "yerlesim",
+        "nace",
+        "faaliyet",
+        "acilisTarihi",
+        "sermaye"
+      ],
+      "notlar": {
+        "sahis": [
+          "Unvan, işletme sahibinin kısaltılmadan yazılan adı ve soyadından oluşur; ek yapılabilir ama şirket izlenimi veren ek yapılamaz (TTK md. 41, 46/2).",
+          "Sermaye yazmak zorunlu değildir; tahsis edildiyse tescil edilir (TSY md. 50/1-f).",
+          "Esnaf sınırını aşmayan işletme ticaret siciline değil esnaf ve sanatkâr siciline kaydolur (TTK md. 11, 15).",
+          "Aynı kişinin faaliyet konusu farklı ikinci işletmesi, unvanına ayırt edici ek yapılarak ayrıca tescil edilir (TSY md. 44/3).",
+          "Bağ-Kur (4/b) sigortalılığı sicil tesciliyle değil vergi mükellefiyetinin başlamasıyla başlar (5510 md. 7/1-b)."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "kur",
+      "maliyet": [
+        "tescil",
+        "sahisIlan"
+      ]
+    },
+    {
+      "id": "s_terk",
+      "ad": "Terk (kaydın silinmesi)",
+      "aciklama": "Faaliyetine son verilen şahıs işletmesinin sicilden silinmesi.",
+      "sure": {
+        "sahis": "Faaliyetin sona ermesinden itibaren 15 gün içinde (TSY md. 51/1); vergi dairesine 1 ay içinde (VUK md. 168/1)."
+      },
+      "dayanak": {
+        "sahis": "TSY md. 51; İİK md. 44"
+      },
+      "talepMetni": "İşletmemin faaliyetine {{terkNedeni}} nedeniyle {{terkTarihi}} tarihinde son verildiğinden ticaret unvanının ve kaydın silinmesi",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "mal_beyani",
+          "vergi_terk",
+          "kimlik",
+          "miras_belgesi_terk",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "adres",
+        "terkTarihi",
+        "terkNedeni",
+        "aktifler",
+        "alacaklilar"
+      ],
+      "notlar": {
+        "sahis": [
+          "Mal beyanı terk dilekçesiyle birlikte verilir (TSY md. 51/4). Beyandan itibaren iki ay süreyle haczi kabil mallar devredilemez (İİK md. 44).",
+          "Ölüm halinde mirasçılardan biri başvurabilir (TSY md. 51/2); başvuranın sıfatını \"Mirasçı\" yazın.",
+          "Şube varsa önce ya da birlikte kapatın. Oda aidat borcunu, e-Defter ve yazarkasa kapanışını kontrol edin.",
+          "Vergi: stok ve demirbaş için emsal bedelle fatura düzenlenmesini ve son KDV beyannamesini unutmayın."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "kur",
+      "maliyet": [
+        "silme"
+      ]
+    },
+    {
+      "id": "s_halef",
+      "ad": "Mirasçının işletmeyi devam ettirmesi (halefiyet)",
+      "son": {
+        "unvanSon": "yeniUnvan"
+      },
+      "aciklama": "İşletme sahibinin ölümü üzerine mirasçılardan birinin işletmeyi kendi adına tescil ettirmesi.",
+      "sure": {
+        "sahis": "Ölümden sonra gecikmeksizin; ölümün vergi dairesine bildirimi ayrıca yapılır (VUK md. 164, 168)."
+      },
+      "dayanak": {
+        "sahis": "TSY md. 51/2"
+      },
+      "talepMetni": "İşletme sahibi {{muris}} vefat ettiğinden, {{mirasBelgesi}} sayılı mirasçılık belgesi ve diğer mirasçıların muvafakatiyle işletmenin adıma ve \"{{yeniUnvan}}\" unvanıyla tescili",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "miras_belgesi",
+          "miras_muvafakat",
+          "taahhutname_sahis",
+          "imza_beyannamesi",
+          "vergi_levha",
+          "kimlik",
+          "ikametgah",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "muris",
+        "mirasBelgesi",
+        "mirascilar",
+        "yeniUnvan",
+        "adres",
+        "yerlesim",
+        "nace",
+        "faaliyet",
+        "acilisTarihi",
+        "sermaye"
+      ],
+      "notlar": {
+        "sahis": [
+          "Mirasçılar işletmeyi kayıtlı değerleriyle aynen devralıp sürdürürse değer artışı kazancı hesaplanmaz (GVK md. 81/1).",
+          "Unvanda yeni sahibin adı ve soyadı yer alır (TTK md. 41)."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "kur",
+      "maliyet": [
+        "degisiklik"
+      ]
     },
     {
       "id": "olagan",
@@ -666,6 +1658,7 @@
           "yon_karar",
           "gk_karar",
           "hazirun",
+          "temsil_belgesi",
           "finansal_tablolar",
           "faaliyet_raporu",
           "denetim_raporu",
@@ -676,6 +1669,7 @@
           "yon_karar",
           "gk_karar",
           "hazirun",
+          "temsil_belgesi",
           "finansal_tablolar",
           "faaliyet_raporu",
           "denetim_raporu",
@@ -753,7 +1747,1045 @@
           "Yönetim kurulu üyeleri kendi ibralarında oy kullanamaz (TTK md. 436/2).",
           "Olağan genel kurulda Bakanlık temsilcisi gerekip gerekmediğini gündeme göre kontrol edin; yalnız finansal tablo ve ibra içeren olağan toplantılarda çoğunlukla gerekmez."
         ]
+      },
+      "grup": "gk",
+      "maliyet": [
+        {
+          "not": "Yalnız finansal tablo ve ibra kararı tescil edilmiyorsa harç doğmaz; tescil edilirse değişiklik harcı alınır."
+        }
+      ]
+    },
+    {
+      "id": "denetci",
+      "ad": "Denetçi seçimi",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Bağımsız denetime tabi şirketlerde denetçinin seçimi ve tescili.",
+      "sure": {
+        "ltd": "Her faaliyet dönemi için dönemin 4. ayı sonuna kadar seçim, gecikmeksizin tescil (TSY md. 108).",
+        "as": "Her faaliyet dönemi için dönemin 4. ayı sonuna kadar seçim, gecikmeksizin tescil (TSY md. 108)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 397-399, 635; TSY md. 108",
+        "as": "TTK md. 397-399; TSY md. 108"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "kararMetni": "{{donem}} hesap dönemi için şirketin denetimini yapmak üzere denetçi olarak {{denetci}} seçilmesine,",
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "denetci_beyan",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "gk_karar",
+          "yon_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "denetci_beyan",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "denetci",
+        "donem"
+      ],
+      "notlar": {
+        "ltd": [
+          "Yalnız Cumhurbaşkanı kararındaki ölçütlerle bağımsız denetime tabi şirketler için gereklidir; eşikleri o yıl için kontrol edin."
+        ],
+        "as": [
+          "Yalnız Cumhurbaşkanı kararındaki ölçütlerle bağımsız denetime tabi şirketler için gereklidir; eşikleri o yıl için kontrol edin."
+        ]
+      },
+      "gundem": "Denetçi seçimi",
+      "grup": "gk",
+      "maliyet": [
+        "hizmet"
+      ]
+    },
+    {
+      "id": "mudur",
+      "ad": "Müdür / yönetim kurulu değişikliği",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Şirket yöneticisinin seçimi, görevinin sona ermesi, temsil yetkisinin değişmesi.",
+      "sure": {
+        "ltd": "Karardan sonra gecikmeksizin tescil (TSY md. 29); genel uygulamada 15-30 gün.",
+        "as": "Karardan sonra gecikmeksizin tescil (TSY md. 29)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 616, 623, 630; TSY md. 29",
+        "as": "TTK md. 359-371, 408; TSY md. 29"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "kararMetni": {
+        "ltd": "Şirket müdürlüğü görevi {{ayrilisNedeni}} sona eren {{eskiMudur}} yerine şirket müdürlüğüne {{gorevSure}} olarak {{yeniMudur}} (T.C. Kimlik No: {{yeniMudurTckn}}, yerleşim yeri: {{yeniMudurAdres}}) seçilmesine ve yeni müdürün şirketi {{temsilSekli}} temsil ve ilzama yetkili kılınmasına,",
+        "as": "Yönetim kurulu üyeliği {{ayrilisNedeni}} sona eren {{eskiMudur}} yerine yönetim kurulu üyeliğine {{gorevSure}} olarak {{yeniMudur}} (T.C. Kimlik No: {{yeniMudurTckn}}, yerleşim yeri: {{yeniMudurAdres}}) seçilmesine,"
+      },
+      "yonMetni": {
+        "as": "Yönetim kurulu üyeleri arasında görev dağılımı yapılmasına ve şirketi {{temsilSekli}} temsil ve ilzama yönetim kurulu üyesi {{yeniMudur}} yetkili kılınmasına,"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "gorev_kabul",
+          "imza_beyannamesi",
+          "istifa",
+          "kimlik",
+          "ikametgah",
+          "yabanci",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "gorev_kabul",
+          "imza_beyannamesi",
+          "istifa",
+          "kimlik",
+          "ikametgah",
+          "yabanci",
+          "sgk_beyan",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "eskiMudur",
+        "ayrilisNedeni",
+        "yeniMudur",
+        "yeniMudurTckn",
+        "yeniMudurAdres",
+        "gorevSure",
+        "temsilSekli"
+      ],
+      "notlar": {
+        "ltd": [
+          "Müdürlerin atanması ve görevden alınması genel kurulun devredilemez yetkisidir (TTK md. 616).",
+          "En az bir müdürün yerleşim yeri Türkiye'de olmalı ve temsil yetkisi bulunmalıdır (TTK md. 623).",
+          "Şirket sözleşmesinde müdürün adı yazılı ve süreli ise müdürlükler sözleşme değişikliği isteyebilir; önceden sorun."
+        ],
+        "as": [
+          "Yönetim kurulu üyeleri genel kurulca seçilir (TTK md. 408); temsil şekli yönetim kurulu kararıyla belirlenir (TTK md. 370-371).",
+          "Ara dönemde boşalan üyeliği yönetim kurulu geçici olarak doldurabilir (TTK md. 363): \"Boşalan YK üyeliğine geçici atama\" işlemini kullanın.",
+          "Ortak olan YK üyesi 4/b sigortalısı sayılır; SGK beyanını alın."
+        ]
+      },
+      "gundem": {
+        "ltd": "Şirket müdürlüğüne seçim yapılması",
+        "as": "Yönetim kurulu üyeliğine seçim yapılması"
+      },
+      "grup": "yon",
+      "maliyet": {
+        "ltd": [
+          "temsilci",
+          "silme|Ayrılan yöneticinin yetkisinin silinmesi"
+        ],
+        "as": [
+          "degisiklik|Yönetim kurulu üye seçimi",
+          "temsilci",
+          "silme|Ayrılan yöneticinin yetkisinin silinmesi"
+        ]
       }
+    },
+    {
+      "id": "mudur_ekle",
+      "ad": "Müdür / YK üyesi ekleme",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Mevcut yöneticiler görevde kalırken şirkete ek müdür (AŞ'de yönetim kuruluna yeni üye) seçilmesi.",
+      "sure": {
+        "ltd": "Karardan sonra gecikmeksizin tescil (TSY md. 29).",
+        "as": "Karardan sonra gecikmeksizin tescil (TSY md. 29)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 616/1-b, 623; TSY md. 29",
+        "as": "TTK md. 359, 408; TSY md. 29"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "kararMetni": {
+        "ltd": "Şirket müdürlüğüne mevcut müdürlere ek olarak {{gorevSure}} {{ekMudur}} (T.C. Kimlik No: {{ekMudurTckn}}, yerleşim yeri: {{ekMudurAdres}}) seçilmesine ve yeni müdürün şirketi {{ekTemsil}} temsil ve ilzama yetkili kılınmasına,",
+        "as": "Yönetim kurulu üyeliğine {{gorevSure}} {{ekMudur}} (T.C. Kimlik No: {{ekMudurTckn}}, yerleşim yeri: {{ekMudurAdres}}) seçilmesine,"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "yon_karar",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "gorev_kabul",
+          "imza_beyannamesi",
+          "kimlik",
+          "ikametgah",
+          "yabanci",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "gorev_kabul",
+          "imza_beyannamesi",
+          "kimlik",
+          "ikametgah",
+          "yabanci",
+          "sgk_beyan",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "ekMudur",
+        "ekMudurTckn",
+        "ekMudurAdres",
+        "gorevSure",
+        "ekTemsil"
+      ],
+      "notlar": {
+        "ltd": [
+          "Müdür seçimi genel kurulun devredilemez yetkisidir (TTK md. 616/1-b). Birden çok müdür varsa temsil şekli (münferit / müşterek) açıkça yazılmalıdır."
+        ],
+        "as": [
+          "Yönetim kurulu üye sayısı esas sözleşmedeki sayıyı aşıyorsa önce sözleşme değişikliği gerekir."
+        ]
+      },
+      "gundem": {
+        "ltd": "Şirkete ek müdür seçilmesi",
+        "as": "Yönetim kuruluna yeni üye seçilmesi"
+      },
+      "grup": "yon",
+      "maliyet": {
+        "ltd": [
+          "temsilci"
+        ],
+        "as": [
+          "degisiklik|Yönetim kurulu üye seçimi"
+        ]
+      }
+    },
+    {
+      "id": "gecici_uye",
+      "ad": "Boşalan YK üyeliğine geçici atama",
+      "turler": [
+        "as"
+      ],
+      "aciklama": "İstifa, vefat gibi nedenle boşalan üyeliğe yönetim kurulunun genel kurulu beklemeden üye seçmesi.",
+      "sure": {
+        "as": "Karardan sonra gecikmeksizin tescil; seçim ilk genel kurulun onayına sunulur (TTK md. 363/1)."
+      },
+      "dayanak": {
+        "as": "TTK md. 363; TSY md. 29"
+      },
+      "karar": {
+        "as": "yon"
+      },
+      "gundem": "Boşalan yönetim kurulu üyeliğine geçici seçim",
+      "kararMetni": "Yönetim kurulu üyeliği {{ayrilisNedeni}} sona eren {{eskiMudur}} yerine, Türk Ticaret Kanunu'nun 363. maddesi uyarınca ilk genel kurulun onayına sunulmak üzere {{yeniMudur}} (T.C. Kimlik No: {{yeniMudurTckn}}, yerleşim yeri: {{yeniMudurAdres}}) geçici olarak yönetim kurulu üyeliğine seçilmesine,",
+      "belgeler": {
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "gorev_kabul",
+          "istifa",
+          "imza_beyannamesi",
+          "kimlik",
+          "ikametgah",
+          "yabanci",
+          "sgk_beyan",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "eskiMudur",
+        "ayrilisNedeni",
+        "yeniMudur",
+        "yeniMudurTckn",
+        "yeniMudurAdres"
+      ],
+      "notlar": {
+        "as": [
+          "Kalan üyelerle yönetim kurulu toplanamıyorsa (TTK md. 390) bu yol kullanılamaz; üyeyi genel kurul seçer.",
+          "Onaylanan üye, yerine geldiği üyenin kalan süresini tamamlar (TTK md. 363/1).",
+          "Yönetim kurulu üyesi toplantıya vekil göndererek katılamaz; kararı kendisi imzalar (TTK md. 390/2).",
+          "Yeni üye imza yetkisi alacaksa \"Görev dağılımı ve temsil yetkisi\" işlemini de seçin."
+        ]
+      },
+      "grup": "yon",
+      "maliyet": [
+        "degisiklik|Yönetim kurulu üye seçimi"
+      ]
+    },
+    {
+      "id": "temsil",
+      "ad": "Görev dağılımı ve temsil yetkisi",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Yönetici değişmeden başkan / vekil seçimi, imza yetkisinin ya da görev süresinin yeniden belirlenmesi.",
+      "sure": {
+        "ltd": "Karardan sonra gecikmeksizin tescil (TSY md. 29).",
+        "as": "Karardan sonra gecikmeksizin tescil (TSY md. 29)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 616/1-b, 623, 629; TSY md. 29",
+        "as": "TTK md. 366, 370, 371, 373; TSY md. 29"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "yon"
+      },
+      "gundem": "Müdürün görev süresinin ve temsil yetkisinin belirlenmesi",
+      "kararMetni": {
+        "ltd": "Şirket müdürlüğü görevini yürüten {{temsilKisi}} adlı müdürün görevine {{gorevSure}} olarak devam etmesine ve şirketi {{temsilSekli}} temsil ve ilzama yetkili kılınmasına,",
+        "as": "Yönetim kurulu başkanlığına {{ykBaskani}}, başkan vekilliğine {{ykVekili}} seçilmesine; şirketin {{temsilKisi}} tarafından {{temsilSekli}} temsil ve ilzam edilmesine,"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "imza_beyannamesi",
+          "kimlik",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "imza_beyannamesi",
+          "kimlik",
+          "harc"
+        ]
+      },
+      "alanlar": [],
+      "turAlanlar": {
+        "ltd": [
+          "temsilKisi",
+          "gorevSure",
+          "temsilSekli"
+        ],
+        "as": [
+          "ykBaskani",
+          "ykVekili",
+          "temsilKisi",
+          "temsilSekli"
+        ]
+      },
+      "notlar": {
+        "ltd": [
+          "En az bir ortağın şirketi yönetim hakkı ve temsil yetkisi bulunmalıdır (TTK md. 623/1).",
+          "Birden fazla müdür varsa genel kurul birini müdürler kurulu başkanı atar (TTK md. 624/1).",
+          "Temsil şekli şirket sözleşmesinde yazılıysa önce sözleşme değişikliği gerekebilir."
+        ],
+        "as": [
+          "Yönetim kurulu bir başkan ve en az bir başkan vekili seçer (TTK md. 366/1). Kurul tek kişiyse vekil seçilmez; metinden çıkarın.",
+          "En az bir yönetim kurulu üyesi temsil yetkisine sahip olmalıdır (TTK md. 370/2).",
+          "Temsil yetkisi yalnız merkez ya da şube işleriyle veya birlikte imzayla sınırlanabilir; başka sınırlamalar iyi niyetli üçüncü kişilere karşı geçersizdir (TTK md. 371/3)."
+        ]
+      },
+      "grup": "yon",
+      "maliyet": {
+        "ltd": [
+          "temsilci"
+        ],
+        "as": [
+          "degisiklik|Görev dağılımı",
+          "temsilci"
+        ]
+      }
+    },
+    {
+      "id": "temsilci",
+      "ad": "Ticari temsilci atama",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Yönetici olmayan bir kişiye işletmenin tüm işleri için temsil yetkisi verilmesi (ticari mümessil).",
+      "sure": {
+        "ltd": "Atamadan sonra gecikmeksizin tescil; yetkinin kaldırılması da tescil edilir (TSY md. 47/3).",
+        "as": "Atamadan sonra gecikmeksizin tescil; yetkinin kaldırılması da tescil edilir (TSY md. 47/3)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 631; TSY md. 47",
+        "as": "TTK md. 368; TSY md. 47"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "yon"
+      },
+      "gundem": "Ticari temsilci atanması",
+      "kararMetni": "Şirkete ticari temsilci olarak {{temsilci}} (yerleşim yeri: {{temsilciAdres}}) atanmasına ve şirketi {{temsilciYetki}} temsile yetkili kılınmasına,",
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "temsilci_belge",
+          "imza_beyannamesi",
+          "kimlik",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "temsilci_belge",
+          "imza_beyannamesi",
+          "kimlik",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "temsilci",
+        "temsilciAdres",
+        "temsilciYetki"
+      ],
+      "notlar": {
+        "ltd": [
+          "Şirket sözleşmesinde başka düzenleme yoksa ticari temsilciyi genel kurul atar (TTK md. 631/1).",
+          "Açıkça yetki verilmedikçe ticari temsilci taşınmaz devredemez (TSY md. 47/3)."
+        ],
+        "as": [
+          "Atama yetkisi yönetim kurulundadır (TTK md. 368).",
+          "Açıkça yetki verilmedikçe ticari temsilci taşınmaz devredemez (TSY md. 47/3)."
+        ]
+      },
+      "grup": "yon",
+      "maliyet": [
+        "temsilci"
+      ]
+    },
+    {
+      "id": "ic_yonerge",
+      "ad": "Sınırlı yetki iç yönergesi",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Çalışanlara ya da imza yetkisi olmayan üyelere konu ve tutarla sınırlı imza yetkisi verebilmek için iç yönerge çıkarılması.",
+      "sure": {
+        "ltd": "Karardan sonra gecikmeksizin; iç yönergenin tescil ve ilanı zorunludur (TTK md. 371/7).",
+        "as": "Karardan sonra gecikmeksizin; iç yönergenin tescil ve ilanı zorunludur (TTK md. 371/7)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 629/3, 367, 371/7",
+        "as": "TTK md. 367, 371/7"
+      },
+      "karar": {
+        "ltd": "yon",
+        "as": "yon"
+      },
+      "gundem": "İç yönergenin kabulü",
+      "kararMetni": "Sınırlı yetkili ticari vekil ve diğer tacir yardımcılarının yetki konularını ve sınırlarını belirleyen {{yonergeNo}} iç yönergenin kabulüne, ticaret siciline tescil ve ilan ettirilmesine,",
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "yon_karar",
+          "ic_yonerge",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "ic_yonerge",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "yonergeNo",
+        "yonergeYetki"
+      ],
+      "notlar": {
+        "ltd": [
+          "İç yönergeyle kişi atanmaz. Kişiler ayrı bir kararla atanır ve onlar da tescil edilir (TTK md. 371/7).",
+          "Bu kişilerin verdiği zarardan yönetim organı müteselsilen sorumludur; tutar sınırlarını buna göre belirleyin.",
+          "Yönetim yetkisi de devredilecekse sözleşmede buna izin veren hüküm bulunmalıdır (TTK md. 367/1)."
+        ],
+        "as": [
+          "İç yönergeyle kişi atanmaz. Kişiler ayrı bir kararla atanır ve onlar da tescil edilir (TTK md. 371/7).",
+          "Bu kişilerin verdiği zarardan yönetim organı müteselsilen sorumludur; tutar sınırlarını buna göre belirleyin.",
+          "Yönetim yetkisi de devredilecekse sözleşmede buna izin veren hüküm bulunmalıdır (TTK md. 367/1)."
+        ]
+      },
+      "grup": "yon",
+      "maliyet": [
+        "degisiklik"
+      ]
+    },
+    {
+      "id": "s_temsilci",
+      "ad": "Ticari temsilci atama",
+      "aciklama": "İşletme sahibinin işletmeyi temsil için birine yetki vermesi.",
+      "sure": {
+        "sahis": "Atamadan sonra gecikmeksizin."
+      },
+      "dayanak": {
+        "sahis": "TSY md. 47, 49; TBK md. 547-549"
+      },
+      "talepMetni": "İşletmeme ticari temsilci olarak {{temsilci}} (yerleşim yeri: {{temsilciAdres}}; yetki: {{temsilciYetki}}) atandığının tescili",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "temsilci_belge",
+          "imza_beyannamesi",
+          "kimlik",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "temsilci",
+        "temsilciAdres",
+        "temsilciYetki"
+      ],
+      "notlar": {
+        "sahis": [
+          "Yetkinin kaldırılması da tescil edilir (TSY md. 47/3).",
+          "Açıkça yetki verilmedikçe ticari temsilci taşınmaz devredemez (TSY md. 47/3)."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "yon",
+      "maliyet": [
+        "temsilci"
+      ]
+    },
+    {
+      "id": "pay",
+      "ad": "Hisse (pay) devri",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Ortaklardan birinin esas sermaye payını başkasına devretmesi.",
+      "sure": {
+        "ltd": "Devirden itibaren 30 gün içinde tescil başvurusu (TSY md. 103).",
+        "as": "AŞ'de pay devri ticaret siciline tescil edilmez; yalnız pay sahibi sayısı bire düşerse 7+7 gün içinde tescil (TSY md. 85)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 595-598; TSY md. 103",
+        "as": "TTK md. 489-492, 499"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": null
+      },
+      "kararMetni": {
+        "ltd": "Ortak {{devreden}} tarafından sahip olunan {{payTutari}} TL itibari değerli esas sermaye paylarının {{devirBedeli}} TL bedelle {{devralan}} adlı kişiye devrine onay verilmesine (TTK md. 595) ve devrin pay defterine işlenmesine,"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "devir_sozlesmesi",
+          "pay_defteri",
+          "kimlik",
+          "ikametgah",
+          "yabanci",
+          "sgk_beyan",
+          "harc"
+        ],
+        "as": [
+          "pay_defteri",
+          "kimlik"
+        ]
+      },
+      "alanlar": [
+        "ortaklar",
+        "devreden",
+        "devralan",
+        "payTutari",
+        "devirBedeli"
+      ],
+      "notlar": {
+        "ltd": [
+          "Devir sözleşmesi yazılı olmalı ve imzalar noterce onaylanmalıdır; sözleşmede aksi yoksa genel kurul onayı şarttır (TTK md. 595).",
+          "Devralan, pay defterine kayıtla ortak sıfatı kazanır. Ortak sayısı bire düşerse 7+7 gün içinde ayrıca tescil gerekir (TSY md. 102).",
+          "Devreden ortağın şirkete ve SGK'ya borçlarından sorumluluğu ile vergi borçları (6183 md. 35) konusunda müşteriyi bilgilendirin.",
+          "Devir bedeli üzerinden menkul sermaye iradı / değer artış kazancı doğabilir (GVK mük. md. 80); damga vergisini kontrol edin.",
+          "Genel kurul kararının tarihi, noter onaylı devir sözleşmesinin tarihinden önce olmamalıdır."
+        ],
+        "as": [
+          "Nama yazılı paylar ciro ve teslimle, hamiline paylar teslimle devredilir; pay defterine işlenir. Sicile tescil gerekmez.",
+          "Pay sahibi sayısı bire düşerse 7+7 gün içinde tescil gerekir (TTK md. 338/2): \"Tek ortağa düşme bildirimi\" işlemini seçin."
+        ]
+      },
+      "gundem": "Esas sermaye payı devrinin onaylanması",
+      "grup": "ort",
+      "maliyet": {
+        "ltd": [
+          "istisna",
+          "hizmet"
+        ],
+        "as": [
+          {
+            "not": "AŞ'de pay devri tescil edilmediği için harç doğmaz."
+          }
+        ]
+      },
+      "tescilYok": [
+        "as"
+      ]
+    },
+    {
+      "id": "miras",
+      "ad": "Miras yoluyla pay geçişi",
+      "turler": [
+        "ltd"
+      ],
+      "aciklama": "Vefat eden ortağın esas sermaye payının mirasçılara geçişinin tescili.",
+      "sure": {
+        "ltd": "Geçişten itibaren 30 gün içinde başvuru (TSY md. 103/1)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 596, 598; TSY md. 103"
+      },
+      "karar": {
+        "ltd": "gk"
+      },
+      "gundem": "Miras yoluyla pay geçişinin görüşülmesi",
+      "kararMetni": {
+        "ltd": "Ortaklardan {{muris}} adına kayıtlı {{mirasPay}} TL itibari değerli esas sermaye payının {{mirasBelgesi}} sayılı mirasçılık belgesine göre mirasçılara geçtiğinin tespitine; TTK md. 596/2 uyarınca geçişin reddedilmemesine ve payın mirasçılar adına ({{mirascilarSatir}}) pay defterine işlenmesine,"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "miras_belgesi",
+          "miras_muvafakat",
+          "pay_defteri",
+          "kimlik",
+          "ikametgah",
+          "sgk_beyan",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "muris",
+        "mirasPay",
+        "mirasBelgesi",
+        "mirascilar"
+      ],
+      "notlar": {
+        "ltd": [
+          "Pay, genel kurul onayı gerekmeden mirasçıya geçer (TTK md. 596/1). Karar, geçişin şirketçe öğrenildiğini ve reddedilmediğini gösterir; odalar bu kararı ister.",
+          "Şirket üç ay içinde payı gerçek değeriyle devralmayı önererek geçişi reddedebilir; sessiz kalırsa onaylamış sayılır (TTK md. 596/2, 4).",
+          "Paylaşma yapılmadıysa pay elbirliği halindedir; mirasçılar oy için ortak temsilci atar (TTK md. 599/2).",
+          "Vefat eden müdürse yerine müdür seçilmesi için \"Müdür değişikliği\" işlemini de seçin.",
+          "Veraset ve intikal vergisi beyannamesi süresini ayrıca takip edin.",
+          "Toplantıya vefat eden ortak yerine mirasçılar ya da ortak temsilcileri katılır; \"Ortaklar\" alanına onları yazın."
+        ]
+      },
+      "grup": "ort",
+      "maliyet": [
+        "istisna",
+        "hizmet"
+      ]
+    },
+    {
+      "id": "tek_ortak",
+      "ad": "Tek ortağa düşme bildirimi",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Ortak ya da pay sahibi sayısının bire düşmesinin (veya tek ortağın değişmesinin) tescili.",
+      "sure": {
+        "ltd": "İşlemden itibaren 7 gün içinde müdürlere yazılı bildirim, bildirimden itibaren 7 gün içinde tescil (TTK md. 574/2).",
+        "as": "İşlemden itibaren 7 gün içinde yönetim kuruluna yazılı bildirim, bildirimden itibaren 7 gün içinde tescil (TTK md. 338/2)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 574/2; TSY md. 102",
+        "as": "TTK md. 338/2; TSY md. 85"
+      },
+      "karar": {
+        "ltd": "yon",
+        "as": "yon"
+      },
+      "gundem": "Tek ortaklı duruma geçilmesi",
+      "kararMetni": {
+        "ltd": "{{tekTarih}} tarihli pay geçişiyle ortak sayısı bire düştüğünden, şirketin tek ortaklı limited şirket olduğunun; tek ortağın {{tekOrtak}}, yerleşim yerinin {{tekOrtakAdres}}, vatandaşlığının {{tekOrtakUyruk}} olduğunun ve tek ortağı olduğu diğer şirketlerin ({{tekOrtakDiger}}) tescil ve ilan ettirilmesine,",
+        "as": "{{tekTarih}} tarihli pay geçişiyle pay sahibi sayısı bire düştüğünden, şirketin tek pay sahipli anonim şirket olduğunun; tek pay sahibinin {{tekOrtak}}, yerleşim yerinin {{tekOrtakAdres}}, vatandaşlığının {{tekOrtakUyruk}} olduğunun ve tek pay sahibi olduğu diğer şirketlerin ({{tekOrtakDiger}}) tescil ve ilan ettirilmesine,"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "yon_karar",
+          "tek_bildirim",
+          "pay_defteri",
+          "kimlik",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "tek_bildirim",
+          "pay_defteri",
+          "kimlik",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "tekOrtak",
+        "tekOrtakAdres",
+        "tekOrtakUyruk",
+        "tekOrtakDiger",
+        "tekTarih"
+      ],
+      "notlar": {
+        "ltd": [
+          "Bildirimi yapmayan ortak ve tescili yaptırmayan müdür doğacak zarardan sorumludur (TTK md. 574/2).",
+          "Bu tescil pay devrinin tescilinin yerine geçmez; ikisini birlikte seçin.",
+          "Tek ortak ile şirket arasındaki sözleşmeler yazılı yapılmalıdır (TTK md. 629/2)."
+        ],
+        "as": [
+          "AŞ'de pay devri tescil edilmez ama tek pay sahipli duruma geçiş tescil edilir.",
+          "Tek pay sahibi ile şirket arasındaki sözleşmeler yazılı yapılmalıdır (TTK md. 371/6)."
+        ]
+      },
+      "grup": "ort",
+      "maliyet": [
+        "istisna",
+        "hizmet"
+      ]
+    },
+    {
+      "id": "cok_ortak",
+      "ad": "Tek pay sahipli durumun sona ermesi",
+      "turler": [
+        "as"
+      ],
+      "aciklama": "Tek pay sahipli AŞ'ye yeni pay sahibi girmesi; sicildeki \"tek pay sahipli\" kaydının kaldırılması.",
+      "sure": {
+        "as": "Pay geçişinden sonra gecikmeksizin (TSY md. 29)."
+      },
+      "dayanak": {
+        "as": "TTK md. 338; TSY md. 29, 85"
+      },
+      "karar": {
+        "as": "yon"
+      },
+      "gundem": "Tek pay sahipli durumun sona ermesi",
+      "kararMetni": "{{tekTarih}} tarihli pay geçişiyle pay sahibi sayısı birden fazlaya çıktığından, şirketin tek pay sahipli olduğuna ilişkin kaydın kaldırılmasının tescil ve ilan ettirilmesine,",
+      "belgeler": {
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "pay_defteri",
+          "kimlik",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "tekTarih"
+      ],
+      "notlar": {
+        "as": [
+          "Yeni pay sahibinin adı tescil edilmez; pay defterine işlenir."
+        ]
+      },
+      "grup": "ort",
+      "maliyet": [
+        "istisna",
+        "hizmet"
+      ]
+    },
+    {
+      "id": "sermaye",
+      "ad": "Sermaye artırımı",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Esas sermayenin nakdi, iç kaynak veya ayni yolla artırılması.",
+      "sure": {
+        "ltd": "Genel kurul kararından itibaren 30 gün içinde (TSY md. 93).",
+        "as": "Karardan itibaren 30 gün içinde; 3 ay içinde tescil edilmezse karar geçersizleşir (TSY md. 72)."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 590; TSY md. 93-94",
+        "as": "TTK md. 456-472; TSY md. 72-73"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "kararMetni": "Şirketin {{sermaye}} TL olan esas sermayesinin {{yeniSermaye}} TL'ye artırılmasına; artırılan {{artis}} TL'nin {{artisKaynagi}} karşılanmasına ve şirket sözleşmesinin \"Sermaye\" başlıklı maddesinin ekli tadil metnindeki şekilde değiştirilmesine,",
+      "tadil": {
+        "baslik": "Sermaye",
+        "yeni": "Şirketin sermayesi {{yeniSermaye}} TL'dir. Önceki sermaye olan {{sermaye}} TL tamamen ödenmiştir. Artırılan {{artis}} TL {{artisKaynagi}} karşılanmıştır. Sermaye payları ortaklar arasında şöyle dağılmıştır: (ortak, pay sayısı, itibari değer)"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "tadil",
+          "sermaye_raporu",
+          "blokaj_ltd",
+          "rekabet",
+          "ayni_sermaye",
+          "harc",
+          "mudur_beyan",
+          "ruchan"
+        ],
+        "as": [
+          "dilekce",
+          "gk_karar",
+          "yon_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "tadil",
+          "yk_beyan",
+          "sermaye_raporu",
+          "blokaj_as",
+          "rekabet",
+          "ayni_sermaye",
+          "izin",
+          "harc",
+          "ruchan"
+        ]
+      },
+      "alanlar": [
+        "sermaye",
+        "yeniSermaye",
+        "artisKaynagi",
+        "ortaklar",
+        "odenmisSermaye",
+        "ozvarlik",
+        "smmm",
+        "raporTarihi"
+      ],
+      "notlar": {
+        "ltd": [
+          "Rekabet Kurumu payı artırılan tutarın on binde 4'üdür.",
+          "İç kaynaklardan artırımda, genel kurulca onaylı yıllık bilanço (6 aydan eskiyse ara bilanço) ve müdürler kurulunun açık beyanı verilirse SMMM/YMM raporu aranmaz (TSY md. 94/2).",
+          "Sermaye artırımı sözleşme değişikliğidir: esas sermayenin üçte ikisini temsil eden ortakların oyu gerekir (TTK md. 621)."
+        ],
+        "as": [
+          "Kayıtlı sermaye sisteminde karar yönetim kurulunundur; bu durumda karar türünü uyarlayın.",
+          "Rüçhan hakkı sınırlanıyorsa YK raporu gerekir (TSY md. 73/1-ğ)."
+        ]
+      },
+      "gundem": "Esas sermayenin artırılması ve şirket sözleşmesinin \"Sermaye\" maddesinin tadili",
+      "grup": "ort",
+      "maliyet": [
+        "istisna",
+        "rekabet:artis",
+        "hizmet"
+      ]
+    },
+    {
+      "id": "azaltim",
+      "ad": "Sermaye azaltımı",
+      "turler": [
+        "ltd",
+        "as"
+      ],
+      "aciklama": "Esas sermayenin azaltılması (zarar kapatma veya ortaklara iade).",
+      "sure": {
+        "ltd": "Alacaklılara üç ilan ve ödeme/teminattan sonra tescil.",
+        "as": "Alacaklılara üç ilan ve ödeme/teminattan sonra tescil."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 592; TSY md. 96-98",
+        "as": "TTK md. 473-475; TSY md. 79-81"
+      },
+      "karar": {
+        "ltd": "gk",
+        "as": "gk"
+      },
+      "kararMetni": "Şirketin {{sermaye}} TL olan esas sermayesinin {{yeniSermaye}} TL'ye azaltılmasına; azaltmanın ekli raporda gösterilen sebep ve şekilde yapılmasına, raporun onaylanmasına, alacaklılara kanuni çağrının yapılmasına ve şirket sözleşmesinin \"Sermaye\" başlıklı maddesinin ekli tadil metnindeki şekilde değiştirilmesine,",
+      "tadil": {
+        "baslik": "Sermaye",
+        "yeni": "Şirketin sermayesi {{yeniSermaye}} TL'dir. (Payların ortaklar arasındaki dağılımı)"
+      },
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "gk_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "azaltim_raporu",
+          "azaltim_smmm",
+          "tadil",
+          "alacakli_ilan",
+          "alacak_odeme",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "gk_karar",
+          "yon_karar",
+          "hazirun",
+          "temsil_belgesi",
+          "azaltim_raporu",
+          "azaltim_smmm",
+          "tadil",
+          "alacakli_ilan",
+          "alacak_odeme",
+          "izin",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "sermaye",
+        "yeniSermaye",
+        "azaltimNedeni",
+        "ozvarlik",
+        "smmm",
+        "raporTarihi"
+      ],
+      "notlar": {
+        "ltd": [
+          "Ltd'de sermaye 50.000 TL'nin altına indirilemez; zarar kapatma amaçlı azaltımda alacaklı çağrısından vazgeçilebilir (TSY md. 96/2)."
+        ],
+        "as": [
+          "Zarar kapatma amaçlı azaltımda YK kararıyla alacaklı çağrısından vazgeçilebilir (TSY md. 79/3). Eş zamanlı artırım varsa TSY md. 81 belgeleri de gerekir.",
+          "Karar, sermayenin en az %75'ini oluşturan payların olumlu oyuyla alınır (TTK md. 473/3, 421/3)."
+        ]
+      },
+      "gundem": "Esas sermayenin azaltılması ve şirket sözleşmesinin \"Sermaye\" maddesinin tadili",
+      "grup": "ort",
+      "maliyet": [
+        "degisiklik"
+      ]
+    },
+    {
+      "id": "pay_senedi",
+      "ad": "Pay senedi bastırma",
+      "turler": [
+        "as"
+      ],
+      "aciklama": "Payların hamiline ya da nama yazılı senede bağlanması kararı.",
+      "sure": {
+        "as": "Hamiline yazılı paylarda bedelin tamamen ödenmesinden itibaren 3 ay içinde bastırılıp dağıtılır (TTK md. 486/2)."
+      },
+      "dayanak": {
+        "as": "TTK md. 484-487"
+      },
+      "karar": {
+        "as": "yon"
+      },
+      "gundem": "Pay senedi bastırılması",
+      "kararMetni": "Bedelleri tamamen ödenmiş {{payAdedi}} payı temsil etmek üzere {{senetTuru}} yazılı pay senedi bastırılmasına ve senetlerin kanuni bildirimler yapıldıktan sonra pay sahiplerine dağıtılmasına,",
+      "belgeler": {
+        "as": [
+          "dilekce",
+          "yon_karar",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "senetTuru",
+        "payAdedi"
+      ],
+      "notlar": {
+        "as": [
+          "Tescil ve ilan zorunluluğu hamiline yazılı senet kararı içindir; karar şirketin internet sitesine de konur (TTK md. 486/2). Yalnız nama yazılı senet bastırılıyorsa tescil gerekip gerekmediğini müdürlüğe sorun.",
+          "Hamiline yazılı senetler dağıtılmadan önce pay sahipleri Merkezi Kayıt Kuruluşuna bildirilir (TTK md. 486/2).",
+          "Esas sözleşmede payların türü yazılıdır; bastırılacak senet buna uymalıdır.",
+          "Senede bağlanan pay iki yıldan sonra satılırsa gerçek kişide değer artışı kazancı doğmaz (GVK mük. md. 80/1)."
+        ]
+      },
+      "grup": "ort",
+      "maliyet": [
+        {
+          "not": "Hamiline senet kararının tescilinde değişiklik harcı alınabilir; müdürlükten teyit edin."
+        }
+      ]
+    },
+    {
+      "id": "s_sermaye",
+      "ad": "Sermaye değişikliği",
+      "son": {
+        "sermayeSon": "yeniSermaye"
+      },
+      "aciklama": "İşletmeye tahsis edilen sermayenin artırılması ya da azaltılması.",
+      "sure": {
+        "sahis": "Değişiklikten sonra gecikmeksizin."
+      },
+      "dayanak": {
+        "sahis": "TSY md. 50/1-f, 50/3"
+      },
+      "talepMetni": "İşletmeye tahsis edilen sermayenin {{yeniSermaye}} TL olarak değiştirildiğinin tescili",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "taahhutname_sahis",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "sermaye",
+        "yeniSermaye",
+        "adres",
+        "yerlesim",
+        "nace",
+        "faaliyet",
+        "acilisTarihi"
+      ],
+      "notlar": {
+        "sahis": [
+          "İşletme sahibinin beyanı yeter; SMMM raporu ve Rekabet Kurumu payı aranmaz."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "ort",
+      "maliyet": [
+        "degisiklik"
+      ]
     },
     {
       "id": "adres",
@@ -764,8 +2796,8 @@
       ],
       "aciklama": "Merkezin aynı il/ilçe sınırları içinde başka bir adrese taşınması.",
       "sure": {
-        "ltd": "Karardan sonra gecikmeksizin; vergi dairesine 1 ay içinde bildirim (VUK md. 160).",
-        "as": "Karardan sonra gecikmeksizin; vergi dairesine 1 ay içinde bildirim (VUK md. 160)."
+        "ltd": "Karardan sonra gecikmeksizin; vergi dairesine 1 ay içinde bildirim (VUK md. 157, 168/1).",
+        "as": "Karardan sonra gecikmeksizin; vergi dairesine 1 ay içinde bildirim (VUK md. 157, 168/1)."
       },
       "dayanak": {
         "ltd": "TSY md. 29",
@@ -810,7 +2842,11 @@
           "Başka bir sicil bölgesine taşınma için 'Merkez nakli' işlemini seçin."
         ]
       },
-      "gundem": "Şirket merkez adresinin değiştirilmesi"
+      "gundem": "Şirket merkez adresinin değiştirilmesi",
+      "grup": "soz",
+      "maliyet": [
+        "degisiklik"
+      ]
     },
     {
       "id": "merkez",
@@ -842,6 +2878,7 @@
           "dilekce",
           "gk_karar",
           "hazirun",
+          "temsil_belgesi",
           "yon_karar",
           "tadil",
           "sicil_ozeti",
@@ -856,6 +2893,7 @@
           "gk_karar",
           "yon_karar",
           "hazirun",
+          "temsil_belgesi",
           "tadil",
           "sicil_ozeti",
           "taahhutname",
@@ -884,363 +2922,12 @@
           "Sözleşme değişikliği olduğundan genel kurul nisaplarına (TTK md. 421) dikkat edin."
         ]
       },
-      "gundem": "Şirket merkezinin nakli (yeni merkez: {{yeniIl}}) ve şirket sözleşmesinin \"Şirketin Merkezi\" maddesinin tadili"
-    },
-    {
-      "id": "mudur",
-      "ad": "Müdür / yönetim kurulu değişikliği",
-      "turler": [
-        "ltd",
-        "as"
-      ],
-      "aciklama": "Şirket yöneticisinin seçimi, görevinin sona ermesi, temsil yetkisinin değişmesi.",
-      "sure": {
-        "ltd": "Karardan sonra gecikmeksizin tescil (TSY md. 29); genel uygulamada 15-30 gün.",
-        "as": "Karardan sonra gecikmeksizin tescil (TSY md. 29)."
-      },
-      "dayanak": {
-        "ltd": "TTK md. 616, 623, 630; TSY md. 29",
-        "as": "TTK md. 359-371, 408; TSY md. 29"
-      },
-      "karar": {
-        "ltd": "gk",
-        "as": "gk"
-      },
-      "kararMetni": {
-        "ltd": "Şirket müdürlüğü görevi {{ayrilisNedeni}} sona eren {{eskiMudur}} yerine şirket müdürlüğüne {{gorevSure}} olarak {{yeniMudur}} (T.C. Kimlik No: {{yeniMudurTckn}}, yerleşim yeri: {{yeniMudurAdres}}) seçilmesine ve yeni müdürün şirketi {{temsilSekli}} temsil ve ilzama yetkili kılınmasına,",
-        "as": "Yönetim kurulu üyeliği {{ayrilisNedeni}} sona eren {{eskiMudur}} yerine yönetim kurulu üyeliğine {{gorevSure}} olarak {{yeniMudur}} (T.C. Kimlik No: {{yeniMudurTckn}}, yerleşim yeri: {{yeniMudurAdres}}) seçilmesine,"
-      },
-      "yonMetni": {
-        "as": "Yönetim kurulu üyeleri arasında görev dağılımı yapılmasına ve şirketi {{temsilSekli}} temsil ve ilzama yönetim kurulu üyesi {{yeniMudur}} yetkili kılınmasına,"
-      },
-      "belgeler": {
-        "ltd": [
-          "dilekce",
-          "gk_karar",
-          "hazirun",
-          "yon_karar",
-          "gorev_kabul",
-          "imza_beyannamesi",
-          "istifa",
-          "kimlik",
-          "ikametgah",
-          "yabanci",
-          "harc"
-        ],
-        "as": [
-          "dilekce",
-          "gk_karar",
-          "hazirun",
-          "yon_karar",
-          "gorev_kabul",
-          "imza_beyannamesi",
-          "istifa",
-          "kimlik",
-          "ikametgah",
-          "yabanci",
-          "sgk_beyan",
-          "harc"
-        ]
-      },
-      "alanlar": [
-        "eskiMudur",
-        "ayrilisNedeni",
-        "yeniMudur",
-        "yeniMudurTckn",
-        "yeniMudurAdres",
-        "gorevSure",
-        "temsilSekli"
-      ],
-      "notlar": {
-        "ltd": [
-          "Müdürlerin atanması ve görevden alınması genel kurulun devredilemez yetkisidir (TTK md. 616).",
-          "En az bir müdürün yerleşim yeri Türkiye'de olmalı ve temsil yetkisi bulunmalıdır (TTK md. 623).",
-          "Şirket sözleşmesinde müdürün adı yazılı ve süreli ise müdürlükler sözleşme değişikliği isteyebilir; önceden sorun."
-        ],
-        "as": [
-          "Yönetim kurulu üyeleri genel kurulca seçilir (TTK md. 408); temsil şekli yönetim kurulu kararıyla belirlenir (TTK md. 370-371).",
-          "Ara dönemde boşalan üyelik YK tarafından geçici olarak doldurulabilir ve ilk genel kurulun onayına sunulur (TTK md. 363).",
-          "Ortak olan YK üyesi 4/b sigortalısı sayılır; SGK beyanını alın."
-        ]
-      },
-      "gundem": {
-        "ltd": "Şirket müdürlüğüne seçim yapılması",
-        "as": "Yönetim kurulu üyeliğine seçim yapılması"
-      }
-    },
-    {
-      "id": "mudur_ekle",
-      "ad": "Müdür / YK üyesi ekleme",
-      "turler": [
-        "ltd",
-        "as"
-      ],
-      "aciklama": "Mevcut yöneticiler görevde kalırken şirkete ek müdür (AŞ'de yönetim kuruluna yeni üye) seçilmesi.",
-      "sure": {
-        "ltd": "Karardan sonra gecikmeksizin tescil (TSY md. 29).",
-        "as": "Karardan sonra gecikmeksizin tescil (TSY md. 29)."
-      },
-      "dayanak": {
-        "ltd": "TTK md. 616/1-b, 623; TSY md. 29",
-        "as": "TTK md. 359, 408; TSY md. 29"
-      },
-      "karar": {
-        "ltd": "gk",
-        "as": "gk"
-      },
-      "kararMetni": {
-        "ltd": "Şirket müdürlüğüne mevcut müdürlere ek olarak {{gorevSure}} {{ekMudur}} (T.C. Kimlik No: {{ekMudurTckn}}, yerleşim yeri: {{ekMudurAdres}}) seçilmesine ve yeni müdürün şirketi {{ekTemsil}} temsil ve ilzama yetkili kılınmasına,",
-        "as": "Yönetim kurulu üyeliğine {{gorevSure}} {{ekMudur}} (T.C. Kimlik No: {{ekMudurTckn}}, yerleşim yeri: {{ekMudurAdres}}) seçilmesine,"
-      },
-      "belgeler": {
-        "ltd": [
-          "dilekce",
-          "yon_karar",
-          "gk_karar",
-          "hazirun",
-          "gorev_kabul",
-          "imza_beyannamesi",
-          "kimlik",
-          "ikametgah",
-          "yabanci",
-          "harc"
-        ],
-        "as": [
-          "dilekce",
-          "yon_karar",
-          "gk_karar",
-          "hazirun",
-          "gorev_kabul",
-          "imza_beyannamesi",
-          "kimlik",
-          "ikametgah",
-          "yabanci",
-          "sgk_beyan",
-          "harc"
-        ]
-      },
-      "alanlar": [
-        "ekMudur",
-        "ekMudurTckn",
-        "ekMudurAdres",
-        "gorevSure",
-        "ekTemsil"
-      ],
-      "notlar": {
-        "ltd": [
-          "Müdür seçimi genel kurulun devredilemez yetkisidir (TTK md. 616/1-b). Birden çok müdür varsa temsil şekli (münferit / müşterek) açıkça yazılmalıdır."
-        ],
-        "as": [
-          "Yönetim kurulu üye sayısı esas sözleşmedeki sayıyı aşıyorsa önce sözleşme değişikliği gerekir."
-        ]
-      },
-      "gundem": {
-        "ltd": "Şirkete ek müdür seçilmesi",
-        "as": "Yönetim kuruluna yeni üye seçilmesi"
-      }
-    },
-    {
-      "id": "pay",
-      "ad": "Hisse (pay) devri",
-      "turler": [
-        "ltd",
-        "as"
-      ],
-      "aciklama": "Ortaklardan birinin esas sermaye payını başkasına devretmesi.",
-      "sure": {
-        "ltd": "Devirden itibaren 30 gün içinde tescil başvurusu (TSY md. 103).",
-        "as": "AŞ'de pay devri ticaret siciline tescil edilmez; yalnız pay sahibi sayısı bire düşerse 7+7 gün içinde tescil (TSY md. 85)."
-      },
-      "dayanak": {
-        "ltd": "TTK md. 595-598; TSY md. 103",
-        "as": "TTK md. 489-492; TSY md. 85"
-      },
-      "karar": {
-        "ltd": "gk",
-        "as": null
-      },
-      "kararMetni": {
-        "ltd": "Ortak {{devreden}} tarafından sahip olunan {{payTutari}} TL itibari değerli esas sermaye paylarının {{devirBedeli}} TL bedelle {{devralan}} adlı kişiye devrine onay verilmesine (TTK md. 595) ve devrin pay defterine işlenmesine,"
-      },
-      "belgeler": {
-        "ltd": [
-          "dilekce",
-          "gk_karar",
-          "hazirun",
-          "yon_karar",
-          "devir_sozlesmesi",
-          "pay_defteri",
-          "kimlik",
-          "ikametgah",
-          "yabanci",
-          "sgk_beyan",
-          "harc"
-        ],
-        "as": [
-          "dilekce",
-          "pay_defteri",
-          "kimlik",
-          "harc"
-        ]
-      },
-      "alanlar": [
-        "ortaklar",
-        "devreden",
-        "devralan",
-        "payTutari",
-        "devirBedeli"
-      ],
-      "notlar": {
-        "ltd": [
-          "Devir sözleşmesi yazılı olmalı ve imzalar noterce onaylanmalıdır; sözleşmede aksi yoksa genel kurul onayı şarttır (TTK md. 595).",
-          "Devralan, pay defterine kayıtla ortak sıfatı kazanır. Ortak sayısı bire düşerse 7+7 gün içinde ayrıca tescil gerekir (TSY md. 102).",
-          "Devreden ortağın şirkete ve SGK'ya borçlarından sorumluluğu ile vergi borçları (6183 md. 35) konusunda müşteriyi bilgilendirin.",
-          "Devir bedeli üzerinden menkul sermaye iradı / değer artış kazancı doğabilir (GVK mük. md. 80); damga vergisini kontrol edin."
-        ],
-        "as": [
-          "Nama yazılı paylar ciro ve teslimle, hamiline paylar teslimle devredilir; pay defterine işlenir. Sicile tescil gerekmez.",
-          "Pay sahibi sayısı bire düşerse yönetim kurulu 7 gün içinde tescil ettirir (TSY md. 85). Bu durumda bu listedeki dilekçeyi kullanın."
-        ]
-      },
-      "gundem": "Esas sermaye payı devrinin onaylanması"
-    },
-    {
-      "id": "sermaye",
-      "ad": "Sermaye artırımı",
-      "turler": [
-        "ltd",
-        "as"
-      ],
-      "aciklama": "Esas sermayenin nakdi, iç kaynak veya ayni yolla artırılması.",
-      "sure": {
-        "ltd": "Genel kurul kararından itibaren 30 gün içinde (TSY md. 93).",
-        "as": "Karardan itibaren 30 gün içinde; 3 ay içinde tescil edilmezse karar geçersizleşir (TSY md. 72)."
-      },
-      "dayanak": {
-        "ltd": "TTK md. 590; TSY md. 93-94",
-        "as": "TTK md. 456-472; TSY md. 72-73"
-      },
-      "karar": {
-        "ltd": "gk",
-        "as": "gk"
-      },
-      "kararMetni": "Şirketin {{sermaye}} TL olan esas sermayesinin {{yeniSermaye}} TL'ye artırılmasına; artırılan {{artis}} TL'nin {{artisKaynagi}} karşılanmasına ve şirket sözleşmesinin \"Sermaye\" başlıklı maddesinin ekli tadil metnindeki şekilde değiştirilmesine,",
-      "tadil": {
-        "baslik": "Sermaye",
-        "yeni": "Şirketin sermayesi {{yeniSermaye}} TL'dir. Önceki sermaye olan {{sermaye}} TL tamamen ödenmiştir. Artırılan {{artis}} TL {{artisKaynagi}} karşılanmıştır. Sermaye payları ortaklar arasında şöyle dağılmıştır: (ortak, pay sayısı, itibari değer)"
-      },
-      "belgeler": {
-        "ltd": [
-          "dilekce",
-          "gk_karar",
-          "hazirun",
-          "yon_karar",
-          "tadil",
-          "sermaye_raporu",
-          "blokaj_ltd",
-          "rekabet",
-          "ayni_sermaye",
-          "harc"
-        ],
-        "as": [
-          "dilekce",
-          "gk_karar",
-          "yon_karar",
-          "hazirun",
-          "tadil",
-          "yk_beyan",
-          "sermaye_raporu",
-          "blokaj_as",
-          "rekabet",
-          "ayni_sermaye",
-          "izin",
-          "harc"
-        ]
-      },
-      "alanlar": [
-        "sermaye",
-        "yeniSermaye",
-        "artisKaynagi",
-        "ortaklar"
-      ],
-      "notlar": {
-        "ltd": [
-          "Rekabet Kurumu payı artırılan tutarın on binde 4'üdür.",
-          "İç kaynaklardan artırımda, genel kurulca onaylı yıllık bilanço (6 aydan eskiyse ara bilanço) ve müdürler kurulunun açık beyanı verilirse SMMM/YMM raporu aranmaz (TSY md. 94/2).",
-          "Sermaye artırımı sözleşme değişikliğidir: esas sermayenin üçte ikisini temsil eden ortakların oyu gerekir (TTK md. 621)."
-        ],
-        "as": [
-          "Kayıtlı sermaye sisteminde karar yönetim kurulunundur; bu durumda karar türünü uyarlayın.",
-          "Rüçhan hakkı sınırlanıyorsa YK raporu gerekir (TSY md. 73/1-ğ)."
-        ]
-      },
-      "gundem": "Esas sermayenin artırılması ve şirket sözleşmesinin \"Sermaye\" maddesinin tadili"
-    },
-    {
-      "id": "azaltim",
-      "ad": "Sermaye azaltımı",
-      "turler": [
-        "ltd",
-        "as"
-      ],
-      "aciklama": "Esas sermayenin azaltılması (zarar kapatma veya ortaklara iade).",
-      "sure": {
-        "ltd": "Alacaklılara üç ilan ve ödeme/teminattan sonra tescil.",
-        "as": "Alacaklılara üç ilan ve ödeme/teminattan sonra tescil."
-      },
-      "dayanak": {
-        "ltd": "TTK md. 592; TSY md. 96-98",
-        "as": "TTK md. 473-475; TSY md. 79-81"
-      },
-      "karar": {
-        "ltd": "gk",
-        "as": "gk"
-      },
-      "kararMetni": "Şirketin {{sermaye}} TL olan esas sermayesinin {{yeniSermaye}} TL'ye azaltılmasına; azaltmanın ekli raporda gösterilen sebep ve şekilde yapılmasına, raporun onaylanmasına, alacaklılara kanuni çağrının yapılmasına ve şirket sözleşmesinin \"Sermaye\" başlıklı maddesinin ekli tadil metnindeki şekilde değiştirilmesine,",
-      "tadil": {
-        "baslik": "Sermaye",
-        "yeni": "Şirketin sermayesi {{yeniSermaye}} TL'dir. (Payların ortaklar arasındaki dağılımı)"
-      },
-      "belgeler": {
-        "ltd": [
-          "dilekce",
-          "gk_karar",
-          "hazirun",
-          "yon_karar",
-          "azaltim_raporu",
-          "azaltim_smmm",
-          "tadil",
-          "alacakli_ilan",
-          "alacak_odeme",
-          "harc"
-        ],
-        "as": [
-          "dilekce",
-          "gk_karar",
-          "yon_karar",
-          "hazirun",
-          "azaltim_raporu",
-          "azaltim_smmm",
-          "tadil",
-          "alacakli_ilan",
-          "alacak_odeme",
-          "izin",
-          "harc"
-        ]
-      },
-      "alanlar": [
-        "sermaye",
-        "yeniSermaye"
-      ],
-      "notlar": {
-        "ltd": [
-          "Ltd'de sermaye 50.000 TL'nin altına indirilemez; zarar kapatma amaçlı azaltımda alacaklı çağrısından vazgeçilebilir (TSY md. 96/2)."
-        ],
-        "as": [
-          "Zarar kapatma amaçlı azaltımda YK kararıyla alacaklı çağrısından vazgeçilebilir (TSY md. 79/3). Eş zamanlı artırım varsa TSY md. 81 belgeleri de gerekir."
-        ]
-      },
-      "gundem": "Esas sermayenin azaltılması ve şirket sözleşmesinin \"Sermaye\" maddesinin tadili"
+      "gundem": "Şirket merkezinin nakli (yeni merkez: {{yeniIl}}) ve şirket sözleşmesinin \"Şirketin Merkezi\" maddesinin tadili",
+      "grup": "soz",
+      "maliyet": [
+        "tescil",
+        "temsilci"
+      ]
     },
     {
       "id": "unvan",
@@ -1272,6 +2959,7 @@
           "dilekce",
           "gk_karar",
           "hazirun",
+          "temsil_belgesi",
           "yon_karar",
           "tadil",
           "taahhutname",
@@ -1283,6 +2971,7 @@
           "gk_karar",
           "yon_karar",
           "hazirun",
+          "temsil_belgesi",
           "tadil",
           "taahhutname",
           "imza_beyannamesi",
@@ -1304,7 +2993,11 @@
           "Unvan 'anonim şirketi' ibaresini içermelidir (TTK md. 43). Yeni unvanla imza beyannamesi düzenlenir."
         ]
       },
-      "gundem": "Ticaret unvanının değiştirilmesi ve şirket sözleşmesinin ilgili maddesinin tadili"
+      "gundem": "Ticaret unvanının değiştirilmesi ve şirket sözleşmesinin ilgili maddesinin tadili",
+      "grup": "soz",
+      "maliyet": [
+        "degisiklik"
+      ]
     },
     {
       "id": "faaliyet",
@@ -1336,6 +3029,7 @@
           "dilekce",
           "gk_karar",
           "hazirun",
+          "temsil_belgesi",
           "yon_karar",
           "tadil",
           "taahhutname",
@@ -1347,6 +3041,7 @@
           "gk_karar",
           "yon_karar",
           "hazirun",
+          "temsil_belgesi",
           "tadil",
           "taahhutname",
           "izin",
@@ -1369,7 +3064,11 @@
           "İzne tabi faaliyetlerde (finans, sigorta vb.) Bakanlık / kurum izni olmadan tescil yapılmaz (TSY md. 71/1-a)."
         ]
       },
-      "gundem": "Şirketin amaç ve konusunun değiştirilmesi ve şirket sözleşmesinin ilgili maddesinin tadili"
+      "gundem": "Şirketin amaç ve konusunun değiştirilmesi ve şirket sözleşmesinin ilgili maddesinin tadili",
+      "grup": "soz",
+      "maliyet": [
+        "degisiklik"
+      ]
     },
     {
       "id": "sube",
@@ -1434,176 +3133,627 @@
           "Şube unvanı merkez unvanına 'şube' ibaresi eklenerek oluşturulur (TSY md. 119)."
         ]
       },
-      "gundem": "Şube açılması"
+      "gundem": "Şube açılması",
+      "grup": "soz",
+      "maliyet": [
+        "tescil|Şube tescili",
+        "temsilci|Şube müdürü"
+      ]
     },
     {
-      "id": "denetci",
-      "ad": "Denetçi seçimi",
+      "id": "sube_kapanis",
+      "ad": "Şube kapanışı",
       "turler": [
         "ltd",
         "as"
       ],
-      "aciklama": "Bağımsız denetime tabi şirketlerde denetçinin seçimi ve tescili.",
+      "aciklama": "Tescilli şubenin faaliyetine son verilmesi ve kaydının silinmesi.",
       "sure": {
-        "ltd": "Her faaliyet dönemi için dönemin 4. ayı sonuna kadar seçim, gecikmeksizin tescil (TSY md. 108).",
-        "as": "Her faaliyet dönemi için dönemin 4. ayı sonuna kadar seçim, gecikmeksizin tescil (TSY md. 108)."
+        "ltd": "Karardan sonra gecikmeksizin, şubenin kayıtlı olduğu müdürlüğe. Vergi dairesine 1 ay içinde bildirim (VUK md. 168/1).",
+        "as": "Karardan sonra gecikmeksizin, şubenin kayıtlı olduğu müdürlüğe. Vergi dairesine 1 ay içinde bildirim (VUK md. 168/1)."
       },
       "dayanak": {
-        "ltd": "TTK md. 397-399, 635; TSY md. 108",
-        "as": "TTK md. 397-399; TSY md. 108"
+        "ltd": "TSY md. 125/1-a; TTK md. 40/3",
+        "as": "TSY md. 125/1-a; TTK md. 40/3"
       },
       "karar": {
-        "ltd": "gk",
-        "as": "gk"
+        "ltd": "yon",
+        "as": "yon"
       },
-      "kararMetni": "{{donem}} hesap dönemi için şirketin denetimini yapmak üzere denetçi olarak {{denetci}} seçilmesine,",
+      "gundem": "Şube kapatılması",
+      "kararMetni": "Şirketin {{kapananSubeAdres}} adresindeki {{kapananSube}} unvanlı şubesinin {{subeKapanisTarihi}} tarihi itibarıyla kapatılmasına, şube müdürünün temsil yetkisinin kaldırılmasına ve şube kaydının sicilden silinmesine,",
       "belgeler": {
         "ltd": [
           "dilekce",
-          "gk_karar",
-          "hazirun",
           "yon_karar",
-          "denetci_beyan",
+          "vergi_yoklama",
           "harc"
         ],
         "as": [
           "dilekce",
-          "gk_karar",
           "yon_karar",
-          "hazirun",
-          "denetci_beyan",
+          "vergi_yoklama",
           "harc"
         ]
       },
       "alanlar": [
-        "denetci",
-        "donem"
+        "kapananSube",
+        "kapananSubeAdres",
+        "subeKapanisTarihi"
       ],
       "notlar": {
         "ltd": [
-          "Yalnız Cumhurbaşkanı kararındaki ölçütlerle bağımsız denetime tabi şirketler için gereklidir; eşikleri o yıl için kontrol edin."
+          "Başvuru şubenin kayıtlı olduğu müdürlüğe yapılır.",
+          "Şubede işçi varsa SGK işyeri dosyasını, varsa yazarkasa ve POS kayıtlarını kapatın."
         ],
         "as": [
-          "Yalnız Cumhurbaşkanı kararındaki ölçütlerle bağımsız denetime tabi şirketler için gereklidir; eşikleri o yıl için kontrol edin."
+          "Başvuru şubenin kayıtlı olduğu müdürlüğe yapılır.",
+          "Şubede işçi varsa SGK işyeri dosyasını, varsa yazarkasa ve POS kayıtlarını kapatın."
         ]
       },
-      "gundem": "Denetçi seçimi"
+      "grup": "soz",
+      "maliyet": [
+        "silme"
+      ]
     },
     {
-      "id": "tasfiye",
-      "ad": "Tasfiyeye giriş (fesih)",
+      "id": "s_adres",
+      "ad": "Adres değişikliği (aynı sicil bölgesinde)",
+      "son": {
+        "adresSon": "yeniAdres"
+      },
+      "aciklama": "İşletmenin aynı müdürlüğün bölgesinde başka adrese taşınması.",
+      "sure": {
+        "sahis": "Taşınmadan sonra gecikmeksizin; vergi dairesine 1 ay içinde bildirim (VUK md. 168/1)."
+      },
+      "dayanak": {
+        "sahis": "TSY md. 29, 50/3"
+      },
+      "talepMetni": "İşletme merkezinin {{adres}} adresinden {{yeniAdres}} adresine taşındığının tescili",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "taahhutname_sahis",
+          "vergi_yoklama",
+          "adres_belge",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "adres",
+        "yeniAdres",
+        "yerlesim",
+        "nace",
+        "faaliyet",
+        "acilisTarihi",
+        "sermaye"
+      ],
+      "notlar": {
+        "sahis": [
+          "Başka müdürlüğün bölgesine taşınıyorsa \"Merkez nakli\" işlemini seçin."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "soz",
+      "maliyet": [
+        "degisiklik"
+      ]
+    },
+    {
+      "id": "s_merkez",
+      "ad": "Merkez nakli (başka sicil bölgesine)",
+      "son": {
+        "adresSon": "yeniAdres"
+      },
+      "aciklama": "İşletme merkezinin başka bir müdürlüğün bölgesine taşınması.",
+      "sure": {
+        "sahis": "Taşınmadan sonra gecikmeksizin, yeni merkezin müdürlüğüne."
+      },
+      "dayanak": {
+        "sahis": "TSY md. 111-113"
+      },
+      "talepMetni": "İşletme merkezinin {{adres}} adresinden {{yeniIl}} sınırlarındaki {{yeniAdres}} adresine nakledildiğinin tescili",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "taahhutname_sahis",
+          "sicil_ozeti",
+          "imza_beyannamesi",
+          "vergi_yoklama",
+          "adres_belge",
+          "kimlik",
+          "oda_kayit",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "adres",
+        "yeniIl",
+        "yeniAdres",
+        "yerlesim",
+        "nace",
+        "faaliyet",
+        "acilisTarihi",
+        "sermaye"
+      ],
+      "notlar": {
+        "sahis": [
+          "Dilekçedeki sicil numarası eski müdürlüğün numarasıdır; yeni müdürlük yeni numara verir.",
+          "Eski kayıt, yeni tescilin bildirilmesiyle silinir (TSY md. 113/1)."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "soz",
+      "maliyet": [
+        "tescil"
+      ]
+    },
+    {
+      "id": "s_unvan",
+      "ad": "Unvan değişikliği",
+      "son": {
+        "unvanSon": "yeniUnvan"
+      },
+      "aciklama": "Ticaret unvanındaki ekin (ya da değişen soyadın) güncellenmesi.",
+      "sure": {
+        "sahis": "Değişiklikten sonra gecikmeksizin."
+      },
+      "dayanak": {
+        "sahis": "TTK md. 41, 46; TSY md. 29, 44"
+      },
+      "talepMetni": "Ticaret unvanının \"{{yeniUnvan}}\" olarak değiştirildiğinin tescili",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "taahhutname_sahis",
+          "imza_beyannamesi",
+          "vergi_levha",
+          "kimlik",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "yeniUnvan",
+        "adres",
+        "yerlesim",
+        "nace",
+        "faaliyet",
+        "acilisTarihi",
+        "sermaye"
+      ],
+      "notlar": {
+        "sahis": [
+          "Yeni unvanda ad ve soyad kısaltılmadan yer almalıdır (TTK md. 41).",
+          "Ad kanunen değişirse unvan olduğu gibi kalabilir (TSY md. 44/6)."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "soz",
+      "maliyet": [
+        "degisiklik"
+      ]
+    },
+    {
+      "id": "s_faaliyet",
+      "ad": "Faaliyet konusu değişikliği",
+      "son": {
+        "faaliyetSon": "yeniFaaliyet",
+        "naceSon": "yeniNace"
+      },
+      "aciklama": "İşletme konusunun ve NACE kodunun değiştirilmesi.",
+      "sure": {
+        "sahis": "Değişiklikten sonra gecikmeksizin; vergi dairesine 1 ay içinde bildirim (VUK md. 168/1)."
+      },
+      "dayanak": {
+        "sahis": "TSY md. 24, 29, 50/3"
+      },
+      "talepMetni": "İşletme konusunun \"{{yeniFaaliyet}}\" (NACE: {{yeniNace}}) olarak değiştirildiğinin tescili",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "taahhutname_sahis",
+          "vergi_levha",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "yeniFaaliyet",
+        "yeniNace",
+        "adres",
+        "yerlesim",
+        "acilisTarihi",
+        "sermaye"
+      ],
+      "notlar": {
+        "sahis": [
+          "Önce vergi dairesinde NACE kodunu güncelleyin; müdürlük vergi levhasıyla karşılaştırır."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "soz",
+      "maliyet": [
+        "degisiklik"
+      ]
+    },
+    {
+      "id": "s_sube",
+      "ad": "Şube açılışı",
+      "aciklama": "Şahıs işletmesine bağlı şubenin tescili.",
+      "sure": {
+        "sahis": "Şube açıldıktan sonra gecikmeksizin, şubenin bulunduğu yer müdürlüğüne."
+      },
+      "dayanak": {
+        "sahis": "TTK md. 40/3; TSY md. 118-121"
+      },
+      "talepMetni": "İşletmemin {{subeAdres}} adresinde \"{{unvanSon}} {{subeAdi}} Şubesi\" unvanıyla açılan şubesinin tescili",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "taahhutname_sahis",
+          "imza_beyannamesi",
+          "sicil_kayit",
+          "vergi_yoklama",
+          "adres_belge",
+          "kimlik",
+          "oda_kayit",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "subeAdi",
+        "subeAdres",
+        "adres",
+        "yerlesim",
+        "nace",
+        "faaliyet",
+        "acilisTarihi",
+        "sermaye"
+      ],
+      "notlar": {
+        "sahis": [
+          "Merkez başka müdürlükteyse önce merkez kaydının güncel örneğini alın.",
+          "Vergi dairesine şube bildirimi yapın; işçi çalışacaksa SGK işyeri dosyası açın."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "soz",
+      "maliyet": [
+        "tescil|Şube tescili"
+      ]
+    },
+    {
+      "id": "s_sube_kapanis",
+      "ad": "Şube kapanışı",
+      "aciklama": "Şahıs işletmesinin şube kaydının silinmesi.",
+      "sure": {
+        "sahis": "Kapanıştan sonra gecikmeksizin; vergi dairesine 1 ay içinde bildirim (VUK md. 168/1)."
+      },
+      "dayanak": {
+        "sahis": "TSY md. 125/1-a"
+      },
+      "talepMetni": "{{kapananSubeAdres}} adresindeki {{kapananSube}} unvanlı şubemin {{subeKapanisTarihi}} tarihinde kapandığının tescili ve kaydının silinmesi",
+      "belgeler": {
+        "sahis": [
+          "dilekce",
+          "vergi_yoklama",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "kapananSube",
+        "kapananSubeAdres",
+        "subeKapanisTarihi"
+      ],
+      "notlar": {
+        "sahis": [
+          "Başvuru şubenin kayıtlı olduğu müdürlüğe yapılır."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "soz",
+      "maliyet": [
+        "silme"
+      ]
+    },
+    {
+      "id": "tur_degistirme",
+      "ad": "Tür değiştirme (Ltd ↔ AŞ)",
       "turler": [
         "ltd",
         "as"
       ],
-      "aciklama": "Şirketin sona ermesi ve tasfiye memurunun tescili.",
+      "aciklama": "Limited şirketin anonim, anonim şirketin limited şirkete dönüşmesi. Tüzel kişilik aynen devam eder.",
       "sure": {
-        "ltd": "Karardan sonra gecikmeksizin; ardından alacaklılara 3 ilan.",
-        "as": "Karardan sonra gecikmeksizin; ardından alacaklılara 3 ilan."
+        "ltd": "Belgeler genel kuruldan 30 gün önce ortakların incelemesine açılır (TTK md. 188); karardan sonra gecikmeksizin tescil.",
+        "as": "Belgeler genel kuruldan 30 gün önce ortakların incelemesine açılır (TTK md. 188); karardan sonra gecikmeksizin tescil."
       },
       "dayanak": {
-        "ltd": "TTK md. 636-643; TSY md. 86, 104",
-        "as": "TTK md. 529-548; TSY md. 86"
+        "ltd": "TTK md. 180-190; TSY md. 130-131",
+        "as": "TTK md. 180-190; TSY md. 130-131"
       },
       "karar": {
         "ltd": "gk",
         "as": "gk"
       },
-      "kararMetni": "Şirketin feshedilerek tasfiyeye girmesine; tasfiye memuru olarak {{tasfiyeMemuru}} seçilmesine, şirketin bundan sonra \"Tasfiye Halinde {{unvan}}\" unvanını kullanmasına ve tasfiye memurunun şirketi bu unvan altında münferit imzasıyla temsil ve ilzamına,",
+      "gundem": "Tür değiştirme planının ve yeni türün şirket sözleşmesinin onaylanması",
+      "kararMetni": "Yönetim organınca hazırlanan {{planTarihi}} tarihli tür değiştirme planının ve ekindeki yeni şirket sözleşmesinin onaylanmasına; {{bilancoTarihi}} tarihli bilanço esas alınarak şirket türünün {{yeniTurAd}} olarak değiştirilmesine ve şirketin \"{{yeniTurUnvan}}\" unvanıyla devam etmesine,",
       "belgeler": {
         "ltd": [
           "dilekce",
           "gk_karar",
           "hazirun",
+          "temsil_belgesi",
           "yon_karar",
+          "tur_kurulus",
+          "tur_plani",
+          "tur_raporu",
+          "tur_vazgecme",
+          "tur_inceleme",
+          "tur_bilanco",
+          "tur_smmm",
+          "mal_listesi",
           "imza_beyannamesi",
-          "tasfiye_kabul",
           "kimlik",
           "harc"
         ],
         "as": [
           "dilekce",
           "gk_karar",
-          "yon_karar",
           "hazirun",
+          "temsil_belgesi",
+          "yon_karar",
+          "tur_kurulus",
+          "tur_plani",
+          "tur_raporu",
+          "tur_vazgecme",
+          "tur_inceleme",
+          "tur_bilanco",
+          "tur_smmm",
+          "mal_listesi",
           "imza_beyannamesi",
-          "tasfiye_kabul",
           "kimlik",
           "izin",
           "harc"
         ]
       },
       "alanlar": [
-        "unvan",
-        "tasfiyeMemuru"
+        "yeniTurUnvan",
+        "planTarihi",
+        "bilancoTarihi",
+        "ozvarlik",
+        "odenmisSermaye",
+        "smmm",
+        "raporTarihi",
+        "kayitliMallar",
+        "adres"
       ],
       "notlar": {
         "ltd": [
-          "Fesih kararı için esas sermayenin üçte ikisini temsil eden ortakların oyu gerekir (TTK md. 621).",
-          "Tasfiye başlangıç bilançosu çıkarılır, vergi dairesine tasfiyeye giriş bildirilir; kurumlar vergisinde tasfiye dönemi başlar (KVK md. 17).",
-          "Alacaklılara sicil gazetesinde yedişer gün arayla üç ilan yapılır (TTK md. 541)."
+          "Karar nisabı: sermayenin en az dörtte üçüne sahip olmaları şartıyla ortakların dörtte üçü (TTK md. 189/1-c).",
+          "Anonim şirketin asgari sermayesi 250.000 TL'dir. Mevcut sermaye düşükse artırım gerekir.",
+          "Vergi: KVK md. 19-20'deki şartlarla yapılan tür değişikliği devir sayılır ve kazanç vergilendirilmez; beyannameleri süresinde verin.",
+          "Limited şirket ortağı kamu borcundan payı oranında sorumludur (6183 md. 35); anonim şirkette pay sahibinin bu sorumluluğu yoktur, ama tür değişikliğinden önceki borçlar için sorumluluk sürer (TTK md. 190, 158)."
         ],
         "as": [
-          "Tasfiye başlangıç bilançosu çıkarılır; alacaklılara üç ilan yapılır (TTK md. 541)."
+          "Karar nisabı: esas sermayenin üçte ikisini karşılaması şartıyla toplantıdaki oyların üçte ikisi; ek ödeme ya da kişisel edim yükümlülüğü doğacaksa tüm ortakların onayı (TTK md. 189/1-a).",
+          "Limited şirkette ortak sayısı elliyi aşamaz (TTK md. 574/1).",
+          "Vergi: KVK md. 19-20'deki şartlarla yapılan tür değişikliği devir sayılır ve kazanç vergilendirilmez; beyannameleri süresinde verin.",
+          "Limited şirkete dönüşünce ortaklar kamu borçlarından payları oranında sorumlu olur (6183 md. 35); müşteriyi uyarın."
         ]
       },
-      "gundem": "Şirketin feshi, tasfiyeye girmesi ve tasfiye memuru seçimi"
+      "grup": "yapi",
+      "maliyet": [
+        "istisna",
+        "hizmetYapi"
+      ]
     },
     {
-      "id": "kapanis",
-      "ad": "Tasfiye sonu (sicilden terkin)",
-      "turler": [
-        "ltd",
-        "as"
-      ],
-      "aciklama": "Tasfiyenin tamamlanması ve şirket kaydının silinmesi.",
+      "id": "s_devir",
+      "ad": "Ticari işletmenin devri",
+      "aciklama": "İşletmenin bütün halinde başka bir gerçek ya da tüzel kişiye devredilmesi.",
       "sure": {
-        "ltd": "Son ilandan itibaren en az 6 ay geçtikten sonra (TTK md. 541, 542).",
-        "as": "Son ilandan itibaren en az 6 ay geçtikten sonra (TTK md. 541, 542)."
+        "sahis": "Devirden itibaren 15 gün içinde (TSY md. 51/1)."
       },
       "dayanak": {
-        "ltd": "TTK md. 541-545; TSY md. 86/2",
-        "as": "TTK md. 541-545; TSY md. 86/2"
+        "sahis": "TTK md. 11/3; TSY md. 51, 133"
       },
-      "karar": {
-        "ltd": "gk",
-        "as": "gk"
-      },
-      "kararMetni": "Tasfiye memurunca hazırlanan {{kapanisTarihi}} tarihli tasfiye sonu bilançosunun onaylanmasına, tasfiyenin tamamlandığının kabulüne, tasfiye memurunun ibrasına ve şirketin ticaret sicilinden kaydının silinmesine,",
+      "talepMetni": "İşletmemin bütün halinde {{devralanIsletme}} adına devredildiğinin, ekli devir sözleşmesinin tamamının tescili ve adıma olan kaydın silinmesi",
       "belgeler": {
-        "ltd": [
+        "sahis": [
           "dilekce",
-          "gk_karar",
-          "hazirun",
-          "yon_karar",
-          "kesin_bilanco",
-          "alacakli_ilan",
-          "harc"
-        ],
-        "as": [
-          "dilekce",
-          "gk_karar",
-          "yon_karar",
-          "hazirun",
-          "kesin_bilanco",
-          "alacakli_ilan",
+          "isletme_devir",
+          "kimlik",
+          "vergi_terk",
           "harc"
         ]
       },
       "alanlar": [
-        "unvan",
-        "kapanisTarihi"
+        "adres",
+        "devralanIsletme",
+        "devralanAdres",
+        "isletmeBedeli",
+        "odemeSekli",
+        "haricUnsurlar"
+      ],
+      "notlar": {
+        "sahis": [
+          "Devralan gerçek kişi kendi adına ayrıca \"Kuruluş (ilk tescil)\" başvurusu yapar.",
+          "Devir vaadi ve şarta bağlı devir tescil edilmez (TSY md. 133/4).",
+          "Devralan, işletmenin borçlarından da sorumlu olur; devreden iki yıl müteselsilen sorumlu kalır (TBK md. 202).",
+          "Devredenin vergisi: ticari kazanç ve KDV yönünden ayrıca hesaplayın."
+        ]
+      },
+      "turler": [
+        "sahis"
+      ],
+      "karar": {
+        "sahis": null
+      },
+      "grup": "yapi",
+      "maliyet": [
+        "silme|Devredenin kaydının silinmesi",
+        {
+          "not": "Devir sözleşmesinin ilanı uzun olduğundan ilan ücreti yüksek olabilir; tescil harcını müdürlükten teyit edin."
+        }
+      ]
+    },
+    {
+      "id": "acentelik",
+      "ad": "Acentelik tescili",
+      "turler": [
+        "ltd",
+        "as",
+        "sahis"
+      ],
+      "aciklama": "Müvekkil adına sözleşme yapma yetkisi alan acentenin (ör. sigorta) bu yetkiyi tescil ettirmesi.",
+      "sure": {
+        "ltd": "Yetki belgesinin alınmasından sonra gecikmeksizin.",
+        "as": "Yetki belgesinin alınmasından sonra gecikmeksizin.",
+        "sahis": "Yetki belgesinin alınmasından sonra gecikmeksizin."
+      },
+      "dayanak": {
+        "ltd": "TTK md. 107; TSY md. 48",
+        "as": "TTK md. 107; TSY md. 48",
+        "sahis": "TTK md. 107; TSY md. 48"
+      },
+      "karar": {
+        "ltd": null,
+        "as": null,
+        "sahis": null
+      },
+      "talepMetni": "{{muvekkil}} tarafından {{acenteBelge}} sayılı belgeyle verilen acentelik yetkisinin ({{acenteYetki}}; süre: {{acenteSure}}) tescili",
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "acente_belge",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "acente_belge",
+          "harc"
+        ],
+        "sahis": [
+          "dilekce",
+          "acente_belge",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "muvekkil",
+        "acenteBelge",
+        "acenteYetki",
+        "acenteSure"
       ],
       "notlar": {
         "ltd": [
-          "Defterler ve belgeler tasfiye memurunca 10 yıl saklanır (TTK md. 545).",
-          "Tasfiye sonu beyannamesi vergi dairesine verilir ve mükellefiyet terk ettirilir; SGK işyeri kaydı kapatılır."
+          "Yetki belgesini acente tescil ettirir (TTK md. 107/2).",
+          "Faaliyet konusu acenteliği kapsamıyorsa önce faaliyet konusu değişikliği gerekir."
         ],
         "as": [
-          "Defterler ve belgeler 10 yıl saklanır (TTK md. 545). Tasfiye sonu kurumlar vergisi beyannamesini unutmayın."
+          "Yetki belgesini acente tescil ettirir (TTK md. 107/2).",
+          "Faaliyet konusu acenteliği kapsamıyorsa önce faaliyet konusu değişikliği gerekir."
+        ],
+        "sahis": [
+          "Yetki belgesini acente tescil ettirir (TTK md. 107/2)."
         ]
       },
-      "gundem": "Tasfiye sonu bilançosunun onaylanması ve şirketin sicilden terkini"
+      "grup": "dig",
+      "maliyet": [
+        "degisiklik"
+      ]
+    },
+    {
+      "id": "acentelik_fesih",
+      "ad": "Acenteliğin sona ermesi",
+      "turler": [
+        "ltd",
+        "as",
+        "sahis"
+      ],
+      "aciklama": "Tescilli acentelik yetkisinin sicilden silinmesi.",
+      "sure": {
+        "ltd": "Fesihten sonra gecikmeksizin.",
+        "as": "Fesihten sonra gecikmeksizin.",
+        "sahis": "Fesihten sonra gecikmeksizin."
+      },
+      "dayanak": {
+        "ltd": "TSY md. 29/3, 48",
+        "as": "TSY md. 29/3, 48",
+        "sahis": "TSY md. 29/3, 48"
+      },
+      "karar": {
+        "ltd": null,
+        "as": null,
+        "sahis": null
+      },
+      "talepMetni": "{{muvekkil}} adına kayıtlı acentelik yetkisinin {{acenteFesih}} sayılı belgeyle sona erdiğinin tescili ve kaydın silinmesi",
+      "belgeler": {
+        "ltd": [
+          "dilekce",
+          "acente_fesih",
+          "harc"
+        ],
+        "as": [
+          "dilekce",
+          "acente_fesih",
+          "harc"
+        ],
+        "sahis": [
+          "dilekce",
+          "acente_fesih",
+          "harc"
+        ]
+      },
+      "alanlar": [
+        "muvekkil",
+        "acenteFesih"
+      ],
+      "notlar": {
+        "ltd": [
+          "Kayıt silinmezse yetkinin sona erdiği iyi niyetli üçüncü kişilere karşı ileri sürülemeyebilir (TTK md. 36)."
+        ],
+        "as": [
+          "Kayıt silinmezse yetkinin sona erdiği iyi niyetli üçüncü kişilere karşı ileri sürülemeyebilir (TTK md. 36)."
+        ],
+        "sahis": [
+          "Kayıt silinmezse yetkinin sona erdiği iyi niyetli üçüncü kişilere karşı ileri sürülemeyebilir (TTK md. 36)."
+        ]
+      },
+      "grup": "dig",
+      "maliyet": [
+        "silme"
+      ]
     }
   ],
   "sablonlar": {
@@ -1613,7 +3763,7 @@
     },
     "dilekce": {
       "ad": "Tescil dilekçesi",
-      "metin": "{{mudurluk}}'NE\n\nMüdürlüğünüzün {{sicilNo}} sicil numarasında kayıtlı (MERSİS No: {{mersis}}) \"{{unvan}}\" şirketimizin {{kararlar}} ile aşağıdaki hususlar karara bağlanmıştır:\n\n{{islemListesi}}\n\nSöz konusu değişikliklerin ticaret siciline tescili ve Türkiye Ticaret Sicili Gazetesi'nde ilanı hususunda gereğini arz ederiz.\n\n{{tarih}}\n\n{{unvanSon}}\n{{basvuran}} – {{sifat}}\nT.C. Kimlik No: {{tckn}}\nİmza / Kaşe\n\nİletişim: {{telefon}}\n\nEKLER:\n{{ekler}}"
+      "metin": "{{mudurluk}}'NE\n\nMüdürlüğünüzün {{sicilNo}} sicil numarasında kayıtlı (MERSİS No: {{mersis}}) \"{{unvan}}\" {{kararCumlesi}}\n\n{{islemListesi}}\n\nYukarıdaki hususların ticaret siciline tescili ve Türkiye Ticaret Sicili Gazetesi'nde ilanı hususunda gereğini arz ederiz.\n\n{{tarih}}\n\n{{unvanSon}}\n{{basvuran}} – {{sifat}}\nT.C. Kimlik No: {{tckn}}\nİmza / Kaşe\n\nİletişim: {{telefon}}\n\nEKLER:\n{{ekler}}"
     },
     "yon_karar": {
       "ad": "Müdür(ler) kurulu / yönetim kurulu kararı",
@@ -1667,13 +3817,134 @@
     "faaliyet_raporu": {
       "ad": "Yıllık faaliyet raporu",
       "metin": "{{unvan}}\n{{donemler}} FAALİYET DÖNEMİ / DÖNEMLERİ YILLIK FAALİYET RAPORU\n\nŞirketin unvanı : {{unvan}}\nTicaret sicil no: {{sicilNo}}   MERSİS no: {{mersis}}\nMerkez adresi   : {{adresSon}}\nSermaye         : {{sermaye}} TL\nOrtaklık yapısı :\n{{ortaklar}}\nMüdür(ler) / yönetim kurulu: {{ibraEdilenlerSon}}\n\n1. Şirketin faaliyet konusu ve dönem içindeki faaliyetleri: ..........\n2. Finansal durum (aktif toplamı, özkaynak, net satışlar, dönem kâr/zararı): ..........\n3. Dönem içinde yapılan yatırımlar ve önemli olaylar: ..........\n4. Kâr / zarar hakkında öneri: {{karZarar}}\n\nMüdür(ler) / Yönetim Kurulu\n{{ibraEdilenlerSon}}\nİmza"
+    },
+    "dilekce_sahis": {
+      "ad": "Tescil dilekçesi",
+      "metin": "{{mudurluk}}'NE\n\nMüdürlüğünüzün {{sicilNo}} sicil numarasında (MERSİS No: {{mersis}}) \"{{unvan}}\" unvanıyla kayıtlı ticari işletmeyle ilgili olarak:\n\n{{islemListesi}}\n\nhususunda ticaret sicili işleminin yapılmasını ve Türkiye Ticaret Sicili Gazetesi'nde ilanını arz ederim.\n\n{{tarih}}\n\n{{basvuran}} – {{sifat}}\nT.C. Kimlik No: {{tckn}}\nİmza\n\nİletişim: {{telefon}}\n\nEKLER:\n{{ekler}}"
+    },
+    "dilekce_kurulus_sahis": {
+      "ad": "Şahıs işletmesi tescil dilekçesi",
+      "metin": "{{mudurluk}}'NE\n\n{{adres}} adresinde {{acilisTarihi}} tarihinde faaliyete başlayan ticari işletmemin aşağıdaki bilgilerle ticaret siciline tescilini, Türkiye Ticaret Sicili Gazetesi'nde ilanını ve oda kaydımın yapılmasını arz ederim.\n\nTicaret unvanı   : {{unvan}}\nİşletme sahibi   : {{basvuran}}\nT.C. kimlik no   : {{tckn}}\nYerleşim yeri    : {{yerlesim}}\nİşletme merkezi  : {{adres}}\nİşletme konusu   : {{faaliyet}} (NACE: {{nace}})\nSermaye          : {{sermayeSatiri}}\nTemsilci         : İşletme sahibi (ayrıca temsilci atanmadı)\n\n{{tarih}}\n\n{{basvuran}}\nİmza\n\nİletişim: {{telefon}}\n\nEKLER:\n{{ekler}}"
+    },
+    "taahhutname_sahis": {
+      "ad": "Taahhütname – şahıs işletmesi (TSY md. 24, 49)",
+      "metin": "TAAHHÜTNAME\n\n{{mudurluk}}'NE\n\nTicaret unvanı           : {{unvanSon}}\nİşletme sahibi           : {{basvuran}}\nT.C. kimlik no           : {{tckn}}\nYerleşim yeri            : {{yerlesim}}\nSermayesi                : {{sermayeSatiri}}\nMerkezi (adresi)         : {{adresSon}}\nİşletmenin açılış tarihi : {{acilisTarihi}}\nGerçek faaliyet konusu   : {{faaliyetSon}}\nNACE kodu                : {{naceSon}}\n\nYukarıdaki bilgilerin doğru olduğunu, aksinin tespit edilmesi durumunda sorumluluğun tarafıma ait olduğunu Ticaret Sicili Yönetmeliği'nin 24. maddesi uyarınca kabul ve taahhüt ederim.\n\n{{tarih}}\n\n{{basvuran}}\nİmza"
+    },
+    "tasfiye_karar": {
+      "ad": "Tasfiye memuru kararı (genel kurulun çağrılması)",
+      "metin": "{{unvan}}\nTASFİYE MEMURU KARARI\n\nKarar tarihi : {{kararTarihi}}\nKarar no     : {{kararNo}}\n\nTürk Ticaret Kanunu'nun 535. maddesi uyarınca aşağıdaki karar alınmıştır:\n\n{{maddeler}}\n\nTasfiye Memuru\n{{basvuran}}\nİmza"
+    },
+    "temsil_belgesi": {
+      "ad": "Genel kurulda temsil belgesi (vekâletname)",
+      "metin": "GENEL KURUL TEMSİL BELGESİ\n\n{{unvan}}'NE\n\nOrtağı / pay sahibi olduğum şirketinizin {{gkTarihiSon}} tarihinde yapılacak {{toplantiTuru}} genel kurul toplantısında beni temsil etmeye, gündemdeki konularda oy kullanmaya ve gerekli belgeleri imzalamaya .................... adlı kişiyi (T.C. Kimlik No: ....................) yetkili kıldım.\n\nTalimat (varsa): Gündemin ...... maddesinde kabul / ret oyu kullanılacaktır.\n\nTemsil edilen pay tutarı : .................... TL\nOrtak / pay sahibi       : ....................\nT.C. kimlik no           : ....................\nTarih                    : {{tarih}}\nİmza                     :\n\nNot: Müdürlük noter onayı ya da imza beyanı isteyebilir. Yönetim kurulu toplantısına vekille katılınamaz (TTK md. 390/2); bu belge yalnız genel kurul içindir."
+    },
+    "tek_bildirim": {
+      "ad": "Tek ortak / tek pay sahibi bildirimi",
+      "metin": {
+        "ltd": "{{unvan}}\nMÜDÜRLÜĞÜNE\n\n{{tekTarih}} tarihli pay geçişi sonucunda şirketteki esas sermaye paylarının tamamı tarafımda toplanmıştır. Türk Ticaret Kanunu'nun 574. maddesinin ikinci fıkrası uyarınca durumu bildirir, yedi gün içinde tescil ve ilan ettirilmesini rica ederim.\n\nTek ortak         : {{tekOrtak}}\nYerleşim yeri     : {{tekOrtakAdres}}\nVatandaşlığı      : {{tekOrtakUyruk}}\nTek ortağı olduğu diğer şirketler: {{tekOrtakDiger}}\n\nTarih : {{tarih}}\nİmza  :\n\nŞirketçe teslim alındı (tarih, ad soyad, imza): ....................",
+        "as": "{{unvan}}\nYÖNETİM KURULU BAŞKANLIĞINA\n\n{{tekTarih}} tarihli pay geçişi sonucunda şirket paylarının tamamı tarafımda toplanmıştır. Türk Ticaret Kanunu'nun 338. maddesinin ikinci fıkrası uyarınca durumu bildirir, yedi gün içinde tescil ve ilan ettirilmesini rica ederim.\n\nTek pay sahibi    : {{tekOrtak}}\nYerleşim yeri     : {{tekOrtakAdres}}\nVatandaşlığı      : {{tekOrtakUyruk}}\nTek pay sahibi olduğu diğer şirketler: {{tekOrtakDiger}}\n\nTarih : {{tarih}}\nİmza  :\n\nŞirketçe teslim alındı (tarih, ad soyad, imza): ...................."
+      }
+    },
+    "muvafakatname": {
+      "ad": "Mirasçı muvafakatnamesi (noterde)",
+      "metin": {
+        "ltd": "MUVAFAKATNAME\n\n{{muris}} mirasçılarıyız ({{mirasBelgesi}}). Murisimizin \"{{unvan}}\" şirketindeki {{mirasPay}} TL itibari değerli esas sermaye payının .................... adına pay defterine ve ticaret siciline kaydedilmesine muvafakat ederiz.\n\nMirasçılar:\n{{mirascilar}}\n\nTarih : {{tarih}}\nİmzalar :",
+        "sahis": "MUVAFAKATNAME\n\n{{muris}} mirasçılarıyız ({{mirasBelgesi}}). Murisimize ait \"{{unvan}}\" unvanlı ticari işletmenin faaliyetine {{basvuran}} (T.C. Kimlik No: {{tckn}}) tarafından devam edilmesine ve işletmenin onun adına ticaret siciline tesciline muvafakat ederiz.\n\nMuvafakat eden mirasçılar:\n{{mirascilar}}\n\nTarih : {{tarih}}\nİmzalar :"
+      }
+    },
+    "tasfiye_raporu": {
+      "ad": "Tasfiye memuru raporu (TSY md. 88)",
+      "metin": "{{unvan}}\nTASFİYE MEMURU RAPORU\n\nŞirketin tasfiyesinden dönülmesi {{gkTarihiSon}} tarihli genel kurulun gündemine alınmıştır. Ticaret Sicili Yönetmeliği'nin 88. maddesi uyarınca yaptığım inceleme sonucunda:\n\n1. Şirketin sona ermesi genel kurul kararına dayanmaktadır; iflas ya da mahkeme kararıyla fesih söz konusu değildir.\n2. Şirket malvarlığının ortaklar / pay sahipleri arasında dağıtımına başlanmamıştır.\n3. Ortaklara tasfiye payı ya da avansı ödenmemiştir.\n\nBu nedenle şirketin Türk Ticaret Kanunu'nun 548. maddesine göre faaliyetine devam etmesine engel bulunmadığını bildiririm.\n\n{{tarih}}\n\nTasfiye Memuru\n{{tasfiyeMemuru}}\nİmza"
+    },
+    "temsilci_belgesi": {
+      "ad": "Ticari temsilci atama belgesi",
+      "metin": "TİCARİ TEMSİLCİ ATAMA BELGESİ\n\nİşletme / şirket : {{unvan}} (Sicil No: {{sicilNo}}, MERSİS No: {{mersis}})\nTicari temsilci  : {{temsilci}}\nYerleşim yeri    : {{temsilciAdres}}\nYetki ve süre    : {{temsilciYetki}}\n\nYukarıda kimliği yazılı kişi, işletmeyi temsil etmek üzere ticari temsilci olarak atanmıştır. Taşınmazların devri ve bunlar üzerinde hak kurulması için ayrıca ve açıkça yetki verilmemiştir (Ticaret Sicili Yönetmeliği md. 47/3).\n\n{{tarih}}\n\nAtayan\n{{basvuran}} – {{sifat}}\nİmza\n\nGörevi kabul eden\n{{temsilci}}\nİmza"
+    },
+    "ic_yonerge": {
+      "ad": "İç yönerge (sınırlı yetkili tacir yardımcıları)",
+      "metin": "{{unvan}}\nSINIRLI TEMSİL YETKİSİNE İLİŞKİN İÇ YÖNERGE\n({{yonergeNo}})\n\nMadde 1 – Amaç ve dayanak\nBu iç yönerge, Türk Ticaret Kanunu'nun 367 ve 371. maddelerine dayanılarak, sınırlı yetkili ticari vekil ve diğer tacir yardımcılarının yetki konularını ve sınırlarını belirlemek için düzenlenmiştir.\n\nMadde 2 – Yetki grupları\n{{yonergeYetki}}\n\nMadde 3 – Yetkinin kullanılması\nYetkili kişi, yalnız kendi grubunun konusu ve tutar sınırı içinde, şirket unvanı altına atacağı imzayla işlem yapar. Sınırı aşan ya da konu dışında kalan işlemler şirketi temsile yetkili yönetici tarafından imzalanır. Bir işlem sınırın altında kalması için bölünemez.\n\nMadde 4 – Bağlılık ve raporlama\nYetkili kişiler yönetim organına bağlıdır ve yaptıkları işlemleri her ay yazılı olarak bildirir.\n\nMadde 5 – Atama\nBu yönergeyle kişi atanmaz. Atamalar yönetim organının ayrı kararıyla yapılır, ticaret siciline tescil ve ilan ettirilir.\n\nMadde 6 – Yürürlük\nBu iç yönerge, yönetim organının {{kararTarihi}} tarihli ve {{kararNo}} sayılı kararıyla kabul edilmiştir; tescil ve ilanla yürürlüğe girer.\n\n{{basvuran}} – {{sifat}}\nİmza"
+    },
+    "tur_plani": {
+      "ad": "Tür değiştirme planı (TTK md. 185)",
+      "metin": "TÜR DEĞİŞTİRME PLANI\n\n1. Mevcut unvan          : {{unvan}}\n2. Yeni unvan            : {{yeniTurUnvan}}\n3. Mevcut tür / yeni tür : {{turAd}} / {{yeniTurAd}}\n4. Merkez                : {{adres}} (değişmemektedir)\n5. Sicil / MERSİS no     : {{sicilNo}} / {{mersis}}\n6. Sermaye               : {{sermaye}} TL\n7. Esas alınan bilanço   : {{bilancoTarihi}}\n\n8. Ortakların payları\nHer ortak, tür değiştirmeden önceki sermaye payı oranında yeni türde pay sahibi olur. Ortakların payları ve hakları korunur (TTK md. 183):\n{{ortaklar}}\n\n9. Yeni türün şirket sözleşmesi bu planın ekidir ve planın ayrılmaz parçasıdır.\n\n10. Şirketin tüzel kişiliği, malvarlığı, borçları ve sözleşmeleri kesintisiz olarak yeni türde devam eder (TTK md. 180).\n\nPlan tarihi: {{planTarihi}}\n\nYönetim organı\n{{basvuran}} – {{sifat}}\nİmza\n\nEK: Yeni şirket sözleşmesi"
+    },
+    "tur_raporu": {
+      "ad": "Tür değiştirme raporu (TTK md. 186)",
+      "metin": "{{unvan}}\nTÜR DEĞİŞTİRME RAPORU\n\n1. Amaç ve sonuçlar: Şirketin {{yeniTurAd}} türüne geçmesinin nedeni ve beklenen sonuçları: ..........\n2. Kuruluş hükümleri: {{yeniTurAd}} kuruluşuna ilişkin hükümler (asgari sermaye, organlar, unvan) yerine getirilmiştir. Esas alınan bilanço {{bilancoTarihi}} tarihlidir; tespit edilen özvarlık {{ozvarlik}} TL'dir.\n3. Yeni şirket sözleşmesi: Rapora eklidir.\n4. Değişim oranı: Ortakların pay oranları değişmemektedir (1'e 1).\n5. Ek ödeme, kişisel edim ve sorumluluklar: ..........\n6. Yeni tür nedeniyle ortaklar için doğan yükümlülükler: ..........\n\n{{planTarihi}}\n\nYönetim organı\n{{basvuran}} – {{sifat}}\nİmza"
+    },
+    "tur_vazgecme": {
+      "ad": "Tür değiştirme raporundan vazgeçme beyanı",
+      "metin": "RAPORDAN VAZGEÇME BEYANI\n\n\"{{unvan}}\" şirketinin ortakları olarak, şirketin küçük ve orta ölçekli işletme niteliğinde olduğunu bilerek, Türk Ticaret Kanunu'nun 186. maddesinin üçüncü fıkrası uyarınca tür değiştirme raporu düzenlenmesinden vazgeçilmesini oybirliğiyle kabul ederiz.\n\nTarih: {{tarih}}\n\n{{ortakImzalari}}"
+    },
+    "tur_inceleme": {
+      "ad": "İnceleme hakkı beyanı (TTK md. 188)",
+      "metin": "İNCELEME HAKKININ KULLANDIRILDIĞINA DAİR BEYAN\n\nTür değiştirme planı, varsa tür değiştirme raporu, son üç yılın finansal tabloları ve varsa ara bilanço; {{gkTarihiSon}} tarihli genel kuruldan en az otuz gün önce şirket merkezinde ortakların incelemesine sunulmuş, ortaklar bu hakları hakkında bilgilendirilmiştir.\n\nTarih: {{tarih}}\n\nYönetim organı\n{{basvuran}} – {{sifat}}\nİmza\n\nBelgeleri incelediğimizi beyan ederiz:\n\n{{ortakImzalari}}"
+    },
+    "mal_listesi": {
+      "ad": "Sicile kayıtlı mal ve haklar beyanı",
+      "metin": "SİCİLE KAYITLI MAL VE HAKLAR BEYANI\n\n{{mudurluk}}'NE\n\n\"{{unvan}}\" şirketinin tapu, gemi, fikrî mülkiyet ve benzeri sicillerde kayıtlı mal ve hakları (cinsi, kayıtlı olduğu sicil, kayıt bilgisi):\n{{kayitliMallar}}\n\nŞubeler: ..........\n\nListenin eksiksiz ve doğru olduğunu beyan ederiz.\n\n{{tarih}}\n\n{{basvuran}} – {{sifat}}\nİmza"
+    },
+    "smmm_rapor": {
+      "ad": "SMMM raporu (sermayenin ödendiği ve özvarlık tespiti)",
+      "metin": "SERBEST MUHASEBECİ MALİ MÜŞAVİR RAPORU\nRapor tarihi: {{raporTarihi}}    Rapor no: ..........\n\n1. ŞİRKET BİLGİLERİ\nUnvan              : {{unvan}}\nSicil / MERSİS no  : {{sicilNo}} / {{mersis}}\nSermaye            : {{sermaye}} TL\n\n2. RAPORUN DAYANAĞI VE KONUSU\nTicaret Sicili Yönetmeliği uyarınca, {{islemAdlari}} işleminde kullanılmak üzere mevcut sermayenin ödenip ödenmediği, karşılıksız kalıp kalmadığı ve özvarlık tutarı tespit edilmiştir.\n\n3. İNCELENEN KAYITLAR\nYasal defterler (açılış / kapanış onayları), 500 Sermaye ve 501 Ödenmemiş Sermaye hesapları, ödeme dekontları, .......... tarihli bilanço ve mizan.\n\n4. TESPİTLER\na) {{sermaye}} TL sermayenin {{odenmisSermaye}} TL'si ödenmiştir (501 Ödenmemiş Sermaye bakiyesi: .......... TL; ödeme kayıtlarının tarih ve yevmiye no: ..........).\nb) Özvarlık:\n   Aktif toplamı                       : .......... TL\n   (-) Kısa ve uzun vadeli yabancı kaynaklar : .......... TL\n   = Özvarlık                          : {{ozvarlik}} TL\nc) Özvarlık, sermaye ve kanuni yedekler toplamıyla karşılaştırılmıştır; sermayenin karşılıksız kalıp kalmadığı: ..........\nd) İç kaynaklardan karşılanan tutar varsa kaynağı, hesabı ve şirket bünyesinde gerçekten bulunup bulunmadığı: ..........\ne) Sicile kayıtlı mal varsa gerçeğe uygun değeri: ..........\n\n5. SONUÇ\n{{raporTarihi}} itibarıyla şirketin mevcut sermayesinin ödenme durumu ve özvarlığı yukarıdaki gibidir. Sonuç cümlesini tespitlerinize göre yazınız: ..........\n\nRaporu düzenleyen\n{{smmm}}\nİmza / Kaşe\n\nEKLER: Faaliyet belgesi, bilanço, dayanak belge örnekleri\n\nNot: Bu metin iskelettir. Tespitleri defter ve belgelere göre kendiniz doldurmadan imzalamayın."
+    },
+    "smmm_azaltim": {
+      "ad": "SMMM raporu (azaltımda alacaklıların korunması)",
+      "metin": "SERBEST MUHASEBECİ MALİ MÜŞAVİR RAPORU\nRapor tarihi: {{raporTarihi}}    Rapor no: ..........\n\n1. ŞİRKET BİLGİLERİ\nUnvan              : {{unvan}}\nSicil / MERSİS no  : {{sicilNo}} / {{mersis}}\nSermaye            : {{sermaye}} TL\n\n2. RAPORUN DAYANAĞI VE KONUSU\nSermayenin {{sermaye}} TL'den {{yeniSermaye}} TL'ye azaltılmasına rağmen şirket alacaklılarının haklarını tamamen karşılayacak miktarda aktifin şirkette bulunup bulunmadığı tespit edilmiştir (TTK md. 473/2).\n\n3. TESPİTLER\na) Bilanço tarihi                 : ..........\nb) Aktif toplamı                  : .......... TL\nc) Toplam borçlar                 : .......... TL\nd) Özvarlık                       : {{ozvarlik}} TL\ne) Azaltımdan sonra borçları karşılayan aktif tutarı : .......... TL\nf) Azaltımın sebebi               : {{azaltimNedeni}}\n\n4. SONUÇ\nTespitlerinize göre yazınız: ..........\n\nRaporu düzenleyen\n{{smmm}}\nİmza / Kaşe\n\nNot: Bu metin iskelettir. Tespitleri defter ve belgelere göre kendiniz doldurmadan imzalamayın."
+    },
+    "yk_beyan": {
+      "ad": "Sermaye artırımı beyanı",
+      "metin": {
+        "as": "{{unvan}}\nYÖNETİM KURULUNUN SERMAYE ARTIRIMI BEYANI\n(TTK md. 457; TSY md. 73/1-ç)\n\nŞirket sermayesinin {{sermaye}} TL'den {{yeniSermaye}} TL'ye artırılmasına ilişkin olarak, bilgiyi açık, eksiksiz, doğru ve dürüst verme ilkesine göre beyan ederiz:\n\n1. Artırılan {{artis}} TL {{artisKaynagi}} karşılanmaktadır.\n2. Nakdî artırımda: artırılan kısmın tamamı taahhüt edilmiş, kanun ve esas sözleşme gereği ödenmesi gereken tutar ödenmiştir.\n3. İç kaynaklardan artırımda: kullanılan fon ya da yedek akçe .........., şirket bünyesinde gerçekten mevcut ve serbestçe tasarruf edilebilirdir.\n4. Ayni sermaye ya da borcun takası varsa: karşılığın uygunluğu, değerleme yöntemi ve borcun varlığı: ..........\n5. Rüçhan hakları sınırlandırılmamıştır / sınırlandırılmışsa sebebi, miktarı ve oranı: ..........\n6. Gerekli organ ve kurum onayları alınmış, kanuni gereklilikler yerine getirilmiştir.\n\n(Uymayan maddeleri siliniz.)\n\n{{tarih}}\n\nYönetim Kurulu\n{{basvuran}} – {{sifat}}\nİmza",
+        "ltd": "{{unvan}}\nMÜDÜRLER KURULU BEYANI\n(TSY md. 94/2; yalnız iç kaynaklardan artırımda)\n\nŞirket sermayesinin {{sermaye}} TL'den {{yeniSermaye}} TL'ye, tamamı iç kaynaklardan karşılanarak artırılmasına ilişkin olarak beyan ederiz:\n\n1. Şirket sermayesi özvarlık içinde korunmaktadır.\n2. Artırılan {{artis}} TL'nin karşılandığı iç kaynak (hesap adı ve tutarı): ..........\n3. Bu tutar şirket bünyesinde gerçekten mevcuttur ve serbestçe kullanılabilir.\n4. Ekli bilanço genel kurulca onaylanmıştır. Bilanço tarihinden itibaren altı aydan fazla geçmişse müdürler kurulunca onaylanan ara bilanço eklenmiştir.\n\n{{tarih}}\n\nMüdürler Kurulu\n{{basvuran}} – {{sifat}}\nİmza"
+      }
+    },
+    "ruchan": {
+      "ad": "Rüçhan hakkı kullanım bildirimi",
+      "metin": {
+        "ltd": "SAYIN ORTAĞIMIZ,\n\n\"{{unvan}}\" şirketinin sermayesi {{gkTarihiSon}} tarihli genel kurul kararıyla {{sermaye}} TL'den {{yeniSermaye}} TL'ye artırılmaktadır. Artırılan {{artis}} TL'ye, mevcut payınız oranında katılma hakkınız vardır (TTK md. 591).\n\nHakkınızı kullanmak için bu bildirimin size ulaşmasından itibaren 15 gün içinde şirkete yazılı başvurarak payı taahhüt etmenizi, taahhüt ettiğiniz tutarı .......... hesabına yatırmanızı rica ederiz. Süresinde kullanılmayan haklar genel kurul kararındaki esaslara göre değerlendirilir.\n\n{{tarih}}\n\n{{basvuran}} – {{sifat}}\nİmza",
+        "as": "{{unvan}}\nYENİ PAY ALMA (RÜÇHAN) HAKKININ KULLANILMASINA İLİŞKİN BİLDİRİM\n\nŞirket sermayesi {{gkTarihiSon}} tarihli genel kurul kararıyla {{sermaye}} TL'den {{yeniSermaye}} TL'ye artırılmaktadır. Yönetim kurulu, Türk Ticaret Kanunu'nun 461. maddesi uyarınca yeni pay alma hakkının kullanılmasını şu esaslara bağlamıştır:\n\n1. Her pay sahibi, artırılan {{artis}} TL'lik paylardan mevcut payının sermayeye oranında alabilir.\n2. Kullanma süresi ........ – ........ tarihleri arasıdır (en az 15 gün).\n3. Başvuru yeri: şirket merkezi. Taahhüt edilen tutar .......... hesabına yatırılır.\n4. Süresinde kullanılmayan haklar hakkında: ..........\n\n{{tarih}}\n\nYönetim Kurulu\n{{basvuran}} – {{sifat}}\nİmza"
+      }
+    },
+    "azaltim_raporu": {
+      "ad": "Sermaye azaltımı raporu",
+      "metin": {
+        "ltd": "{{unvan}}\nSERMAYE AZALTIMINA İLİŞKİN MÜDÜRLER RAPORU\n(TTK md. 473, 592; TSY md. 96/1-b)\n\n1. Sebep ve amaç : {{azaltimNedeni}}\n2. Azaltım       : Sermaye {{sermaye}} TL'den {{yeniSermaye}} TL'ye indirilecektir.\n3. Yapılış şekli : (payların itibari değerinin düşürülmesi / payların yok edilmesi / payların birleştirilmesi) ..........\n4. Ortaklar arasındaki dağılıma etkisi: ..........\n5. Alacaklıların korunması: (alacaklılar üç ilanla çağrılacaktır / zarar kapatma amaçlı olduğundan çağrıdan vazgeçilmiştir) ..........\n\nBu rapor genel kurulun onayına sunulmak üzere düzenlenmiştir.\n\n{{tarih}}\n\nŞirket Müdürü / Müdürleri\n{{basvuran}}\nİmza",
+        "as": "{{unvan}}\nSERMAYE AZALTIMINA İLİŞKİN YÖNETİM KURULU RAPORU\n(TTK md. 473/1; TSY md. 79)\n\n1. Sebep ve amaç : {{azaltimNedeni}}\n2. Azaltım       : Sermaye {{sermaye}} TL'den {{yeniSermaye}} TL'ye indirilecektir.\n3. Yapılış şekli : (payların itibari değerinin düşürülmesi / payların yok edilmesi / payların birleştirilmesi) ..........\n4. Pay sahipleri arasındaki dağılıma etkisi: ..........\n5. Alacaklıların korunması: (alacaklılar üç ilanla çağrılacaktır / zarar kapatma amaçlı olduğundan çağrıdan vazgeçilmiştir) ..........\n\nBu rapor genel kurulun onayına sunulmak üzere düzenlenmiştir.\n\n{{tarih}}\n\nYönetim Kurulu\n{{basvuran}} – {{sifat}}\nİmza"
+      }
+    },
+    "istifa": {
+      "ad": "İstifa dilekçesi",
+      "metin": {
+        "ltd": "\"{{unvan}}\"\nMÜDÜRLÜĞÜNE\n\nŞirketinizde yürüttüğüm müdürlük görevinden .......... tarihi itibarıyla istifa ediyorum. İstifamın genel kurula sunulmasını, ticaret siciline tescil ve ilan ettirilmesini rica ederim.\n\n{{tarih}}\n\n{{eskiMudur}}\nİmza\n\nŞirketçe teslim alındı (tarih, ad soyad, imza): ....................",
+        "as": "\"{{unvan}}\"\nYÖNETİM KURULU BAŞKANLIĞINA\n\nŞirketinizde yürüttüğüm yönetim kurulu üyeliği görevinden .......... tarihi itibarıyla istifa ediyorum. İstifamın ticaret siciline tescil ve ilan ettirilmesini rica ederim.\n\n{{tarih}}\n\n{{eskiMudur}}\nİmza\n\nŞirketçe teslim alındı (tarih, ad soyad, imza): ...................."
+      }
+    },
+    "denetci_beyan": {
+      "ad": "Denetçinin kabul ve bağımsızlık beyanı",
+      "metin": "{{unvan}}'NE\n\n{{donem}} hesap dönemi için şirketinizin denetçiliğini kabul ettiğimizi; Türk Ticaret Kanunu'nun 400. maddesinde sayılan ve denetçi olmaya engel hâllerin bulunmadığını, bağımsızlığımızı etkileyecek bir ilişkimiz olmadığını beyan ederiz.\n\nDenetçi            : {{denetci}}\nKGK sicil no       : ..........\nTarih              : {{tarih}}\nİmza / Kaşe        :"
+    },
+    "mal_beyani": {
+      "ad": "Mal beyanı (İİK md. 44)",
+      "metin": "MAL BEYANI\n\n{{mudurluk}}'NE\n\nTicaret unvanı : {{unvan}} (Sicil No: {{sicilNo}})\nAdres          : {{adres}}\nTerk tarihi    : {{terkTarihi}}\n\nTicareti terk etmem nedeniyle İcra ve İflas Kanunu'nun 44. maddesi uyarınca bütün aktif ve pasifimi bildiririm:\n\nA) AKTİF (mal, alacak ve haklar)\n{{aktifler}}\n\nB) PASİF (alacaklıların ad ve adresleri ile borç tutarları)\n{{alacaklilar}}\n\nBeyanımın eksiksiz ve doğru olduğunu bildiririm.\n\n{{tarih}}\n\n{{basvuran}} – {{sifat}}\nT.C. Kimlik No: {{tckn}}\nİmza"
+    },
+    "isletme_devir": {
+      "ad": "Ticari işletme devir sözleşmesi (TSY md. 133)",
+      "metin": "TİCARİ İŞLETME DEVİR SÖZLEŞMESİ\n\nDevreden : {{basvuran}} (T.C. Kimlik No: {{tckn}})\n           Tebligat adresi: {{adres}}\nDevralan : {{devralanIsletme}}\n           Tebligat adresi: {{devralanAdres}}\nİşletme  : {{unvan}} (Sicil No: {{sicilNo}}, MERSİS No: {{mersis}})\n\nMadde 1 – Konu\nDevreden, yukarıdaki ticari işletmesini; duran malvarlığı, işletme değeri, kiracılık hakkı, ticaret unvanı, fikrî mülkiyet hakları ve işletmeye sürekli özgülenen diğer unsurlarıyla birlikte, bir bütün olarak ve devamlılığını sağlayacak şekilde, hiçbir şarta bağlı olmaksızın devralana devretmiştir.\n\nMadde 2 – Devir dışında bırakılan unsurlar\n{{haricUnsurlar}}\n\nMadde 3 – Bedel ve ödeme\nDevir bedeli {{isletmeBedeli}} TL'dir. Ödeme şartları: {{odemeSekli}}.\n\nMadde 4 – Borçlar ve çalışanlar\nTaraflar, işletmenin borçlarından sorumlulukta Türk Borçlar Kanunu'nun 202. maddesinin, çalışanlar bakımından İş Kanunu'nun 6. maddesinin uygulanacağını bilir.\n\nMadde 5 – Tescil\nBu sözleşmenin tamamı ticaret siciline tescil ve ilan ettirilir; devir tescille hüküm ifade eder.\n\nMadde 6 – Sözleşme {{tarih}} tarihinde ... nüsha düzenlenmiştir.\n\nDevreden                        Devralan\n{{basvuran}}                    {{devralanIsletme}}\nİmza                            İmza"
     }
   },
   "uyum": {
     "tek": {
       "kurulus": "Kuruluş tescili tek başına yapılır; değişiklikler tescilden sonra ayrıca başvurulur (TSY md. 69, 90).",
       "tasfiye": "Tasfiyeye giren şirketin organlarının yetkileri tasfiye amacıyla sınırlıdır; tasfiyenin gerektirmediği yeni işlem yapılamaz (TTK md. 533/2, 542/1-b; Ltd için md. 643).",
-      "kapanis": "Tasfiye sonu (terkin) başvurusu tek başına yapılır (TSY md. 86/2)."
+      "kapanis": "Tasfiye sonu (terkin) başvurusu tek başına yapılır (TSY md. 86/2).",
+      "tasfiyeden_donus": "Tasfiyeden dönüş tek başına tescil edilir; diğer değişiklikler dönüşten sonra yapılır (TTK md. 533/2, 548).",
+      "ek_tasfiye": "Ek tasfiye yalnız mahkeme kararındaki işlem için yapılır (TTK md. 547).",
+      "tur_degistirme": "Tür değiştirme kendi planı ve belgeleriyle tek başına tescil edilir (TSY md. 130).",
+      "s_kurulus": "İlk tescil tek başına yapılır; değişiklikler sonra başvurulur (TSY md. 49).",
+      "s_terk": "Kaydı silinen işletme için başka işlem yapılamaz (TSY md. 51).",
+      "s_devir": "Devredenin kaydı silineceğinden başka işlem birlikte yapılamaz (TSY md. 51, 133).",
+      "s_halef": "İşletme önce yeni sahibi adına tescil edilir; başka değişiklikler sonra başvurulur (TSY md. 51/2)."
     },
     "dislar": [
       {
@@ -1682,6 +3953,34 @@
           "merkez"
         ],
         "neden": "Aynı sicil bölgesinde adres değişikliği ile başka sicil bölgesine merkez nakli birlikte seçilemez; yeni adres merkez nakli işleminde yazılır (TSY md. 29, 111)."
+      },
+      {
+        "islemler": [
+          "s_adres",
+          "s_merkez"
+        ],
+        "neden": "Aynı bölgede adres değişikliği ile başka bölgeye merkez nakli birlikte seçilemez (TSY md. 29, 111)."
+      },
+      {
+        "islemler": [
+          "tek_ortak",
+          "cok_ortak"
+        ],
+        "neden": "Şirket aynı anda hem tek hem çok pay sahipli olamaz (TTK md. 338)."
+      },
+      {
+        "islemler": [
+          "mudur",
+          "gecici_uye"
+        ],
+        "neden": "Boşalan üyeliği genel kurul dolduruyorsa yönetim kurulunun geçici ataması gerekmez (TTK md. 363)."
+      },
+      {
+        "islemler": [
+          "mudur",
+          "temsil"
+        ],
+        "neden": "Yönetici değişikliği kararı temsil yetkisini zaten düzenler; ikisi birlikte seçilirse aynı konuda iki ayrı karar çıkar."
       }
     ],
     "birlikte": [
@@ -1715,5 +4014,35 @@
         ]
       }
     ]
-  }
+  },
+  "gruplar": [
+    {
+      "id": "kur",
+      "ad": "Kuruluş, tasfiye ve kapanış"
+    },
+    {
+      "id": "gk",
+      "ad": "Genel kurul ve denetim"
+    },
+    {
+      "id": "yon",
+      "ad": "Yönetim ve temsil"
+    },
+    {
+      "id": "ort",
+      "ad": "Ortaklar ve sermaye"
+    },
+    {
+      "id": "soz",
+      "ad": "Adres, unvan, faaliyet ve şube"
+    },
+    {
+      "id": "yapi",
+      "ad": "Tür değiştirme ve devir"
+    },
+    {
+      "id": "dig",
+      "ad": "Acentelik"
+    }
+  ]
 }
