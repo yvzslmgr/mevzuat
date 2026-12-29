@@ -326,6 +326,86 @@ h1.pt{font-size:clamp(28px,5vw,40px);margin:4px 0 6px}
 .sform textarea {
   resize: vertical;
 }
+.sform select,
+#fKutu select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--ink);
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+}
+#fKutu > details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px;
+  margin-top: 10px;
+  background: var(--card);
+}
+#fKutu > details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#fKutu > details[open] {
+  padding-bottom: 14px;
+}
+.f-sira {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.f-belge {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.f-belge a {
+  color: var(--acc-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-kisi {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.f-kisi.ayrildi {
+  opacity: .6;
+}
+.f-oneri {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.f-oneri input,
+.f-onay input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--acc);
+}
+.f-onay {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  cursor: pointer;
+}
+#fYeni[hidden],
+#fDurum:empty {
+  display: none;
+}
 
 .btn {
   min-height: 44px;
@@ -478,6 +558,7 @@ pre.doc {
   <button id="next" aria-label="Sonraki madde">Sonraki ›<span id="nextL"></span></button>
 </nav>
 <script src="sirket.js"></script>
+<script src="firma.js"></script>
 <script src="luca.js"></script>
 <script>
 {
@@ -1640,6 +1721,45 @@ function ttsLoad(head, title, paras, hasNext) {
 // ---------- şirket işlemleri (ilk taslak: OmniRoute gemini-3.8-flash) ----------
 let SIRKET = null;
 
+// Firma kartları: bilgisayardaki yerel sunucuda firmalar/ klasöründe, başka yerde yalnız bu tarayıcıda tutulur
+const FIRMA_YEREL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let firmaSunucu = false;
+const firmaDepo = {
+  // store.set hatayı yutar; kart kaybolmasın diye yazılamazsa haber verilir (ör. özel sekme, dolu depo)
+  yereleYaz(l) {
+    try { localStorage.setItem('firma.kartlar', JSON.stringify(l)); } catch { throw new Error('Kaydedilemedi: tarayıcı bu sayfada veri saklamaya izin vermiyor ya da alan dolu.'); }
+  },
+  async iste(yol = '', opt = {}) {
+    let r;
+    try { r = await fetch('api/firma' + yol, { cache: 'no-store', ...opt, headers: { 'x-firma': '1', ...opt.headers } }); } catch { throw new Error('Yerel sunucuya ulaşılamadı.'); }
+    const j = await r.json().catch(() => ({ error: 'Sunucu yanıtı okunamadı.' }));
+    if (!r.ok) throw Object.assign(new Error(j.error || 'İşlem yapılamadı.'), { kod: r.status });
+    return j;
+  },
+  async liste() {
+    if (FIRMA_YEREL) { try { const l = await this.iste(); if (!Array.isArray(l)) throw new Error('firma sunucusu yok'); firmaSunucu = true; return l; } catch { firmaSunucu = false; } }
+    return store.get('firma.kartlar', []).sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  },
+  async yeni(ad, tur) {
+    if (firmaSunucu) return this.iste('', { method: 'POST', body: JSON.stringify({ ad, tur }) });
+    const l = store.get('firma.kartlar', []);
+    if (!ad.trim()) throw new Error('Firma adı boş');
+    if (l.some((f) => FirmaKart.norm(f.ad) === FirmaKart.norm(ad))) throw new Error('Bu adla kayıtlı bir firma var');
+    const f = { id: 'y' + Date.now(), ad: ad.trim(), tur, alanlar: {}, kaynaklar: {}, yetkililer: [], belgeler: [], notlar: '' };
+    this.yereleYaz([...l, f]);
+    return f;
+  },
+  async kaydet(f) {
+    if (firmaSunucu) return this.iste('/' + f.id, { method: 'PUT', body: JSON.stringify(f) });
+    this.yereleYaz(store.get('firma.kartlar', []).map((x) => (x.id === f.id ? f : x)));
+    return f;
+  },
+  async sil(id) {
+    if (firmaSunucu) return this.iste('/' + id, { method: 'DELETE' });
+    this.yereleYaz(store.get('firma.kartlar', []).filter((x) => x.id !== id));
+  }
+};
+
 async function sirketView() {
   crumb([['Kütüphane', 'home'], ['Şirket işlemleri']]);
   setBack('home');
@@ -1650,29 +1770,197 @@ async function sirketView() {
   }
   const D = SIRKET;
 
-  const state = store.get('sirket.form', {
-    tur: 'ltd',
-    islemler: [],
-    alanlar: {}
-  });
+  const K = globalThis.FirmaKart;
+  let firmalar = await firmaDepo.liste();
+  let firma = firmalar.find((f) => f.id === store.get('sirket.firma', '')) || null;
+  let bekleyen = []; // okunan, henüz karta işlenmemiş belgeler: { dosya, ad, okunan }
+  // Her firmanın formu ayrı saklanır; biri açıkken ötekinin bilgisi görünmez
+  const formAnahtari = () => (firma ? 'sirket.form.' + firma.id : 'sirket.form');
+  const state = {};
+  const formuYukle = () => {
+    for (const k of Object.keys(state)) delete state[k];
+    Object.assign(state, { tur: 'ltd', islemler: [], alanlar: {}, imza: [], kararTum: false }, store.get(formAnahtari(), {}));
+    if (firma) state.tur = firma.tur;
+    formuDuzelt();
+  };
   // Bozuk ya da eski kayıt sayfayı kilitlemesin
-  if (!D.turler.some((t) => t.id === state.tur)) state.tur = 'ltd';
-  if (!Array.isArray(state.islemler)) state.islemler = [];
-  if (!state.alanlar || typeof state.alanlar !== 'object') state.alanlar = {};
-  state.islemler = globalThis.SirketEvrak.secimiDuzelt(D, state.tur, state.islemler).ids;
-  const save = () => store.set('sirket.form', state);
+  function formuDuzelt() {
+    if (!D.turler.some((t) => t.id === state.tur)) state.tur = 'ltd';
+    if (!Array.isArray(state.islemler)) state.islemler = [];
+    if (!Array.isArray(state.imza)) state.imza = [];
+    if (!state.alanlar || typeof state.alanlar !== 'object') state.alanlar = {};
+    state.islemler = globalThis.SirketEvrak.secimiDuzelt(D, state.tur, state.islemler).ids;
+  }
+  formuYukle();
+  const save = () => store.set(formAnahtari(), state);
+  const kartDegerleri = () => (firma ? K.formDegerleri(firma) : {});
+  const IMZA_ALANLARI = ['basvuran', 'sifat', 'tckn', 'sahisSifat'];
+
+  // ---- firma kartı ----
+  const secenek = (l, sec) => l.map(([d, ad]) => `<option value="${esc(d)}"${d === sec ? ' selected' : ''}>${esc(ad)}</option>`).join('');
+  const kisiHtml = (k, i) => {
+    const g = K.GOREVLER[firma.tur];
+    const gorevler = [['', 'Görev seçin'], ...[...new Set([...g, k.gorev].filter(Boolean))].map((x) => [x, x])];
+    const giris = (alan, ad, ek = '') => `<div class="sform-row"><label for="fk${i}${alan}">${ad}</label><input id="fk${i}${alan}" data-kisi="${i}" data-a="${alan}" value="${esc(k[alan] || '')}" ${ek}></div>`;
+    return `<div class="f-kisi${k.ayrildi ? ' ayrildi' : ''}"><div class="sform">
+      ${giris('ad', 'Ad soyad')}${giris('tckn', 'T.C. kimlik no', 'inputmode="numeric" maxlength="11"')}
+      <div class="sform-row"><label for="fk${i}gorev">Görevi</label><select id="fk${i}gorev" data-kisi="${i}" data-a="gorev">${secenek(gorevler, k.gorev || '')}</select></div>
+      <div class="sform-row"><label for="fk${i}temsil">Temsil şekli</label><select id="fk${i}temsil" data-kisi="${i}" data-a="temsil">${secenek(Object.entries(K.TEMSIL), k.temsil || '')}</select></div>
+      ${giris('adres', 'Yerleşim yeri')}${giris('bitis', 'Görev bitiş tarihi (varsa)', 'placeholder="31.12.2029"')}
+    </div>
+    <div class="f-sira" style="margin-top:8px;"><label class="f-onay"><input type="checkbox" data-kisi="${i}" data-a="ayrildi"${k.ayrildi ? ' checked' : ''}><span>Görevi sona erdi</span></label>
+      <button type="button" class="btn" data-kisi-sil="${i}">Kişiyi sil</button>${k.belge ? `<span class="hint">Kaynak: ${esc(k.belge)}${k.tarih ? ', ' + esc(k.tarih) : ''}</span>` : ''}</div></div>`;
+  };
+  const oneriHtml = (b, n) => {
+    const l = K.oneriler(firma, b.okunan);
+    const o = b.okunan;
+    return `<div class="note" data-bekleyen="${n}"><strong>${esc(b.ad)}</strong> <span class="hint">${esc([K.BELGE_TURLERI[o.tur], o.tarih, o.ilanTuru].filter(Boolean).join(' · '))}</span>
+      ${(o.uyari || []).map((u) => `<div class="opt-why">${esc(u)}</div>`).join('')}
+      ${o.okunamadi ? '<p class="hint">Belge saklandı. Claude’a “bu firmanın belgelerini oku” derseniz görüntüden okuyup kartı doldurur; bilgileri aşağıya kendiniz de yazabilirsiniz.</p>' : ''}
+      ${l.map((s, i) => `<label class="f-oneri"><input type="checkbox" data-oneri="${i}"${s.secili ? ' checked' : ''}><span>${s.tip === 'alan'
+        ? `<b>${esc(K.ALANLAR[s.alan])}:</b> ${esc(s.deger)}${s.eski ? `<br><span class="hint">Kartta: ${esc(s.eski)}</span>` : ''}`
+        : `<b>${esc(s.kisi.ad)}</b> — ${esc([s.kisi.gorev, s.kisi.ayrildi ? 'görevi sona erdi' : K.TEMSIL[s.kisi.temsil || ''], s.kisi.bitis && s.kisi.bitis + ' tarihine kadar'].filter(Boolean).join(', '))}`}</span></label>`).join('')}
+      ${!l.length && !o.okunamadi && !o.baska ? '<p class="hint">Karta eklenecek yeni bilgi yok.</p>' : ''}
+      <div class="f-sira">${l.length ? '<button type="button" class="btn" data-isle>İşaretlileri karta yaz</button>' : ''}<button type="button" class="btn" data-gec>Kapat</button></div></div>`;
+  };
+  let acik = new Set(['belge']);
+  function renderFirma() {
+    const kutu = $('#fKutu');
+    if (!kutu) return;
+    kutu.innerHTML = `<div class="f-sira"><select id="fSec" aria-label="Firma" style="flex:1;min-width:220px;width:auto;">
+        <option value="">Firma seçilmedi (bilgileri elle gir)</option>${secenek(firmalar.map((f) => [f.id, f.ad]), firma?.id || '')}</select>
+        <button type="button" class="btn" id="fYeniAc">+ Yeni firma</button></div>
+      <div id="fYeni" class="sform" style="margin-top:12px;" hidden>
+        <div class="sform-row"><label for="fYeniAd">Firma adı (kısa ad ya da unvan)</label><input id="fYeniAd"></div>
+        <div class="sform-row"><label for="fYeniTur">İşletme türü</label><select id="fYeniTur">${secenek(D.turler.map((t) => [t.id, t.ad]), 'ltd')}</select></div>
+        <div class="sform-row full"><button type="button" class="btn" id="fYeniKaydet">Firmayı ekle</button></div></div>
+      <p class="hint" id="fDurum" role="status"></p>
+      ${firma ? '' : `<p class="hint">${firmaSunucu ? 'Kartlar ve belgeler yalnız bu bilgisayarda, projedeki “firmalar” klasöründe durur.' : 'Burada kartı elle doldurabilirsiniz; kart yalnız bu tarayıcıda kalır. Belge yükleme, bilgisayardaki sürümde çalışır.'}</p>`}
+      ${firma ? `
+      ${firmaSunucu ? `<details data-ac="belge"${acik.has('belge') ? ' open' : ''}><summary>Belgeler (${firma.belgeler.length})</summary>
+        <p class="hint">Vergi levhası, sicil tasdiknamesi ve bütün sicil gazetelerini birlikte seçebilirsiniz (PDF, JPG, PNG). Okunan bilgiler, siz onaylayınca karta yazılır.</p>
+        <div class="f-sira"><label class="btn" for="fDosya">Belge yükle</label><input type="file" id="fDosya" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" style="position:absolute;opacity:0;width:1px;height:1px;">
+        ${bekleyen.length > 1 ? '<button type="button" class="btn" id="fHepsi">Hepsini tarih sırasıyla karta yaz</button>' : ''}</div>
+        <div id="fBekleyen">${bekleyen.map(oneriHtml).join('')}</div>
+        ${[...firma.belgeler].sort((a, b) => K.iso(b.tarih).localeCompare(K.iso(a.tarih))).map((b) => `<div class="f-belge"><a href="api/firma/${esc(firma.id)}/belge/${encodeURIComponent(b.dosya)}" target="_blank" rel="noopener">${esc(b.ad || b.dosya)}</a>
+          <div class="hint">${esc([K.BELGE_TURLERI[b.tur], b.tarih, b.sayi && 'sayı ' + b.sayi, b.konu, b.okunamadi ? 'yazısı okunamadı' : b.islendi ? 'karta yazıldı' : 'karta yazılmadı'].filter(Boolean).join(' · '))}</div>
+          <div class="f-sira"><button type="button" class="btn" data-belge-oku="${esc(b.dosya)}">Yeniden oku</button><button type="button" class="btn" data-belge-sil="${esc(b.dosya)}">Sil</button></div></div>`).join('')}
+      </details>` : ''}
+      <details data-ac="bilgi"${acik.has('bilgi') ? ' open' : ''}><summary>Firma bilgileri</summary><div class="sform">
+        <div class="sform-row"><label for="faAd">Firma adı (listede görünen)</label><input id="faAd" data-f="ad" value="${esc(firma.ad)}"></div>
+        <div class="sform-row"><label for="faTur">İşletme türü</label><select id="faTur" data-f="tur">${secenek(D.turler.map((t) => [t.id, t.ad]), firma.tur)}</select></div>
+        ${Object.entries(K.ALANLAR).map(([a, ad]) => { const d = firma.alanlar[a] || '', kay = firma.kaynaklar?.[a]; return `<div class="sform-row${a === 'ortaklar' ? ' full' : ''}"><label for="fa${a}">${esc(ad)}</label>${a === 'ortaklar' ? `<textarea id="fa${a}" rows="3" data-alan="${a}">${esc(d)}</textarea>` : `<input id="fa${a}" data-alan="${a}" value="${esc(d)}">`}${kay?.belge ? `<span class="hint">Kaynak: ${esc(kay.belge)}${kay.tarih ? ', ' + esc(kay.tarih) : ''}</span>` : ''}</div>`; }).join('')}
+        <div class="sform-row full"><label for="faNot">Notlar</label><textarea id="faNot" rows="2" data-f="notlar">${esc(firma.notlar || '')}</textarea></div></div>
+        <button type="button" class="btn" id="fSil" style="margin-top:12px;">Firmayı sil</button></details>
+      <details data-ac="kisi"${acik.has('kisi') ? ' open' : ''}><summary>Müdürler ve yetkililer (${K.aktifler(firma).length})</summary>
+        ${firma.yetkililer.map(kisiHtml).join('')}<button type="button" class="btn" id="fKisiEkle" style="margin-top:12px;">+ Kişi ekle</button></details>` : ''}`;
+    kutu.querySelectorAll('details[data-ac]').forEach((d) => d.addEventListener('toggle', () => (d.open ? acik.add(d.dataset.ac) : acik.delete(d.dataset.ac))));
+  }
+  const fDurum = (m) => { const e = $('#fDurum'); if (e) e.textContent = m; };
+
+  // İmzalayacak kişiler
+  function renderImza() {
+    const kutu = $('#sImza');
+    if (!kutu) return;
+    kutu.hidden = !firma;
+    if (!firma) { kutu.innerHTML = ''; return; }
+    const im = K.imza(firma, state.imza);
+    const adlar = (b) => b.kisiler.map((k) => k.ad).join(' + ');
+    const not = im.kilit
+      ? (im.birimler[0].tur === 'musterek' ? 'Müşterek yetki: belgelere bütün yetkililer yazılır.' : 'Tek münferit yetkili: belgelere kendiliğinden yazılır.')
+      : im.birimler.length > 1 ? 'Birini ya da birkaçını seçin. Müşterek yetkililer birlikte seçilir.' : '';
+    const uyeler = K.kurul(firma);
+    kutu.innerHTML = `<h2 class="sec">İmzalayacaklar</h2>${not ? `<p class="hint">${not}</p>` : ''}
+      <div class="opt-grid">${im.birimler.map((b) => `<label class="opt"><input type="checkbox" data-imza="${esc(b.key)}"${b.secili ? ' checked' : ''}${im.kilit ? ' disabled' : ''}><div><div style="font-weight:600;">${esc(adlar(b))}</div><div class="hint" style="margin-top:2px;">${b.tur === 'musterek' ? 'Müşterek (hepsi birlikte)' : 'Münferit'}${b.kisiler.length === 1 && b.kisiler[0].gorev ? ' · ' + esc(b.kisiler[0].gorev) : ''}</div></div></label>`).join('')}</div>
+      ${im.uyari.map((u) => `<div class="opt-why">${esc(u)}</div>`).join('')}
+      ${uyeler.length > 1 ? `<label class="f-onay" style="margin-top:10px;"><input type="checkbox" id="sKararTum"${state.kararTum ? ' checked' : ''}><span>${firma.tur === 'as' ? 'Yönetim kurulu kararına bütün üyeleri yaz' : 'Müdürler kurulu kararına bütün müdürleri yaz'} (${esc(uyeler.map((k) => k.ad).join(', '))})</span></label>` : ''}`;
+  }
+  function hepsiniCiz() {
+    document.querySelectorAll('input[name=stur]').forEach((x) => { x.checked = x.value === state.tur; x.disabled = !!firma; });
+    renderFirma(); renderImza(); renderOpts(); renderFormFields(); renderResults();
+  }
+  // Kart değişikliğini sırayla kaydeder; yanıt gelene kadar yazılanlar kaybolmaz
+  let kayitSirasi = Promise.resolve();
+  function kartKaydet(ciz = false) {
+    const f = firma;
+    kayitSirasi = kayitSirasi.then(async () => {
+      try {
+        const y = await firmaDepo.kaydet(f);
+        f._v = y._v;
+        fDurum('Kart kaydedildi.');
+      } catch (e) {
+        if (e.kod === 409) {
+          firmalar = await firmaDepo.liste();
+          if (firma === f) { firma = firmalar.find((x) => x.id === f.id) || null; formuYukle(); hepsiniCiz(); }
+        }
+        fDurum(e.message);
+      }
+    });
+    if (ciz) hepsiniCiz();
+    return kayitSirasi;
+  }
+  function firmaSec(id) {
+    firma = firmalar.find((f) => f.id === id) || null;
+    store.set('sirket.firma', firma?.id || '');
+    bekleyen = [];
+    acik = new Set(!firma || firma.belgeler.length ? [] : [firmaSunucu ? 'belge' : 'bilgi']);
+    formuYukle();
+    hepsiniCiz();
+  }
+  function belgeyiIsle(b, secilen) {
+    K.uygula(firma, b.okunan, secilen, b.dosya);
+    const x = firma.belgeler.find((y) => y.dosya === b.dosya);
+    if (x) x.islendi = true;
+    bekleyen = bekleyen.filter((y) => y !== b);
+  }
+  // Kart dolunca (ör. levhadan unvan gelince) daha önce ilanı bulunamayan gazeteler yeniden okunur
+  async function baskalariniOku() {
+    const f = firma;
+    await kayitSirasi;
+    let bulunan = false;
+    for (const b of bekleyen.filter((x) => x.okunan.baska || x.okunan.benzer)) {
+      const okunan = await firmaDepo.iste(`/${f.id}/oku/${encodeURIComponent(b.dosya)}`);
+      if (firma !== f) return false;
+      if (!okunan.baska && !okunan.benzer) bulunan = true;
+      b.okunan = okunan;
+    }
+    return bulunan;
+  }
+  async function belgeYukle(dosyalar) {
+    const f = firma;
+    const hatalar = [];
+    for (const [n, d] of dosyalar.entries()) {
+      fDurum(`Okunuyor: ${d.name} (${n + 1}/${dosyalar.length})`);
+      try {
+        // Kart kayıtlarıyla aynı sıraya girer: yükleme sürerken yapılan düzeltme sürüm çakışmasına düşmez
+        const is = kayitSirasi.then(async () => {
+          const y = await firmaDepo.iste(`/${f.id}/belge?ad=${encodeURIComponent(d.name)}`, { method: 'POST', body: d });
+          f.belgeler = y.firma.belgeler; f._v = y.firma._v;
+          return y;
+        });
+        kayitSirasi = is.catch(() => {});
+        const r = await is;
+        if (firma === f) { bekleyen = bekleyen.filter((b) => b.dosya !== r.belge.dosya); bekleyen.push({ dosya: r.belge.dosya, ad: r.belge.ad, okunan: r.okunan }); }
+      } catch (e) { hatalar.push(`${d.name}: ${e.message}`); }
+    }
+    if (firma !== f) return;
+    acik.add('belge');
+    renderFirma();
+    fDurum(hatalar.length ? hatalar.join(' ') : `${dosyalar.length} belge yüklendi. Okunan bilgileri kontrol edip karta yazın.`);
+  }
 
   function renderFormFields() {
     const sForm = $('#sForm');
     if (!sForm) return;
-    const req = globalThis.SirketEvrak.gerekliAlanlar(D, state.tur, state.islemler);
+    const kart = kartDegerleri();
+    const req = globalThis.SirketEvrak.gerekliAlanlar(D, state.tur, state.islemler).filter((id) => !firma || !IMZA_ALANLARI.includes(id));
     if (!req.length) {
       sForm.innerHTML = '<p class="hint" style="grid-column:1/-1">Gerekli bilgi alanı yok.</p>';
       return;
     }
     sForm.innerHTML = req.map(id => {
       const f = globalThis.SirketEvrak.alanBilgi(D, id, state.tur);
-      const val = state.alanlar[id] !== undefined ? state.alanlar[id] : (f.varsayilan || '');
+      const val = state.alanlar[id] !== undefined ? state.alanlar[id] : (kart[id] || f.varsayilan || '');
       const cls = f.cok ? 'sform-row full' : 'sform-row';
       const inputEl = f.cok
         ? `<textarea rows="3" data-k="${esc(id)}" placeholder="${esc(f.ornek || '')}">${esc(val)}</textarea>`
@@ -1691,11 +1979,17 @@ async function sirketView() {
       return;
     }
 
+    const imzaGirdisi = firma ? { imzacilar: K.imza(firma, state.imza).kisiler, ...(state.kararTum ? { kararImzacilar: K.kurul(firma).map(K.kisi) } : {}) } : {};
     const res = globalThis.SirketEvrak.olustur(D, {
       tur: state.tur,
       islemler: state.islemler,
-      alanlar: state.alanlar
+      alanlar: { ...kartDegerleri(), ...state.alanlar },
+      ...imzaGirdisi
     });
+    if (firma && (res.sablonlar || []).some((s) => s.id === 'yon_karar')) {
+      const u = K.kararUyari(firma, imzaGirdisi.kararImzacilar || imzaGirdisi.imzacilar);
+      if (u && imzaGirdisi.imzacilar.length) res.uyari.push(`${u} Gerekirse “İmzalayacaklar” bölümünden karara bütün üyeleri yazdırın.`);
+    }
 
     exportRows = (res.belgeler || []).map(b => ({
       'Evrak': b.ad,
@@ -1847,6 +2141,9 @@ async function sirketView() {
     <h1 class="pt">Şirket işlemleri</h1>
     <p class="hint">${esc(D.aciklama || '')}</p>
 
+    <h2 class="sec">Firma</h2>
+    <div id="fKutu"></div>
+
     <h2 class="sec">1. İşletme türü</h2>
     <div class="seg" id="sTur">
       ${D.turler.map(t => `
@@ -1865,17 +2162,49 @@ async function sirketView() {
       <button type="button" class="btn" id="sReset" style="font-size:13px;min-height:36px;padding:0 12px;">Formu temizle</button>
     </div>
     <div class="sform" id="sForm" style="margin-top:12px;"></div>
+    <div id="sImza" hidden></div>
 
     <h2 class="sec" style="margin-top:24px;">4. Sonuç</h2>
     <div id="sOut"></div>
   </div>`;
 
-  renderOpts();
-  renderFormFields();
-  renderResults();
+  acik = new Set(!firma || firma.belgeler.length ? [] : [firmaSunucu ? 'belge' : 'bilgi']);
+  hepsiniCiz();
 
   const r = $('#sk');
   r.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.id === 'fSec') return firmaSec(t.value);
+    if (t.id === 'fDosya') { const l = [...t.files]; t.value = ''; if (l.length) belgeYukle(l); return; }
+    if (t.dataset.imza) {
+      state.imza = [...r.querySelectorAll('[data-imza]:checked')].map((x) => x.dataset.imza);
+      save(); renderImza(); renderResults();
+      return;
+    }
+    if (t.id === 'sKararTum') { state.kararTum = t.checked; save(); renderResults(); return; }
+    if (firma && t.dataset.kisi) {
+      const k = firma.yetkililer[+t.dataset.kisi], a = t.dataset.a;
+      k[a] = a === 'ayrildi' ? t.checked : t.value.trim();
+      k.elle = true; // elle düzeltilen bilgiyi aynı belge yeniden okununca kendiliğinden değiştirmesin
+      if (a === 'ayrildi') t.closest('.f-kisi').classList.toggle('ayrildi', t.checked);
+      kartKaydet(); renderImza(); renderFormFields(); renderResults();
+      if (a === 'tckn' && k.tckn && !K.tcknGecerli(k.tckn)) kayitSirasi.then(() => fDurum(`${k.ad || 'Kişi'}: T.C. kimlik no hatalı görünüyor, kontrol edin.`));
+      return;
+    }
+    if (firma && t.dataset.alan) {
+      firma.alanlar[t.dataset.alan] = t.value.trim();
+      delete firma.kaynaklar?.[t.dataset.alan];
+      kartKaydet(); renderFormFields(); renderResults();
+      return;
+    }
+    if (firma && t.dataset.f) {
+      const d = t.value.trim();
+      if (t.dataset.f === 'ad' && !d) { t.value = firma.ad; return; }
+      firma[t.dataset.f] = d;
+      if (t.dataset.f === 'tur') { state.tur = d; formuDuzelt(); save(); }
+      kartKaydet(t.dataset.f !== 'notlar');
+      return;
+    }
     if (e.target.name === 'stur') {
       state.tur = e.target.value;
       state.islemler = globalThis.SirketEvrak.secimiDuzelt(D, state.tur, state.islemler).ids;
@@ -1907,7 +2236,9 @@ async function sirketView() {
   r.addEventListener('input', (e) => {
     if (e.target.dataset && e.target.dataset.k) {
       const k = e.target.dataset.k;
-      state.alanlar[k] = e.target.value;
+      // Karttakiyle aynıysa forma yazılmaz: kart güncellenince form da güncellenir
+      if (firma && e.target.value === (kartDegerleri()[k] || '')) delete state.alanlar[k];
+      else state.alanlar[k] = e.target.value;
       save();
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(() => {
@@ -1916,7 +2247,92 @@ async function sirketView() {
     }
   });
 
+  // Claude'daki uygulamada confirm() kapalı; silme onayı ikinci basışla alınır
+  const onayli = (b) => {
+    if (b.dataset.onay) return true;
+    const eski = b.textContent;
+    b.dataset.onay = '1';
+    b.textContent = 'Silmek için bir daha basın';
+    setTimeout(() => { delete b.dataset.onay; b.textContent = eski; }, 4000);
+    return false;
+  };
+  async function firmaTikla(b) {
+    if (b.id === 'fYeniAc') { const y = $('#fYeni'); y.hidden = !y.hidden; if (!y.hidden) $('#fYeniAd').focus(); return; }
+    if (b.id === 'fYeniKaydet') {
+      const f = await firmaDepo.yeni($('#fYeniAd').value, $('#fYeniTur').value);
+      firmalar = await firmaDepo.liste();
+      firmaSec(f.id);
+      return;
+    }
+    if (!firma) return;
+    if (b.id === 'fSil') {
+      if (!onayli(b)) return;
+      const id = firma.id;
+      await kayitSirasi;
+      await firmaDepo.sil(id);
+      try { localStorage.removeItem('sirket.form.' + id); } catch {}
+      firmalar = await firmaDepo.liste();
+      firmaSec('');
+      fDurum(firmaSunucu ? 'Firma silindi (dosyaları firmalar/.cop klasöründe).' : 'Firma silindi.');
+      return;
+    }
+    if (b.id === 'fKisiEkle') {
+      firma.yetkililer.push({ ad: '', tckn: '', gorev: K.GOREVLER[firma.tur][0], temsil: firma.tur === 'sahis' ? 'munferit' : '', adres: '', bitis: '' });
+      acik.add('kisi');
+      renderFirma();
+      $(`#fk${firma.yetkililer.length - 1}ad`)?.focus();
+      return;
+    }
+    if (b.dataset.kisiSil) { if (onayli(b)) { firma.yetkililer.splice(+b.dataset.kisiSil, 1); kartKaydet(true); } return; }
+    if (b.dataset.belgeOku) {
+      const f = firma, x = f.belgeler.find((y) => y.dosya === b.dataset.belgeOku);
+      fDurum('Okunuyor…');
+      const okunan = await firmaDepo.iste(`/${f.id}/oku/${encodeURIComponent(x.dosya)}`);
+      if (firma !== f) return;
+      bekleyen = [...bekleyen.filter((y) => y.dosya !== x.dosya), { dosya: x.dosya, ad: x.ad, okunan }];
+      renderFirma();
+      return;
+    }
+    if (b.dataset.belgeSil) {
+      if (!onayli(b)) return;
+      const f = firma;
+      await kayitSirasi;
+      const y = await firmaDepo.iste(`/${f.id}/belge/${encodeURIComponent(b.dataset.belgeSil)}`, { method: 'DELETE' });
+      f.belgeler = y.belgeler; f._v = y._v;
+      if (firma !== f) return;
+      bekleyen = bekleyen.filter((x) => x.dosya !== b.dataset.belgeSil);
+      renderFirma();
+      return;
+    }
+    if (b.id === 'fHepsi') {
+      // Eskiden yeniye: son gazetedeki bilgi kartta kalır
+      const f = firma;
+      do {
+        const sirali = [...bekleyen].sort((x, y) => K.iso(x.okunan.tarih).localeCompare(K.iso(y.okunan.tarih)));
+        for (const x of sirali) if (!x.okunan.baska && !x.okunan.benzer && !x.okunan.okunamadi) belgeyiIsle(x, K.oneriler(firma, x.okunan).filter((s) => s.secili));
+        kartKaydet();
+      } while (await baskalariniOku());
+      if (firma !== f) return;
+      acik.add('kisi').add('bilgi');
+      hepsiniCiz();
+      fDurum(bekleyen.length ? "Kalan belgeleri aşağıdan tek tek kontrol edin." : "Belgeler karta yazıldı. Bilgileri ve temsil şekillerini gazeteyle karşılaştırın.");
+      return;
+    }
+    const kutu = b.closest('[data-bekleyen]');
+    if (!kutu) return;
+    const x = bekleyen[+kutu.dataset.bekleyen];
+    if ('gec' in b.dataset) { bekleyen = bekleyen.filter((y) => y !== x); renderFirma(); return; }
+    if ('isle' in b.dataset) {
+      const l = K.oneriler(firma, x.okunan);
+      belgeyiIsle(x, [...kutu.querySelectorAll('[data-oneri]:checked')].map((c) => l[+c.dataset.oneri]));
+      kartKaydet(true);
+      if (await baskalariniOku()) renderFirma();
+    }
+  }
+
   r.addEventListener('click', (e) => {
+    const fb = e.target.closest('#fKutu button');
+    if (fb) { firmaTikla(fb).catch((h) => fDurum(h.message)); return; }
     const sil = e.target.closest('#sReset');
     if (sil) {
       // Claude'daki uygulamada confirm() kapalı; onay ikinci basışla alınır
@@ -1928,7 +2344,10 @@ async function sirketView() {
       } else {
         state.islemler = [];
         state.alanlar = {};
+        state.imza = [];
+        state.kararTum = false;
         save();
+        renderImza();
         renderOpts();
         renderFormFields();
         renderResults();

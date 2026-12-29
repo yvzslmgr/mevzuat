@@ -19,6 +19,25 @@ function doldur(metin, degerler, eksik) {
   });
 }
 
+// Birden çok imzacı varsa şablondaki imza bölümünü (ad – sıfat, T.C. no, İmza) her kişi için ayrı yazar.
+// Kişi değerleri {{basvuran#0}}, {{tckn#1}} gibi anahtarlarla doldurulur.
+function imzaCogalt(metin, kisiler) {
+  if (!metin || !kisiler || kisiler.length < 2) return metin;
+  return metin.replace(/^\{\{basvuran\}\}[^\n]*\n(?:(?!İmza)[^\n]*\n){0,3}İmza[^\n]*/gm, (blok) => {
+    if (/\{\{(?!basvuran\}|sifat\}|tckn\})/.test(blok)) return blok;
+    return kisiler.map((_, i) => blok.replace(/\{\{(basvuran|sifat|tckn)\}\}/g, `{{$1#${i}}}`)).join('\n\n');
+  });
+}
+function imzaDegerleri(kisiler) {
+  const v = {
+    basvuran: kisiler.map(k => k.ad).join(', '),
+    sifat: [...new Set(kisiler.map(k => k.sifat).filter(Boolean))].join(', '),
+    tckn: kisiler.map(k => k.tckn).filter(Boolean).join(', ')
+  };
+  kisiler.forEach((k, i) => { v[`basvuran#${i}`] = k.ad; v[`sifat#${i}`] = k.sifat; v[`tckn#${i}`] = k.tckn; });
+  return v;
+}
+
 // Seçilen tür ve işlemlere göre zorunlu / gerekli alan listesini döndürür
 function gerekliAlanlar(D, tur, islemIds = []) {
   const seciliIds = new Set(Array.isArray(islemIds) ? islemIds : []);
@@ -154,7 +173,9 @@ function birlikteler(D, seciliIds = []) {
 }
 
 // Evrak, karar ve dilekçe şablonlarını doldurur ve süreci hazırlar
-function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
+// imzacilar: [{ ad, tckn, sifat }] belgeleri imzalayanlar (firma kartından); verilmezse alanlar.basvuran kullanılır
+// kararImzacilar: müdürler / yönetim kurulu kararında yazılacak kişiler (verilmezse imzacilar)
+function olustur(D, { tur, islemler, alanlar = {}, tarih, imzacilar = null, kararImzacilar = null }) {
   const eksikSet = new Set();
   const turBilgi = (D?.turler || []).find(t => t.id === tur) || {};
 
@@ -178,6 +199,19 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
   for (const [k, val] of Object.entries(alanlar)) {
     v[k] = typeof val === 'string' ? val.trim() : val;
   }
+
+  if (imzacilar) {
+    Object.assign(v, imzaDegerleri(imzacilar));
+    if (tur === 'sahis') v.sahisSifat = v.sifat || v.sahisSifat;
+  }
+  const kararKisileri = kararImzacilar?.length ? kararImzacilar : imzacilar;
+
+  // AŞ yönetim kurulu kararında katılanlar ve imza yerleri; kart yoksa elle doldurulacak boşluk kalır
+  const nokta = '........................';
+  v.yonKatilanlar = kararKisileri?.length ? kararKisileri.map(k => k.ad).join(', ') : nokta;
+  v.yonImzalar = kararKisileri?.length
+    ? kararKisileri.map(k => [k.ad, k.sifat, 'İmza'].filter(Boolean).join('\n')).join('\n\n')
+    : [nokta, nokta, nokta].join('   ');
 
   // Boş bırakılan alanlarda varsayılan değer
   for (const id of gerekliAlanlar(D, tur, [...seciliIds])) {
@@ -447,8 +481,9 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
   const sablonEkle = (sId, yerelDegerler = {}, ozelAd = null) => {
     const s = D?.sablonlar?.[sId];
     if (!s) return;
-    const raw = metinAl(s.metin);
-    const metin = doldur(raw, { ...v, ...yerelDegerler }, eksikSet);
+    const kisiler = sId === 'yon_karar' ? kararKisileri : imzacilar;
+    const raw = imzaCogalt(metinAl(s.metin), kisiler);
+    const metin = doldur(raw, { ...v, ...(kisiler ? imzaDegerleri(kisiler) : {}), ...yerelDegerler }, eksikSet);
     sablonlar.push({ id: sId, ad: ozelAd || s.ad, metin });
   };
 
@@ -557,6 +592,7 @@ function olustur(D, { tur, islemler, alanlar = {}, tarih }) {
     'gundemListesi', 'tutanakMaddeleri', 'sonGundemNo', 'hazirunSatirlari', 'temsilEdilen',
     'kararCumlesi', 'sermayeSatiri', 'mirascilarSatir', 'yeniTurAd', ...(turBilgi.istege || [])
   ]);
+  for (const k of [...eksikSet]) if (/#\d+$/.test(k)) { eksikSet.delete(k); eksikSet.add(k.replace(/#\d+$/, '')); }
   if (eksikSet.has('gkTarihiSon')) eksikSet.add('gkTarihi');
   eksikSet.delete('gkTarihiSon');
   if (gkRaw.length && !v.sermayeSon) eksikSet.add('sermaye');

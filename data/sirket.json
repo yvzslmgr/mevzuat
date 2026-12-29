@@ -3769,7 +3769,7 @@
       "ad": "Müdür(ler) kurulu / yönetim kurulu kararı",
       "metin": {
         "ltd": "{{unvan}}\nMÜDÜRLER KURULU KARARI\n(Şirketin tek müdürü varsa 'Müdür Kararı' olarak düzenlenir.)\n\nKarar tarihi : {{kararTarihi}}\nKarar no     : {{kararNo}}\nToplantıya katılanlar: {{basvuran}}\n\nŞirket müdür(ler)i şirket merkezinde toplanarak aşağıdaki kararları almıştır:\n\n{{maddeler}}\n\nŞirket Müdürü / Müdürleri\n{{basvuran}}\nİmza",
-        "as": "{{unvan}}\nYÖNETİM KURULU KARARI\n\nKarar tarihi : {{kararTarihi}}\nKarar no     : {{kararNo}}\nToplantıya katılanlar: ........................\n\nŞirket yönetim kurulu şirket merkezinde toplanarak aşağıdaki kararları almıştır:\n\n{{maddeler}}\n\nYönetim Kurulu Üyeleri\n........................   ........................   ........................"
+        "as": "{{unvan}}\nYÖNETİM KURULU KARARI\n\nKarar tarihi : {{kararTarihi}}\nKarar no     : {{kararNo}}\nToplantıya katılanlar: {{yonKatilanlar}}\n\nŞirket yönetim kurulu şirket merkezinde toplanarak aşağıdaki kararları almıştır:\n\n{{maddeler}}\n\nYönetim Kurulu Üyeleri\n{{yonImzalar}}"
       },
       "cagri": {
         "ltd": "Şirket ortaklar genel kurulunun {{gkTarihiSon}} tarihinde saat ......'da şirket merkezinde {{toplantiTuru}} toplanmasına ve gündemin aşağıdaki şekilde olmasına:\n{{gundemListesi}}",
