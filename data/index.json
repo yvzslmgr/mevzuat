@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29",
+ "fetched": "2026-12-30",
  "folders": [
   {
    "id": "gib",
@@ -6299,16 +6299,16 @@
    "fixed": false,
    "docs": [
     {
-     "key": "t42771",
-     "no": 42771,
+     "key": "t47472",
+     "no": 47472,
      "kind": "teblig",
      "short": "SMMM Tarife",
-     "name": "2026 Yılı Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Asgari Ücret Tarifesi",
+     "name": "2027 Yılı Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Asgari Ücret Tarifesi",
      "sira": null,
      "siraTxt": null,
-     "rg": "17.12.2025",
+     "rg": "30.12.2026",
      "count": 1,
-     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42771&MevzuatTur=9&MevzuatTertip=5"
+     "source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=47472&MevzuatTur=9&MevzuatTertip=5"
     }
    ]
   },
